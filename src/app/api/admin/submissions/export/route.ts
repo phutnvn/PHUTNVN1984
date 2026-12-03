@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getSessionUserFromRequest } from "@/lib/auth";
+import { requireAdminAuth } from "@/lib/auth";
+import { logActivity } from "@/lib/audit";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
   try {
-    const user = await getSessionUserFromRequest(req);
-    if (!user) {
-      return NextResponse.json({ error: "Chưa xác thực quyền giảng viên." }, { status: 401 });
-    }
+    const auth = await requireAdminAuth(req);
+    if ("errorResponse" in auth) return auth.errorResponse;
 
     const { searchParams } = new URL(req.url);
     const assignmentId = searchParams.get("assignmentId");
@@ -19,17 +20,37 @@ export async function GET(req: NextRequest) {
 
     const submissions = await prisma.submission.findMany({
       where,
-      include: {
+      select: {
+        receiptCode: true,
+        studentId: true,
+        studentName: true,
+        studentClass: true,
+        studentEmail: true,
+        fileOriginalName: true,
+        fileSize: true,
+        attemptNumber: true,
+        submittedAt: true,
+        isLate: true,
+        gradingStatus: true,
+        score: true,
+        feedback: true,
+        notes: true,
         assignment: {
-          include: { course: true },
+          select: {
+            title: true,
+            deadline: true,
+            course: {
+              select: { code: true, name: true },
+            },
+          },
         },
       },
       orderBy: { submittedAt: "asc" },
     });
 
-    // Generate CSV with UTF-8 BOM
-    let csvContent = "\ufeff"; // BOM for Excel
-    csvContent += "STT,Mã Biên Nhận,Mã Sinh Viên,Họ và Tên,Lớp,Email,Học Phần,Bài Tập,Tên Tệp Tin,Dung Lượng (KB),Thời Gian Nộp,Hạn Nộp,Trạng Thái Nộp,Trạng Thái Chấm,Điểm Số,Nhận Xét Giảng Viên,Ghi Chú Sinh Viên\r\n";
+    let csvContent = "\ufeff"; // BOM for Excel UTF-8
+    csvContent +=
+      "STT,Mã Biên Nhận,Lần Nộp,Mã Sinh Viên,Họ và Tên,Lớp,Email,Học Phần,Bài Tập,Tên Tệp Tin,Dung Lượng (KB),Thời Gian Nộp,Hạn Nộp,Trạng Thái Nộp,Trạng Thái Chấm,Điểm Số,Nhận Xét Giảng Viên,Ghi Chú Sinh Viên\r\n";
 
     submissions.forEach((s, idx) => {
       const escape = (str: string | null | undefined) => {
@@ -37,8 +58,12 @@ export async function GET(req: NextRequest) {
         return `"${str.replace(/"/g, '""')}"`;
       };
 
-      const submittedTime = new Date(s.submittedAt).toLocaleString("vi-VN");
-      const deadlineTime = new Date(s.assignment.deadline).toLocaleString("vi-VN");
+      const submittedTime = new Date(s.submittedAt).toLocaleString("vi-VN", {
+        timeZone: "Asia/Ho_Chi_Minh",
+      });
+      const deadlineTime = new Date(s.assignment.deadline).toLocaleString("vi-VN", {
+        timeZone: "Asia/Ho_Chi_Minh",
+      });
       const sizeKb = (s.fileSize / 1024).toFixed(1);
       const timingStatus = s.isLate ? "Nộp muộn" : "Đúng hạn";
       const grading =
@@ -48,25 +73,35 @@ export async function GET(req: NextRequest) {
           ? "Cần chỉnh sửa"
           : "Chờ chấm";
 
-      csvContent += [
-        idx + 1,
-        s.receiptCode,
-        s.studentId,
-        escape(s.studentName),
-        escape(s.studentClass),
-        escape(s.studentEmail),
-        escape(`${s.assignment.course.code} - ${s.assignment.course.name}`),
-        escape(s.assignment.title),
-        escape(s.fileOriginalName),
-        sizeKb,
-        escape(submittedTime),
-        escape(deadlineTime),
-        timingStatus,
-        grading,
-        s.score !== null ? s.score : "",
-        escape(s.feedback),
-        escape(s.notes),
-      ].join(",") + "\r\n";
+      csvContent +=
+        [
+          idx + 1,
+          s.receiptCode,
+          s.attemptNumber,
+          s.studentId,
+          escape(s.studentName),
+          escape(s.studentClass),
+          escape(s.studentEmail),
+          escape(`${s.assignment.course.code} - ${s.assignment.course.name}`),
+          escape(s.assignment.title),
+          escape(s.fileOriginalName),
+          sizeKb,
+          escape(submittedTime),
+          escape(deadlineTime),
+          timingStatus,
+          grading,
+          s.score !== null ? s.score : "",
+          escape(s.feedback),
+          escape(s.notes),
+        ].join(",") + "\r\n";
+    });
+
+    await logActivity({
+      userId: auth.user.userId,
+      userEmail: auth.user.email,
+      action: "EXPORT",
+      entityType: "SUBMISSION",
+      details: `Xuất danh sách ${submissions.length} bài nộp ra tệp CSV`,
     });
 
     const fileName = `Danh_Sach_Bai_Nop_${Date.now()}.csv`;

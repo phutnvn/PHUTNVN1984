@@ -1,12 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Mail, MailOpen, Trash2 } from "lucide-react";
+import { Mail, MailOpen, Trash2 } from "lucide-react";
 import { formatDateTimeVN } from "@/lib/utils";
+import { useToast } from "@/components/ui/ToastProvider";
+import ConfirmModal from "@/components/ui/ConfirmModal";
 
 export default function AdminMessagesPage() {
+  const { showToast } = useToast();
   const [messages, setMessages] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [deleteTarget, setDeleteTarget] = useState<any | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const fetchMessages = () => {
     setLoading(true);
@@ -15,7 +20,7 @@ export default function AdminMessagesPage() {
       .then((data) => {
         if (data.messages) setMessages(data.messages);
       })
-      .catch((err) => console.error(err))
+      .catch(() => showToast("Lỗi tải thư liên hệ.", "error"))
       .finally(() => setLoading(false));
   };
 
@@ -34,21 +39,31 @@ export default function AdminMessagesPage() {
         setMessages((prev) =>
           prev.map((m) => (m.id === id ? { ...m, isRead: !currentRead } : m))
         );
+        showToast(!currentRead ? "Đã đánh dấu đã đọc." : "Đã đánh dấu chưa đọc.", "info");
       }
     } catch {
-      alert("Lỗi cập nhật.");
+      showToast("Lỗi cập nhật trạng thái thư.", "error");
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("Xác nhận xóa thư liên hệ này?")) return;
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
     try {
-      const res = await fetch(`/api/admin/messages?id=${id}`, { method: "DELETE" });
+      const res = await fetch(`/api/admin/messages?id=${deleteTarget.id}`, {
+        method: "DELETE",
+      });
       if (res.ok) {
-        setMessages((prev) => prev.filter((m) => m.id !== id));
+        setMessages((prev) => prev.filter((m) => m.id !== deleteTarget.id));
+        showToast("Đã xóa thư liên hệ.", "success");
+        setDeleteTarget(null);
+      } else {
+        showToast("Lỗi xóa thư liên hệ.", "error");
       }
     } catch {
-      alert("Lỗi xóa.");
+      showToast("Lỗi kết nối máy chủ.", "error");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -85,7 +100,7 @@ export default function AdminMessagesPage() {
                 }`}
               >
                 <div className="space-y-2 max-w-3xl">
-                  <div className="flex items-center space-x-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span
                       className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${
                         msg.isRead
@@ -119,7 +134,7 @@ export default function AdminMessagesPage() {
                     {msg.isRead ? <Mail className="w-4 h-4" /> : <MailOpen className="w-4 h-4" />}
                   </button>
                   <button
-                    onClick={() => handleDelete(msg.id)}
+                    onClick={() => setDeleteTarget(msg)}
                     className="p-2 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                     title="Xóa thư"
                   >
@@ -131,6 +146,16 @@ export default function AdminMessagesPage() {
           </div>
         )}
       </div>
+
+      <ConfirmModal
+        open={!!deleteTarget}
+        title="Xác nhận xóa thư liên hệ"
+        description={`Bạn có chắc chắn muốn xóa tin nhắn "${deleteTarget?.subject}" từ ${deleteTarget?.fullName}?`}
+        confirmLabel="Xóa thư"
+        loading={deleting}
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

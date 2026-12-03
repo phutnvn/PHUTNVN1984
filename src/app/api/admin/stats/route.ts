@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getSessionUserFromRequest } from "@/lib/auth";
+import { requireAdminAuth } from "@/lib/auth";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
   try {
-    const user = await getSessionUserFromRequest(req);
-    if (!user) {
-      return NextResponse.json({ error: "Chưa xác thực." }, { status: 401 });
-    }
+    const auth = await requireAdminAuth(req);
+    if ("errorResponse" in auth) return auth.errorResponse;
 
     const [
       totalCourses,
@@ -18,6 +18,7 @@ export async function GET(req: NextRequest) {
       recentSubmissions,
       coursesWithSubmissions,
       unreadMessagesCount,
+      totalResources,
     ] = await Promise.all([
       prisma.course.count({ where: { isActive: true } }),
       prisma.assignment.count({ where: { status: { in: ["OPEN", "CLOSING_SOON"] } } }),
@@ -27,9 +28,27 @@ export async function GET(req: NextRequest) {
       prisma.submission.findMany({
         take: 8,
         orderBy: { submittedAt: "desc" },
-        include: {
+        select: {
+          id: true,
+          receiptCode: true,
+          studentName: true,
+          studentId: true,
+          studentClass: true,
+          fileOriginalName: true,
+          fileSize: true,
+          attemptNumber: true,
+          submittedAt: true,
+          isLate: true,
+          score: true,
+          gradingStatus: true,
           assignment: {
-            include: { course: true },
+            select: {
+              id: true,
+              title: true,
+              course: {
+                select: { id: true, code: true, name: true },
+              },
+            },
           },
         },
       }),
@@ -46,11 +65,12 @@ export async function GET(req: NextRequest) {
             },
           },
         },
+        orderBy: { code: "asc" },
       }),
       prisma.contactMessage.count({ where: { isRead: false } }),
+      prisma.resource.count(),
     ]);
 
-    // Aggregate submissions by course
     const courseStats = coursesWithSubmissions.map((c) => {
       const submissionsCount = c.assignments.reduce(
         (acc, curr) => acc + curr._count.submissions,
@@ -71,6 +91,7 @@ export async function GET(req: NextRequest) {
       unreviewedSubmissions,
       lateSubmissions,
       unreadMessagesCount,
+      totalResources,
       recentSubmissions,
       courseStats,
     });

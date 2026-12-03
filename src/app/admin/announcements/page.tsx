@@ -1,87 +1,154 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Bell, Pin, Plus, Trash2, X } from "lucide-react";
+import { Bell, Edit, Pin, Plus, Trash2, X } from "lucide-react";
 import { formatDateVN } from "@/lib/utils";
+import { useToast } from "@/components/ui/ToastProvider";
+import ConfirmModal from "@/components/ui/ConfirmModal";
 
 export default function AdminAnnouncementsPage() {
+  const { showToast } = useToast();
   const [announcements, setAnnouncements] = useState<any[]>([]);
   const [courses, setCourses] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Modal
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [courseId, setCourseId] = useState("none");
+  const [category, setCategory] = useState("Chung");
+  const [expiresAt, setExpiresAt] = useState("");
   const [isPinned, setIsPinned] = useState(true);
   const [saving, setSaving] = useState(false);
 
+  const [deleteTarget, setDeleteTarget] = useState<any | null>(null);
+  const [deleting, setDeleting] = useState(false);
+
   const fetchAnnouncements = () => {
     setLoading(true);
-    fetch("/api/announcements")
+    fetch("/api/announcements?includeExpired=true")
       .then((res) => res.json())
       .then((data) => {
         if (data.announcements) setAnnouncements(data.announcements);
       })
-      .catch((err) => console.error(err))
+      .catch(() => showToast("Lỗi tải danh sách thông báo.", "error"))
       .finally(() => setLoading(false));
   };
 
   useEffect(() => {
     fetchAnnouncements();
-    fetch("/api/courses")
+    fetch("/api/admin/courses")
       .then((r) => r.json())
       .then((d) => {
         if (d.courses) setCourses(d.courses);
-      });
+      })
+      .catch(() => {});
   }, []);
 
-  const openModal = () => {
+  const toLocalDateInput = (d: Date) => {
+    const tz = d.getTimezoneOffset() * 60000;
+    return new Date(d.getTime() - tz).toISOString().slice(0, 16);
+  };
+
+  const openCreateModal = () => {
+    setEditingId(null);
     setTitle("");
     setContent("");
     setCourseId("none");
+    setCategory("Chung");
+    setExpiresAt("");
     setIsPinned(true);
     setIsModalOpen(true);
   };
 
-  const handleCreate = async (e: React.FormEvent) => {
+  const openEditModal = (a: any) => {
+    setEditingId(a.id);
+    setTitle(a.title);
+    setContent(a.content);
+    setCourseId(a.courseId || "none");
+    setCategory(a.category || "Chung");
+    setExpiresAt(a.expiresAt ? toLocalDateInput(new Date(a.expiresAt)) : "");
+    setIsPinned(!!a.isPinned);
+    setIsModalOpen(true);
+  };
+
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
 
     try {
+      const method = editingId ? "PUT" : "POST";
       const res = await fetch("/api/admin/announcements", {
-        method: "POST",
+        method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          id: editingId,
           title,
           content,
           courseId,
+          category,
+          expiresAt: expiresAt || null,
           isPinned,
         }),
       });
 
+      const data = await res.json();
       if (res.ok) {
+        showToast(
+          editingId ? "Cập nhật thông báo thành công!" : "Đăng thông báo mới thành công!",
+          "success"
+        );
         setIsModalOpen(false);
         fetchAnnouncements();
       } else {
-        const err = await res.json();
-        alert(err.error || "Lỗi tạo thông báo.");
+        showToast(data.error || "Lỗi lưu thông báo.", "error");
       }
     } catch {
-      alert("Lỗi kết nối máy chủ.");
+      showToast("Lỗi kết nối máy chủ.", "error");
     } finally {
       setSaving(false);
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("Xác nhận xóa thông báo này?")) return;
+  const togglePin = async (a: any) => {
     try {
-      const res = await fetch(`/api/admin/announcements?id=${id}`, { method: "DELETE" });
-      if (res.ok) fetchAnnouncements();
+      const res = await fetch("/api/admin/announcements", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: a.id, isPinned: !a.isPinned }),
+      });
+      if (res.ok) {
+        showToast(
+          !a.isPinned ? "Đã ghim thông báo lên đầu." : "Đã bỏ ghim thông báo.",
+          "info"
+        );
+        fetchAnnouncements();
+      }
     } catch {
-      alert("Lỗi kết nối.");
+      showToast("Lỗi cập nhật trạng thái ghim.", "error");
+    }
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/admin/announcements?id=${deleteTarget.id}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        showToast("Đã xóa thông báo.", "success");
+        setDeleteTarget(null);
+        fetchAnnouncements();
+      } else {
+        const data = await res.json().catch(() => ({}));
+        showToast(data.error || "Lỗi xóa thông báo.", "error");
+      }
+    } catch {
+      showToast("Lỗi kết nối.", "error");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -93,12 +160,12 @@ export default function AdminAnnouncementsPage() {
             Quản lý Thông báo Học tập
           </h1>
           <p className="text-xs text-[#344054] mt-1">
-            Đăng tải thông báo quan trọng, lịch thi, lịch nộp bài hoặc dời phòng học.
+            Đăng tải, chỉnh sửa, phân loại và thiết lập thời hạn hiển thị thông báo cho sinh viên.
           </p>
         </div>
 
         <button
-          onClick={openModal}
+          onClick={openCreateModal}
           className="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-bold bg-[#2F80ED] text-white hover:bg-[#206bc9] transition-all shadow-md shadow-[#2F80ED]/20"
         >
           <Plus className="w-4 h-4 mr-1.5" />
@@ -110,7 +177,7 @@ export default function AdminAnnouncementsPage() {
         {loading ? (
           <div className="text-center py-16">
             <div className="w-8 h-8 border-4 border-[#2F80ED] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-            <p className="text-xs text-gray-500">Đang tải danh sách thông báo...</p>
+            <p className="text-xs text-gray-500">Đang tải thông báo...</p>
           </div>
         ) : announcements.length === 0 ? (
           <div className="text-center py-16">
@@ -119,57 +186,91 @@ export default function AdminAnnouncementsPage() {
           </div>
         ) : (
           <div className="divide-y divide-gray-100">
-            {announcements.map((ann) => (
-              <div
-                key={ann.id}
-                className="p-6 hover:bg-gray-50/60 transition-colors flex flex-col sm:flex-row sm:items-start justify-between gap-4"
-              >
-                <div className="space-y-2 max-w-3xl">
-                  <div className="flex items-center space-x-2">
-                    {ann.isPinned && (
-                      <span className="inline-flex items-center text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
-                        <Pin className="w-3 h-3 mr-1" />
-                        Ghim đầu trang
+            {announcements.map((ann) => {
+              const isExpired = ann.expiresAt && new Date(ann.expiresAt) < new Date();
+              return (
+                <div
+                  key={ann.id}
+                  className="p-6 hover:bg-gray-50/70 transition-colors flex flex-col sm:flex-row sm:items-start justify-between gap-4"
+                >
+                  <div className="space-y-2 max-w-3xl">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {ann.isPinned && (
+                        <span className="inline-flex items-center px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">
+                          <Pin className="w-3 h-3 mr-1" />
+                          Đã ghim
+                        </span>
+                      )}
+                      {ann.category && (
+                        <span className="px-2 py-0.5 rounded bg-blue-50 text-[#123B65] text-[10px] font-bold">
+                          {ann.category}
+                        </span>
+                      )}
+                      {isExpired && (
+                        <span className="px-2 py-0.5 rounded bg-gray-200 text-gray-600 text-[10px] font-bold">
+                          Hết hiệu lực
+                        </span>
+                      )}
+                      <span className="text-xs font-bold text-[#2F80ED]">
+                        {ann.course ? `${ann.course.code} — ${ann.course.name}` : "Thông báo chung"}
                       </span>
-                    )}
+                      <span className="text-[11px] text-gray-400">
+                        • Đăng ngày: {formatDateVN(ann.createdAt)}
+                      </span>
+                      {ann.expiresAt && (
+                        <span className="text-[11px] text-gray-400">
+                          • Hết hạn: {formatDateVN(ann.expiresAt)}
+                        </span>
+                      )}
+                    </div>
 
-                    <span className="text-[11px] font-bold text-[#2F80ED]">
-                      {ann.course ? `${ann.course.code} — ${ann.course.name}` : "Thông báo chung"}
-                    </span>
-
-                    <span className="text-[11px] text-gray-400">
-                      • {formatDateVN(ann.createdAt)}
-                    </span>
+                    <h3 className="text-base font-bold text-[#123B65]">{ann.title}</h3>
+                    <p className="text-xs text-[#344054] leading-relaxed whitespace-pre-line">
+                      {ann.content}
+                    </p>
                   </div>
 
-                  <h3 className="text-base font-bold text-[#123B65]">{ann.title}</h3>
-                  <p className="text-xs text-[#344054] leading-relaxed whitespace-pre-line">
-                    {ann.content}
-                  </p>
+                  <div className="flex items-center space-x-1 shrink-0">
+                    <button
+                      onClick={() => togglePin(ann)}
+                      className={`p-2 rounded-lg transition-colors ${
+                        ann.isPinned
+                          ? "text-amber-600 bg-amber-50 hover:bg-amber-100"
+                          : "text-gray-400 hover:text-amber-600 hover:bg-amber-50"
+                      }`}
+                      title={ann.isPinned ? "Bỏ ghim" : "Ghim lên đầu"}
+                    >
+                      <Pin className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => openEditModal(ann)}
+                      className="p-2 text-gray-500 hover:text-[#2F80ED] hover:bg-blue-50 rounded-lg transition-colors"
+                      title="Chỉnh sửa"
+                    >
+                      <Edit className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => setDeleteTarget(ann)}
+                      className="p-2 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                      title="Xóa thông báo"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
-
-                <div className="shrink-0">
-                  <button
-                    onClick={() => handleDelete(ann.id)}
-                    className="p-2 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
-                    title="Xóa thông báo"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
 
-      {/* MODAL */}
+      {/* CREATE / EDIT MODAL */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gray-100 space-y-5">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gray-100 space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
               <h3 className="text-lg font-extrabold text-[#123B65]">
-                Tạo Thông Báo Mới
+                {editingId ? "Chỉnh Sửa Thông Báo" : "Tạo Thông Báo Mới"}
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
@@ -179,23 +280,41 @@ export default function AdminAnnouncementsPage() {
               </button>
             </div>
 
-            <form onSubmit={handleCreate} className="space-y-4">
-              <div>
-                <label className="block text-xs font-bold text-[#123B65] mb-1">
-                  Thuộc học phần
-                </label>
-                <select
-                  value={courseId}
-                  onChange={(e) => setCourseId(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
-                >
-                  <option value="none">-- Thông báo chung cho mọi sinh viên --</option>
-                  {courses.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.code} — {c.name}
-                    </option>
-                  ))}
-                </select>
+            <form onSubmit={handleSave} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-[#123B65] mb-1">
+                    Thuộc học phần
+                  </label>
+                  <select
+                    value={courseId}
+                    onChange={(e) => setCourseId(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                  >
+                    <option value="none">-- Thông báo chung --</option>
+                    {courses.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.code} — {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-[#123B65] mb-1">
+                    Phân loại
+                  </label>
+                  <select
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                  >
+                    <option value="Chung">Thông báo chung</option>
+                    <option value="Bài tập">Bài tập &amp; Đồ án</option>
+                    <option value="Lịch thi">Lịch thi &amp; Kiểm tra</option>
+                    <option value="Học liệu">Học liệu mới</option>
+                  </select>
+                </div>
               </div>
 
               <div>
@@ -226,6 +345,18 @@ export default function AdminAnnouncementsPage() {
                 />
               </div>
 
+              <div>
+                <label className="block text-xs font-bold text-[#123B65] mb-1">
+                  Tự động ẩn sau thời gian (tùy chọn)
+                </label>
+                <input
+                  type="datetime-local"
+                  value={expiresAt}
+                  onChange={(e) => setExpiresAt(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                />
+              </div>
+
               <div className="flex items-center space-x-2 pt-1">
                 <input
                   type="checkbox"
@@ -252,13 +383,23 @@ export default function AdminAnnouncementsPage() {
                   disabled={saving}
                   className="w-1/2 py-2.5 px-4 rounded-xl bg-[#2F80ED] text-xs font-bold text-white hover:bg-[#206bc9] disabled:bg-gray-400 shadow-md"
                 >
-                  {saving ? "Đang lưu..." : "Đăng Thông Báo"}
+                  {saving ? "Đang lưu..." : editingId ? "Lưu Cập Nhật" : "Đăng Thông Báo"}
                 </button>
               </div>
             </form>
           </div>
         </div>
       )}
+
+      <ConfirmModal
+        open={!!deleteTarget}
+        title="Xác nhận xóa thông báo"
+        description={`Bạn có chắc chắn muốn xóa thông báo "${deleteTarget?.title}"?`}
+        confirmLabel="Xóa thông báo"
+        loading={deleting}
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

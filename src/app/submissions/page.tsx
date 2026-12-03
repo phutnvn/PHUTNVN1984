@@ -4,11 +4,11 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   AlertCircle,
-  Calendar,
   CheckCircle2,
   Clock,
   Copy,
   Download,
+  Eye,
   FileCheck,
   FileUp,
   Info,
@@ -17,16 +17,19 @@ import {
   Search,
   Sparkles,
   UploadCloud,
-  XCircle,
+  X,
 } from "lucide-react";
 import { formatDateVN, formatDateTimeVN, formatBytes } from "@/lib/utils";
+import { useToast } from "@/components/ui/ToastProvider";
 
 interface Assignment {
   id: string;
+  assignmentCode?: string | null;
   title: string;
   courseId: string;
   description: string;
   requirements: string | null;
+  openAt?: string | null;
   deadline: string;
   acceptedFormats: string;
   maxFileSizeMb: number;
@@ -45,11 +48,12 @@ interface Course {
 }
 
 interface SubmissionReceipt {
+  submissionId?: string;
   receiptCode: string;
   studentName: string;
   studentId: string;
   studentClass: string;
-  studentEmail: string;
+  attemptNumber?: number;
   assignmentTitle: string;
   courseName: string;
   fileName: string;
@@ -61,6 +65,7 @@ interface SubmissionReceipt {
 
 function SubmissionsContent() {
   const searchParams = useSearchParams();
+  const { showToast } = useToast();
   const urlTab = searchParams.get("tab");
   const preselectedAssignmentId = searchParams.get("assignmentId");
   const preselectedCourseId = searchParams.get("courseId");
@@ -72,6 +77,11 @@ function SubmissionsContent() {
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [courses, setCourses] = useState<Course[]>([]);
   const [loading, setLoading] = useState(true);
+
+  // List tab filters & detail modal
+  const [listCourseFilter, setListCourseFilter] = useState("all");
+  const [listStatusFilter, setListStatusFilter] = useState("all");
+  const [detailAssignment, setDetailAssignment] = useState<Assignment | null>(null);
 
   // Form states
   const [selectedCourseId, setSelectedCourseId] = useState<string>(preselectedCourseId || "");
@@ -107,9 +117,9 @@ function SubmissionsContent() {
         if (assignData.assignments) setAssignments(assignData.assignments);
         if (courseData.courses) setCourses(courseData.courses);
       })
-      .catch((err) => console.error(err))
+      .catch(() => showToast("Lỗi tải danh sách bài tập.", "error"))
       .finally(() => setLoading(false));
-  }, []);
+  }, [showToast]);
 
   // Sync assignment choice when preselected
   useEffect(() => {
@@ -125,10 +135,24 @@ function SubmissionsContent() {
 
   const activeAssignment = assignments.find((a) => a.id === selectedAssignmentId);
 
-  // Filtered assignments based on selected course
+  const isNotYetOpen = (a: Assignment) => {
+    if (!a.openAt) return false;
+    return new Date() < new Date(a.openAt);
+  };
+
+  // Filtered assignments for list tab
+  const filteredListAssignments = assignments.filter((a) => {
+    if (listCourseFilter !== "all" && a.courseId !== listCourseFilter) return false;
+    if (listStatusFilter !== "all" && a.status !== listStatusFilter) return false;
+    return true;
+  });
+
+  // Filtered assignments based on selected course in form
   const availableAssignmentsForCourse = selectedCourseId
-    ? assignments.filter((a) => a.courseId === selectedCourseId && a.status !== "CLOSED")
-    : assignments.filter((a) => a.status !== "CLOSED");
+    ? assignments.filter(
+        (a) => a.courseId === selectedCourseId && a.status !== "CLOSED" && !isNotYetOpen(a)
+      )
+    : assignments.filter((a) => a.status !== "CLOSED" && !isNotYetOpen(a));
 
   // Handle file select
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -136,21 +160,29 @@ function SubmissionsContent() {
       const selected = e.target.files[0];
       setFormError(null);
 
-      // Validate size
-      const maxMb = activeAssignment ? activeAssignment.maxFileSizeMb : 50;
-      if (selected.size > maxMb * 1024 * 1024) {
-        setFormError(`Tệp đã chọn vượt quá giới hạn dung lượng ${maxMb}MB.`);
+      if (selected.size === 0) {
+        setFormError("Tệp đã chọn bị rỗng (0 bytes). Vui lòng chọn lại tệp bài làm hợp lệ.");
+        e.target.value = "";
         return;
       }
 
-      // Validate format
+      const maxMb = activeAssignment ? activeAssignment.maxFileSizeMb : 50;
+      if (selected.size > maxMb * 1024 * 1024) {
+        setFormError(`Tệp đã chọn vượt quá giới hạn dung lượng ${maxMb}MB.`);
+        e.target.value = "";
+        return;
+      }
+
       if (activeAssignment?.acceptedFormats) {
         const ext = selected.name.split(".").pop()?.toUpperCase() || "";
         const allowed = activeAssignment.acceptedFormats
           .split(",")
           .map((f) => f.trim().toUpperCase().replace(/^\./, ""));
         if (!allowed.includes(ext)) {
-          setFormError(`Định dạng .${ext.toLowerCase()} không nằm trong danh sách cho phép (${activeAssignment.acceptedFormats}).`);
+          setFormError(
+            `Định dạng .${ext.toLowerCase()} không nằm trong danh sách cho phép (${activeAssignment.acceptedFormats}).`
+          );
+          e.target.value = "";
           return;
         }
       }
@@ -207,16 +239,20 @@ function SubmissionsContent() {
       const data = await res.json();
 
       if (!res.ok) {
-        setFormError(data.error || "Không thể nộp bài. Vui lòng kiểm tra lại thông tin.");
+        const msg = data.error || "Không thể nộp bài. Vui lòng kiểm tra lại thông tin.";
+        setFormError(msg);
+        showToast(msg, "error");
       } else {
         setReceiptModal(data.receipt);
-        // Clear form
+        showToast(data.message || "Đã nộp bài tập thành công!", "success");
         setFile(null);
         setNotes("");
       }
-    } catch (err) {
+    } catch {
       clearInterval(progressInterval);
-      setFormError("Lỗi kết nối máy chủ khi tải bài lên. Vui lòng thử lại.");
+      const msg = "Lỗi kết nối máy chủ khi tải bài lên. Vui lòng thử lại.";
+      setFormError(msg);
+      showToast(msg, "error");
     } finally {
       setSubmitting(false);
     }
@@ -326,13 +362,41 @@ function SubmissionsContent() {
         {/* ============================================================== */}
         {activeTab === "list" && (
           <div className="space-y-6">
-            <div className="flex items-center justify-between">
-              <h2 className="text-xl font-bold text-[#123B65]">
-                Tất cả bài tập các học phần ({assignments.length})
-              </h2>
-              <span className="text-xs text-gray-500">
-                Lưu ý: Hạn nộp tính theo giờ máy chủ Việt Nam (GMT+7)
-              </span>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h2 className="text-xl font-bold text-[#123B65]">
+                  Tất cả bài tập các học phần ({filteredListAssignments.length})
+                </h2>
+                <span className="text-xs text-gray-500">
+                  Lưu ý: Hạn nộp tính theo giờ máy chủ Việt Nam (GMT+7)
+                </span>
+              </div>
+
+              <div className="flex flex-wrap gap-2.5">
+                <select
+                  value={listCourseFilter}
+                  onChange={(e) => setListCourseFilter(e.target.value)}
+                  className="px-3.5 py-2 rounded-xl border border-gray-200 text-xs bg-[#F4F7FB] text-[#123B65] font-medium focus:outline-none focus:ring-2 focus:ring-[#2F80ED]"
+                >
+                  <option value="all">Tất cả học phần</option>
+                  {courses.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.code} — {c.name}
+                    </option>
+                  ))}
+                </select>
+
+                <select
+                  value={listStatusFilter}
+                  onChange={(e) => setListStatusFilter(e.target.value)}
+                  className="px-3.5 py-2 rounded-xl border border-gray-200 text-xs bg-[#F4F7FB] text-[#123B65] font-medium focus:outline-none focus:ring-2 focus:ring-[#2F80ED]"
+                >
+                  <option value="all">Tất cả trạng thái</option>
+                  <option value="OPEN">Đang nhận bài</option>
+                  <option value="CLOSING_SOON">Sắp hết hạn</option>
+                  <option value="CLOSED">Đã đóng</option>
+                </select>
+              </div>
             </div>
 
             {loading ? (
@@ -340,17 +404,18 @@ function SubmissionsContent() {
                 <div className="w-8 h-8 border-4 border-[#2F80ED] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
                 <p className="text-xs text-gray-500">Đang tải danh sách bài tập...</p>
               </div>
-            ) : assignments.length === 0 ? (
+            ) : filteredListAssignments.length === 0 ? (
               <div className="text-center py-16 bg-[#F4F7FB] rounded-2xl border border-dashed border-gray-300">
                 <p className="text-sm font-semibold text-gray-500">
-                  Hiện chưa có bài tập nào được phân công.
+                  Không có bài tập nào phù hợp bộ lọc.
                 </p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {assignments.map((assign) => {
+                {filteredListAssignments.map((assign) => {
                   const isClosed = assign.status === "CLOSED";
                   const isClosingSoon = assign.status === "CLOSING_SOON";
+                  const notOpen = isNotYetOpen(assign);
 
                   return (
                     <div
@@ -359,15 +424,18 @@ function SubmissionsContent() {
                     >
                       <div>
                         {/* Status Badges */}
-                        <div className="flex items-center justify-between mb-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                           <span className="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-[#123B65]/10 text-[#123B65]">
-                            {assign.course.code} — {assign.course.name}
+                            {assign.course.code}
+                            {assign.assignmentCode ? ` • ${assign.assignmentCode}` : ""}
                           </span>
 
                           <span
                             className={`px-2.5 py-1 rounded-md text-xs font-bold ${
                               isClosed
                                 ? "bg-gray-100 text-gray-600"
+                                : notOpen
+                                ? "bg-blue-100 text-blue-700"
                                 : isClosingSoon
                                 ? "bg-amber-100 text-amber-800"
                                 : "bg-emerald-100 text-emerald-800"
@@ -375,6 +443,8 @@ function SubmissionsContent() {
                           >
                             {isClosed
                               ? "Đã đóng"
+                              : notOpen
+                              ? "Sắp mở"
                               : isClosingSoon
                               ? "Sắp hết hạn"
                               : "Đang nhận bài"}
@@ -391,20 +461,19 @@ function SubmissionsContent() {
                           {assign.description}
                         </p>
 
-                        {/* Requirements */}
-                        {assign.requirements && (
-                          <div className="bg-[#F4F7FB] rounded-xl p-3 mb-4 text-xs text-[#344054] space-y-1">
-                            <span className="font-bold text-[#123B65] block">
-                              Yêu cầu thực hiện:
-                            </span>
-                            <div className="whitespace-pre-line text-gray-600 text-[11px]">
-                              {assign.requirements}
-                            </div>
-                          </div>
-                        )}
-
                         {/* Meta info */}
                         <div className="space-y-1.5 text-xs text-gray-500 mb-6">
+                          {assign.openAt && (
+                            <div className="flex items-center">
+                              <Clock className="w-3.5 h-3.5 text-emerald-600 mr-2 shrink-0" />
+                              <span>
+                                Mở nhận bài:{" "}
+                                <strong className="text-[#123B65]">
+                                  {formatDateTimeVN(assign.openAt)}
+                                </strong>
+                              </span>
+                            </div>
+                          )}
                           <div className="flex items-center">
                             <Clock className="w-3.5 h-3.5 text-[#2F80ED] mr-2 shrink-0" />
                             <span>
@@ -417,29 +486,40 @@ function SubmissionsContent() {
                           <div className="flex items-center">
                             <Info className="w-3.5 h-3.5 text-[#2F80ED] mr-2 shrink-0" />
                             <span>
-                              Định dạng tệp: <strong>{assign.acceptedFormats}</strong> (Tối đa {assign.maxFileSizeMb}MB)
+                              Định dạng tệp: <strong>{assign.acceptedFormats}</strong> (Tối đa{" "}
+                              {assign.maxFileSizeMb}MB)
                             </span>
                           </div>
                         </div>
                       </div>
 
-                      {/* Action */}
-                      <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                        {isClosed ? (
-                          <span className="text-xs text-gray-400 italic">
-                            Bài tập đã kết thúc thời gian nhận bài
+                      {/* Actions */}
+                      <div className="pt-4 border-t border-gray-100 flex items-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => setDetailAssignment(assign)}
+                          className="flex-1 inline-flex items-center justify-center py-2.5 px-3 rounded-xl text-xs font-semibold text-[#123B65] bg-[#F4F7FB] hover:bg-gray-200 transition-colors"
+                        >
+                          <Eye className="w-3.5 h-3.5 mr-1.5" />
+                          Xem chi tiết
+                        </button>
+
+                        {isClosed || notOpen ? (
+                          <span className="flex-1 text-center text-[11px] text-gray-400 italic py-2">
+                            {isClosed ? "Đã đóng nhận bài" : "Chưa mở nhận bài"}
                           </span>
                         ) : (
                           <button
+                            type="button"
                             onClick={() => {
                               setSelectedCourseId(assign.courseId);
                               setSelectedAssignmentId(assign.id);
                               setActiveTab("submit");
                             }}
-                            className="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-[#2F80ED] hover:bg-[#206bc9] transition-all shadow-sm"
+                            className="flex-1 inline-flex items-center justify-center py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-[#2F80ED] hover:bg-[#206bc9] transition-all shadow-sm"
                           >
                             <UploadCloud className="w-4 h-4 mr-1.5" />
-                            Nộp bài tập này ngay
+                            Nộp bài ngay
                           </button>
                         )}
                       </div>
@@ -820,7 +900,10 @@ function SubmissionsContent() {
                         </h4>
                       </div>
 
-                      <div className="flex items-center space-x-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F4F7FB] text-[#123B65] border border-gray-200">
+                          Lần nộp #{sub.attemptNumber || 1}
+                        </span>
                         <span
                           className={`px-3 py-1 rounded-full text-xs font-bold ${
                             sub.isLate
@@ -835,10 +918,16 @@ function SubmissionsContent() {
                           className={`px-3 py-1 rounded-full text-xs font-bold ${
                             sub.gradingStatus === "GRADED"
                               ? "bg-blue-100 text-blue-700"
+                              : sub.gradingStatus === "NEEDS_REVISION"
+                              ? "bg-amber-100 text-amber-800"
                               : "bg-gray-100 text-gray-700"
                           }`}
                         >
-                          {sub.gradingStatus === "GRADED" ? "Đã chấm điểm" : "Chờ giảng viên chấm"}
+                          {sub.gradingStatus === "GRADED"
+                            ? "Đã chấm điểm"
+                            : sub.gradingStatus === "NEEDS_REVISION"
+                            ? "Yêu cầu chỉnh sửa"
+                            : "Chờ giảng viên chấm"}
                         </span>
                       </div>
                     </div>
@@ -858,9 +947,18 @@ function SubmissionsContent() {
                       </div>
                       <div>
                         <p className="text-gray-400">Tệp đã nộp:</p>
-                        <p className="font-semibold truncate">
-                          {sub.fileOriginalName} ({formatBytes(sub.fileSize)})
-                        </p>
+                        <a
+                          href={`/api/submissions/${sub.id}/download?receiptCode=${encodeURIComponent(
+                            sub.receiptCode
+                          )}&studentId=${encodeURIComponent(sub.studentId)}`}
+                          className="font-semibold text-[#2F80ED] hover:underline flex items-center truncate"
+                          title="Tải lại tệp bạn đã nộp"
+                        >
+                          <Download className="w-3.5 h-3.5 mr-1 shrink-0" />
+                          <span className="truncate">
+                            {sub.fileOriginalName} ({formatBytes(sub.fileSize)})
+                          </span>
+                        </a>
                       </div>
                       <div>
                         <p className="text-gray-400">Điểm số:</p>
@@ -955,6 +1053,8 @@ function SubmissionsContent() {
                 </div>
 
                 <div className="pt-2 border-t border-gray-200 text-[11px] text-gray-500">
+                  <span>Lần nộp: #{receiptModal.attemptNumber || 1}</span>
+                  <br />
                   <span>Thời gian máy chủ: {formatDateTimeVN(receiptModal.submittedAt)}</span>
                   <br />
                   <span>Tệp: {receiptModal.fileName} ({formatBytes(receiptModal.fileSize)})</span>
@@ -984,6 +1084,90 @@ function SubmissionsContent() {
                 >
                   Hoàn tất
                 </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ============================================================== */}
+        {/* MODAL CHI TIẾT BÀI TẬP */}
+        {/* ============================================================== */}
+        {detailAssignment && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
+            <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-gray-100 space-y-5 max-h-[90vh] overflow-y-auto">
+              <div className="flex items-start justify-between gap-4 pb-3 border-b border-gray-100">
+                <div>
+                  <span className="text-[11px] font-bold text-[#2F80ED] uppercase block mb-1">
+                    {detailAssignment.course.code} — {detailAssignment.course.name}
+                    {detailAssignment.assignmentCode ? ` • ${detailAssignment.assignmentCode}` : ""}
+                  </span>
+                  <h3 className="text-xl font-extrabold text-[#123B65]">
+                    {detailAssignment.title}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDetailAssignment(null)}
+                  className="p-1.5 text-gray-400 hover:text-gray-700 rounded-lg"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#F4F7FB] p-4 rounded-2xl text-xs">
+                <div>
+                  <span className="text-gray-400 block">Hạn nộp bài:</span>
+                  <strong className="text-rose-600">{formatDateTimeVN(detailAssignment.deadline)}</strong>
+                </div>
+                <div>
+                  <span className="text-gray-400 block">Định dạng cho phép:</span>
+                  <strong className="font-mono text-[#123B65]">{detailAssignment.acceptedFormats}</strong>
+                </div>
+                <div>
+                  <span className="text-gray-400 block">Dung lượng tối đa:</span>
+                  <strong className="text-[#123B65]">{detailAssignment.maxFileSizeMb} MB</strong>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <h4 className="text-xs font-bold uppercase text-gray-400">Mô tả bài tập</h4>
+                <p className="text-sm text-[#344054] whitespace-pre-line leading-relaxed">
+                  {detailAssignment.description}
+                </p>
+              </div>
+
+              {detailAssignment.requirements && (
+                <div className="bg-[#F4F7FB] rounded-2xl p-4 space-y-1.5">
+                  <h4 className="text-xs font-bold text-[#123B65]">Yêu cầu thực hiện chi tiết</h4>
+                  <p className="text-xs text-[#344054] whitespace-pre-line leading-relaxed">
+                    {detailAssignment.requirements}
+                  </p>
+                </div>
+              )}
+
+              <div className="flex justify-end gap-3 pt-2 border-t border-gray-100">
+                <button
+                  type="button"
+                  onClick={() => setDetailAssignment(null)}
+                  className="px-4 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold text-gray-600 hover:bg-gray-100"
+                >
+                  Đóng
+                </button>
+                {detailAssignment.status !== "CLOSED" && !isNotYetOpen(detailAssignment) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedCourseId(detailAssignment.courseId);
+                      setSelectedAssignmentId(detailAssignment.id);
+                      setDetailAssignment(null);
+                      setActiveTab("submit");
+                    }}
+                    className="inline-flex items-center px-5 py-2.5 rounded-xl text-xs font-bold bg-[#2F80ED] text-white hover:bg-[#206bc9] shadow-md"
+                  >
+                    <UploadCloud className="w-4 h-4 mr-1.5" />
+                    Chuyển sang Biểu mẫu nộp bài
+                  </button>
+                )}
               </div>
             </div>
           </div>

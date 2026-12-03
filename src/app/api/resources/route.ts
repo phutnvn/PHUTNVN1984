@@ -1,17 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const courseId = searchParams.get("courseId");
     const fileType = searchParams.get("fileType");
-    const q = searchParams.get("q")?.toLowerCase();
+    const q = searchParams.get("q")?.trim();
 
     const where: any = {};
 
     if (courseId && courseId !== "all") {
-      where.courseId = courseId;
+      where.courseId = courseId === "general" ? null : courseId;
     }
 
     if (fileType && fileType !== "all") {
@@ -20,8 +22,9 @@ export async function GET(req: NextRequest) {
 
     if (q) {
       where.OR = [
-        { title: { contains: q } },
-        { description: { contains: q } },
+        { title: { contains: q, mode: "insensitive" } },
+        { description: { contains: q, mode: "insensitive" } },
+        { chapter: { contains: q, mode: "insensitive" } },
       ];
     }
 

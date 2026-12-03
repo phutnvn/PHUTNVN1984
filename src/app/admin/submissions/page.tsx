@@ -1,23 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
-  AlertCircle,
   Archive,
   CheckCircle2,
-  Clock,
+  ChevronLeft,
+  ChevronRight,
   Download,
   Edit,
-  Eye,
   FileSpreadsheet,
   FileText,
-  Filter,
   RefreshCw,
   Search,
-  UploadCloud,
+  Trash2,
   X,
 } from "lucide-react";
 import { formatDateTimeVN, formatBytes } from "@/lib/utils";
+import { useToast } from "@/components/ui/ToastProvider";
+import ConfirmModal from "@/components/ui/ConfirmModal";
 
 interface SubmissionItem {
   id: string;
@@ -26,6 +26,7 @@ interface SubmissionItem {
   studentId: string;
   studentClass: string;
   studentEmail: string;
+  attemptNumber: number;
   fileName: string;
   fileOriginalName: string;
   fileSize: number;
@@ -48,21 +49,25 @@ interface SubmissionItem {
 }
 
 export default function AdminSubmissionsPage() {
+  const { showToast } = useToast();
   const [submissions, setSubmissions] = useState<SubmissionItem[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Filters & Search
   const [search, setSearch] = useState("");
   const [courseFilter, setCourseFilter] = useState("all");
   const [assignmentFilter, setAssignmentFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [timingFilter, setTimingFilter] = useState("all");
 
-  // Filter options from database
+  // Pagination
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [totalCount, setTotalCount] = useState(0);
+  const [lateCount, setLateCount] = useState(0);
+
   const [courses, setCourses] = useState<any[]>([]);
   const [assignments, setAssignments] = useState<any[]>([]);
 
-  // Selection for bulk actions
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [batchDownloading, setBatchDownloading] = useState(false);
 
@@ -74,39 +79,63 @@ export default function AdminSubmissionsPage() {
   const [gradingSaving, setGradingSaving] = useState(false);
   const [gradeSuccess, setGradeSuccess] = useState<string | null>(null);
 
-  const fetchSubmissions = () => {
-    setLoading(true);
-    const params = new URLSearchParams();
-    if (search.trim()) params.set("search", search.trim());
-    if (courseFilter !== "all") params.set("courseId", courseFilter);
-    if (assignmentFilter !== "all") params.set("assignmentId", assignmentFilter);
-    if (statusFilter !== "all") params.set("status", statusFilter);
-    if (timingFilter !== "all") params.set("timing", timingFilter);
+  // Delete confirm modal
+  const [deleteTarget, setDeleteTarget] = useState<SubmissionItem | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
-    fetch(`/api/admin/submissions?${params.toString()}`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.submissions) setSubmissions(data.submissions);
-      })
-      .catch((err) => console.error(err))
-      .finally(() => setLoading(false));
-  };
+  const fetchSubmissions = useCallback(
+    (targetPage = page) => {
+      setLoading(true);
+      const params = new URLSearchParams();
+      if (search.trim()) params.set("search", search.trim());
+      if (courseFilter !== "all") params.set("courseId", courseFilter);
+      if (assignmentFilter !== "all") params.set("assignmentId", assignmentFilter);
+      if (statusFilter !== "all") params.set("status", statusFilter);
+      if (timingFilter !== "all") params.set("timing", timingFilter);
+      params.set("page", String(targetPage));
+      params.set("limit", "20");
+
+      fetch(`/api/admin/submissions?${params.toString()}`)
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.submissions) setSubmissions(data.submissions);
+          if (data.pagination) {
+            setTotalPages(data.pagination.totalPages);
+            setTotalCount(data.pagination.total);
+            setLateCount(data.pagination.lateCount);
+          }
+        })
+        .catch(() => showToast("Lỗi tải danh sách bài nộp.", "error"))
+        .finally(() => setLoading(false));
+    },
+    [search, courseFilter, assignmentFilter, statusFilter, timingFilter, page, showToast]
+  );
 
   useEffect(() => {
-    // Initial fetch
-    fetchSubmissions();
-
-    // Fetch filters
     Promise.all([
-      fetch("/api/courses").then((r) => r.json()),
+      fetch("/api/admin/courses").then((r) => r.json()),
       fetch("/api/assignments").then((r) => r.json()),
-    ]).then(([courseData, assignData]) => {
-      if (courseData.courses) setCourses(courseData.courses);
-      if (assignData.assignments) setAssignments(assignData.assignments);
-    });
-  }, [courseFilter, assignmentFilter, statusFilter, timingFilter]);
+    ])
+      .then(([courseData, assignData]) => {
+        if (courseData.courses) setCourses(courseData.courses);
+        if (assignData.assignments) setAssignments(assignData.assignments);
+      })
+      .catch(() => {});
+  }, []);
 
-  // Handle Select All
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetchSubmissions(page);
+    }, 200);
+    return () => clearTimeout(timer);
+  }, [fetchSubmissions, page]);
+
+  const handleFilterChange = (setter: (val: string) => void, val: string) => {
+    setter(val);
+    setPage(1);
+    setSelectedIds([]);
+  };
+
   const handleSelectAll = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.checked) {
       setSelectedIds(submissions.map((s) => s.id));
@@ -123,15 +152,13 @@ export default function AdminSubmissionsPage() {
     }
   };
 
-  // Batch Download as ZIP
   const handleBatchDownload = async () => {
     if (selectedIds.length === 0 && assignmentFilter === "all") {
-      alert("Vui lòng chọn ít nhất một bài nộp hoặc chọn một bài tập cụ thể để tải về.");
+      showToast("Vui lòng chọn ít nhất một bài nộp hoặc chọn một bài tập cụ thể.", "warning");
       return;
     }
 
     setBatchDownloading(true);
-
     try {
       const res = await fetch("/api/admin/submissions/batch-download", {
         method: "POST",
@@ -144,7 +171,7 @@ export default function AdminSubmissionsPage() {
 
       if (!res.ok) {
         const err = await res.json();
-        alert(err.error || "Lỗi tạo tệp ZIP.");
+        showToast(err.error || "Lỗi tạo tệp ZIP.", "error");
         return;
       }
 
@@ -157,23 +184,22 @@ export default function AdminSubmissionsPage() {
       a.click();
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
+      showToast("Đang tải tệp nén ZIP bài nộp...", "success");
     } catch {
-      alert("Lỗi tải tệp ZIP hàng loạt.");
+      showToast("Lỗi tải tệp ZIP hàng loạt.", "error");
     } finally {
       setBatchDownloading(false);
     }
   };
 
-  // Export CSV
   const handleExportCSV = () => {
     const params = new URLSearchParams();
     if (assignmentFilter !== "all") params.set("assignmentId", assignmentFilter);
     if (courseFilter !== "all") params.set("courseId", courseFilter);
-
     window.open(`/api/admin/submissions/export?${params.toString()}`, "_blank");
+    showToast("Đang xuất báo cáo CSV...", "info");
   };
 
-  // Open grading modal
   const openGradingModal = (sub: SubmissionItem) => {
     setActiveGradingSub(sub);
     setScoreInput(sub.score !== null ? String(sub.score) : "");
@@ -182,7 +208,6 @@ export default function AdminSubmissionsPage() {
     setGradeSuccess(null);
   };
 
-  // Save grade
   const saveGrade = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!activeGradingSub) return;
@@ -202,23 +227,45 @@ export default function AdminSubmissionsPage() {
       });
 
       const data = await res.json();
-
       if (!res.ok) {
-        alert(data.error || "Lỗi lưu điểm.");
+        showToast(data.error || "Lỗi lưu điểm.", "error");
       } else {
         setGradeSuccess("Đã lưu điểm và nhận xét thành công!");
-        // Update local state
+        showToast("Đã lưu điểm bài nộp thành công!", "success");
         setSubmissions((prev) =>
           prev.map((s) => (s.id === activeGradingSub.id ? { ...s, ...data.submission } : s))
         );
         setTimeout(() => {
           setActiveGradingSub(null);
-        }, 1000);
+        }, 700);
       }
     } catch {
-      alert("Lỗi kết nối khi lưu điểm.");
+      showToast("Lỗi kết nối khi lưu điểm.", "error");
     } finally {
       setGradingSaving(false);
+    }
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/admin/submissions?id=${deleteTarget.id}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        showToast("Đã xóa bài nộp.", "success");
+        setDeleteTarget(null);
+        setSelectedIds((prev) => prev.filter((id) => id !== deleteTarget.id));
+        fetchSubmissions(page);
+      } else {
+        const data = await res.json().catch(() => ({}));
+        showToast(data.error || "Lỗi xóa bài nộp.", "error");
+      }
+    } catch {
+      showToast("Lỗi kết nối máy chủ.", "error");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -231,7 +278,7 @@ export default function AdminSubmissionsPage() {
             Quản lý Bài nộp của Sinh viên
           </h1>
           <p className="text-xs text-[#344054] mt-1">
-            Tổng cộng: <strong>{submissions.length} bài nộp</strong> ({submissions.filter((s) => s.isLate).length} bài nộp muộn)
+            Tổng cộng: <strong>{totalCount} bài nộp</strong> ({lateCount} bài nộp muộn)
           </p>
         </div>
 
@@ -247,7 +294,7 @@ export default function AdminSubmissionsPage() {
                 ? "Đang đóng gói ZIP..."
                 : selectedIds.length > 0
                 ? `Tải ${selectedIds.length} bài đã chọn (ZIP)`
-                : "Tải toàn bộ bộ lọc (ZIP)"}
+                : "Tải toàn bộ bài tập đang lọc (ZIP)"}
             </span>
           </button>
 
@@ -264,24 +311,21 @@ export default function AdminSubmissionsPage() {
       {/* Filter and Search Bar */}
       <div className="bg-white border border-[#E4E7EC] rounded-2xl p-5 shadow-xs space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
-          {/* Search box */}
           <div className="lg:col-span-4 relative">
             <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Tìm theo MSSV, Họ tên, Lớp, Mã biên nhận..."
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && fetchSubmissions()}
+              onChange={(e) => handleFilterChange(setSearch, e.target.value)}
               className="w-full pl-10 pr-4 py-2 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
             />
           </div>
 
-          {/* Filter Course */}
           <div className="lg:col-span-3">
             <select
               value={courseFilter}
-              onChange={(e) => setCourseFilter(e.target.value)}
+              onChange={(e) => handleFilterChange(setCourseFilter, e.target.value)}
               className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
             >
               <option value="all">Tất cả môn học</option>
@@ -293,11 +337,10 @@ export default function AdminSubmissionsPage() {
             </select>
           </div>
 
-          {/* Filter Assignment */}
           <div className="lg:col-span-3">
             <select
               value={assignmentFilter}
-              onChange={(e) => setAssignmentFilter(e.target.value)}
+              onChange={(e) => handleFilterChange(setAssignmentFilter, e.target.value)}
               className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
             >
               <option value="all">Tất cả bài tập</option>
@@ -309,11 +352,10 @@ export default function AdminSubmissionsPage() {
             </select>
           </div>
 
-          {/* Filter Timing */}
           <div className="lg:col-span-2">
             <select
               value={timingFilter}
-              onChange={(e) => setTimingFilter(e.target.value)}
+              onChange={(e) => handleFilterChange(setTimingFilter, e.target.value)}
               className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
             >
               <option value="all">Tất cả thời gian</option>
@@ -323,13 +365,13 @@ export default function AdminSubmissionsPage() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-xs text-gray-500 pt-2 border-t border-gray-100">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-gray-500 pt-2 border-t border-gray-100">
           <div className="flex items-center space-x-4">
             <span>
               Đang chọn: <strong>{selectedIds.length}</strong> bài nộp
             </span>
             <button
-              onClick={fetchSubmissions}
+              onClick={() => fetchSubmissions(page)}
               className="text-[#2F80ED] hover:underline flex items-center font-semibold"
             >
               <RefreshCw className="w-3 h-3 mr-1" />
@@ -337,31 +379,41 @@ export default function AdminSubmissionsPage() {
             </button>
           </div>
 
-          <div className="flex items-center space-x-2">
-            <span className="text-[11px] text-gray-400">Lọc chấm điểm:</span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] text-gray-400 mr-1">Trạng thái chấm:</span>
             <button
-              onClick={() => setStatusFilter("all")}
-              className={`px-2 py-0.5 rounded text-[11px] ${
+              onClick={() => handleFilterChange(setStatusFilter, "all")}
+              className={`px-2.5 py-1 rounded text-[11px] ${
                 statusFilter === "all" ? "bg-[#123B65] text-white font-bold" : "bg-gray-100"
               }`}
             >
               Tất cả
             </button>
             <button
-              onClick={() => setStatusFilter("PENDING")}
-              className={`px-2 py-0.5 rounded text-[11px] ${
+              onClick={() => handleFilterChange(setStatusFilter, "PENDING")}
+              className={`px-2.5 py-1 rounded text-[11px] ${
                 statusFilter === "PENDING" ? "bg-amber-600 text-white font-bold" : "bg-gray-100"
               }`}
             >
               Chờ chấm
             </button>
             <button
-              onClick={() => setStatusFilter("GRADED")}
-              className={`px-2 py-0.5 rounded text-[11px] ${
+              onClick={() => handleFilterChange(setStatusFilter, "GRADED")}
+              className={`px-2.5 py-1 rounded text-[11px] ${
                 statusFilter === "GRADED" ? "bg-emerald-600 text-white font-bold" : "bg-gray-100"
               }`}
             >
               Đã chấm
+            </button>
+            <button
+              onClick={() => handleFilterChange(setStatusFilter, "NEEDS_REVISION")}
+              className={`px-2.5 py-1 rounded text-[11px] ${
+                statusFilter === "NEEDS_REVISION"
+                  ? "bg-rose-600 text-white font-bold"
+                  : "bg-gray-100"
+              }`}
+            >
+              Cần chỉnh sửa
             </button>
           </div>
         </div>
@@ -399,12 +451,12 @@ export default function AdminSubmissionsPage() {
                   </th>
                   <th className="py-3 px-3">Mã Biên Nhận</th>
                   <th className="py-3 px-3">Sinh Viên</th>
-                  <th className="py-3 px-3">Lớp & Email</th>
-                  <th className="py-3 px-3">Học Phần & Bài Tập</th>
+                  <th className="py-3 px-3">Lớp &amp; Email</th>
+                  <th className="py-3 px-3">Học Phần &amp; Bài Tập</th>
                   <th className="py-3 px-3">Tệp Bài Làm</th>
                   <th className="py-3 px-3">Thời Gian Nộp</th>
-                  <th className="py-3 px-3">Hạn & Trạng Thái</th>
-                  <th className="py-3 px-3 text-center">Điểm Số</th>
+                  <th className="py-3 px-3">Trạng Thái</th>
+                  <th className="py-3 px-3 text-center">Điểm</th>
                   <th className="py-3 px-4 text-right">Thao Tác</th>
                 </tr>
               </thead>
@@ -427,8 +479,13 @@ export default function AdminSubmissionsPage() {
                         />
                       </td>
 
-                      <td className="py-3 px-3 font-mono font-bold text-[#123B65]">
-                        {sub.receiptCode}
+                      <td className="py-3 px-3 whitespace-nowrap">
+                        <span className="font-mono font-bold text-[#123B65] block">
+                          {sub.receiptCode}
+                        </span>
+                        <span className="text-[10px] text-gray-400">
+                          Lần #{sub.attemptNumber || 1}
+                        </span>
                       </td>
 
                       <td className="py-3 px-3">
@@ -449,9 +506,7 @@ export default function AdminSubmissionsPage() {
                         <p className="font-bold text-[#123B65] truncate">
                           {sub.assignment.title}
                         </p>
-                        <p className="text-[11px] text-gray-500">
-                          {sub.assignment.course.code}
-                        </p>
+                        <p className="text-[11px] text-gray-500">{sub.assignment.course.code}</p>
                       </td>
 
                       <td className="py-3 px-3">
@@ -472,7 +527,7 @@ export default function AdminSubmissionsPage() {
                         {formatDateTimeVN(sub.submittedAt)}
                       </td>
 
-                      <td className="py-3 px-3">
+                      <td className="py-3 px-3 whitespace-nowrap">
                         <span
                           className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${
                             sub.isLate
@@ -486,10 +541,16 @@ export default function AdminSubmissionsPage() {
                           className={`inline-block ml-1 px-1.5 py-0.5 rounded text-[10px] ${
                             sub.gradingStatus === "GRADED"
                               ? "bg-blue-100 text-blue-700 font-bold"
+                              : sub.gradingStatus === "NEEDS_REVISION"
+                              ? "bg-amber-100 text-amber-800 font-bold"
                               : "bg-gray-100 text-gray-600"
                           }`}
                         >
-                          {sub.gradingStatus === "GRADED" ? "Đã chấm" : "Chờ"}
+                          {sub.gradingStatus === "GRADED"
+                            ? "Đã chấm"
+                            : sub.gradingStatus === "NEEDS_REVISION"
+                            ? "Sửa lại"
+                            : "Chờ"}
                         </span>
                       </td>
 
@@ -510,7 +571,7 @@ export default function AdminSubmissionsPage() {
                           title="Chấm điểm và nhận xét"
                         >
                           <Edit className="w-3 h-3 mr-1" />
-                          Chấm bài
+                          Chấm
                         </button>
                         <a
                           href={`/api/submissions/${sub.id}/download`}
@@ -519,6 +580,13 @@ export default function AdminSubmissionsPage() {
                         >
                           <Download className="w-3.5 h-3.5" />
                         </a>
+                        <button
+                          onClick={() => setDeleteTarget(sub)}
+                          className="inline-flex items-center p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                          title="Xóa bài nộp"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
                       </td>
                     </tr>
                   );
@@ -527,17 +595,42 @@ export default function AdminSubmissionsPage() {
             </table>
           </div>
         )}
+
+        {/* Pagination */}
+        {totalPages > 1 && (
+          <div className="px-4 py-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 bg-[#F4F7FB]/50">
+            <span>
+              Trang <strong>{page}</strong> / {totalPages} (Tổng {totalCount} bài)
+            </span>
+            <div className="flex items-center space-x-2">
+              <button
+                type="button"
+                disabled={page <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="inline-flex items-center px-3 py-1.5 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 disabled:opacity-40"
+              >
+                <ChevronLeft className="w-3.5 h-3.5 mr-1" /> Trước
+              </button>
+              <button
+                type="button"
+                disabled={page >= totalPages}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                className="inline-flex items-center px-3 py-1.5 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 disabled:opacity-40"
+              >
+                Sau <ChevronRight className="w-3.5 h-3.5 ml-1" />
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* ============================================================== */}
       {/* GRADING MODAL */}
-      {/* ============================================================== */}
       {activeGradingSub && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fadeIn">
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gray-100 relative space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
               <h3 className="text-lg font-extrabold text-[#123B65]">
-                Chấm Điểm & Đánh Giá Bài Nộp
+                Chấm Điểm &amp; Đánh Giá Bài Nộp
               </h3>
               <button
                 onClick={() => setActiveGradingSub(null)}
@@ -547,7 +640,6 @@ export default function AdminSubmissionsPage() {
               </button>
             </div>
 
-            {/* Submission brief */}
             <div className="bg-[#F4F7FB] p-4 rounded-2xl text-xs space-y-1.5 text-[#344054]">
               <div className="flex justify-between">
                 <span>Sinh viên:</span>
@@ -556,8 +648,10 @@ export default function AdminSubmissionsPage() {
                 </strong>
               </div>
               <div className="flex justify-between">
-                <span>Lớp:</span>
-                <span>{activeGradingSub.studentClass}</span>
+                <span>Lớp / Lần nộp:</span>
+                <span>
+                  {activeGradingSub.studentClass} • Lần #{activeGradingSub.attemptNumber || 1}
+                </span>
               </div>
               <div className="flex justify-between">
                 <span>Bài tập:</span>
@@ -624,7 +718,7 @@ export default function AdminSubmissionsPage() {
 
               <div>
                 <label className="block text-xs font-bold text-[#123B65] mb-1">
-                  Nhận xét & Góp ý của Giảng viên
+                  Nhận xét &amp; Góp ý của Giảng viên
                 </label>
                 <textarea
                   rows={4}
@@ -655,6 +749,16 @@ export default function AdminSubmissionsPage() {
           </div>
         </div>
       )}
+
+      <ConfirmModal
+        open={!!deleteTarget}
+        title="Xác nhận xóa bài nộp"
+        description={`Bạn có chắc chắn muốn xóa bài nộp ${deleteTarget?.receiptCode} của sinh viên ${deleteTarget?.studentName} (${deleteTarget?.studentId})?`}
+        confirmLabel="Xóa bài nộp"
+        loading={deleting}
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

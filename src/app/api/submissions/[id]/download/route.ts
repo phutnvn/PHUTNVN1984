@@ -4,6 +4,8 @@ import { getSessionUserFromRequest } from "@/lib/auth";
 import fs from "fs";
 import path from "path";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(
   req: NextRequest,
   { params }: { params: { id: string } }
@@ -11,7 +13,8 @@ export async function GET(
   try {
     const submissionId = params.id;
     const { searchParams } = new URL(req.url);
-    const receiptCodeParam = searchParams.get("receiptCode");
+    const receiptCodeParam = searchParams.get("receiptCode")?.trim().toUpperCase();
+    const studentIdParam = searchParams.get("studentId")?.trim().toUpperCase();
 
     const submission = await prisma.submission.findUnique({
       where: { id: submissionId },
@@ -25,10 +28,16 @@ export async function GET(
     // Check authorization:
     // 1. Either user is an authenticated lecturer / admin
     const session = await getSessionUserFromRequest(req);
-    const isLecturer = !!session && (session.role === "LECTURER" || session.role === "ADMIN");
+    const isLecturer =
+      !!session &&
+      (session.role?.toUpperCase() === "LECTURER" || session.role?.toUpperCase() === "ADMIN");
 
-    // 2. Or the requester provides the matching receipt code
-    const isOwner = receiptCodeParam && receiptCodeParam === submission.receiptCode;
+    // 2. Or requester provides BOTH matching receiptCode AND studentId
+    const isOwner =
+      !!receiptCodeParam &&
+      !!studentIdParam &&
+      receiptCodeParam === submission.receiptCode.toUpperCase() &&
+      studentIdParam === submission.studentId.toUpperCase();
 
     if (!isLecturer && !isOwner) {
       return NextResponse.json(
@@ -37,7 +46,6 @@ export async function GET(
       );
     }
 
-    // Resolve file buffer from disk or database fileData
     let fileBuffer: Buffer | null = null;
     const filePath = path.resolve(submission.filePath);
 
@@ -62,6 +70,7 @@ export async function GET(
         "Content-Disposition": `attachment; filename*=UTF-8''${encodedFileName}`,
         "Content-Type": submission.mimeType || "application/octet-stream",
         "Content-Length": fileBuffer.length.toString(),
+        "X-Content-Type-Options": "nosniff",
       },
     });
   } catch (error) {

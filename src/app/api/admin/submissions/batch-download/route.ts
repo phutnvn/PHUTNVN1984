@@ -1,16 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getSessionUserFromRequest } from "@/lib/auth";
+import { requireAdminAuth } from "@/lib/auth";
+import { logActivity } from "@/lib/audit";
 import JSZip from "jszip";
 import fs from "fs";
 import path from "path";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(req: NextRequest) {
   try {
-    const user = await getSessionUserFromRequest(req);
-    if (!user) {
-      return NextResponse.json({ error: "Chưa xác thực quyền giảng viên." }, { status: 401 });
-    }
+    const auth = await requireAdminAuth(req);
+    if ("errorResponse" in auth) return auth.errorResponse;
 
     const body = await req.json();
     const { submissionIds, assignmentId } = body;
@@ -18,7 +19,7 @@ export async function POST(req: NextRequest) {
     const where: any = {};
     if (Array.isArray(submissionIds) && submissionIds.length > 0) {
       where.id = { in: submissionIds };
-    } else if (assignmentId) {
+    } else if (assignmentId && assignmentId !== "all") {
       where.assignmentId = assignmentId;
     } else {
       return NextResponse.json(
@@ -53,7 +54,6 @@ export async function POST(req: NextRequest) {
       }
 
       if (fileData) {
-        // Clean filename for the zip entry: MSSV_HoTen_Receipt_FileName
         const safeStudentName = sub.studentName
           .normalize("NFD")
           .replace(/[\u0300-\u036f]/g, "")
@@ -65,34 +65,40 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // Also include a summary CSV / text manifest inside the ZIP!
-    let manifestText = `DANH SÁCH BÀI NỘP - XUẤT LÚC: ${new Date().toLocaleString("vi-VN")}\r\n`;
-    manifestText += `STT,Mã Biên Nhận,MSSV,Họ và Tên,Lớp,Học Phần,Bài Tập,Thời Gian Nộp,Trạng Thái,Điểm Số\r\n`;
+    let manifestText = `DANH SÁCH BÀI NỘP - XUẤT LÚC: ${new Date().toLocaleString("vi-VN", {
+      timeZone: "Asia/Ho_Chi_Minh",
+    })}\r\n`;
+    manifestText += `STT,Mã Biên Nhận,Lần Nộp,MSSV,Họ và Tên,Lớp,Học Phần,Bài Tập,Thời Gian Nộp,Trạng Thái,Điểm Số\r\n`;
 
     submissions.forEach((s, idx) => {
-      manifestText += `${idx + 1},${s.receiptCode},${s.studentId},"${s.studentName}",${s.studentClass},"${s.assignment.course.code} - ${s.assignment.course.name}","${s.assignment.title}",${new Date(s.submittedAt).toLocaleString("vi-VN")},${s.isLate ? "Nộp muộn" : "Đúng hạn"},${s.score ?? "Chưa chấm"}\r\n`;
+      const timeStr = new Date(s.submittedAt).toLocaleString("vi-VN", {
+        timeZone: "Asia/Ho_Chi_Minh",
+      });
+      manifestText += `${idx + 1},${s.receiptCode},${s.attemptNumber},${s.studentId},"${s.studentName}",${s.studentClass},${s.assignment.course.code},"${s.assignment.title}","${timeStr}",${s.isLate ? "Nộp muộn" : "Đúng hạn"},${s.score ?? "Chưa chấm"}\r\n`;
     });
 
-    zip.file("00_Danh_Sach_Bai_Nop.csv", "\ufeff" + manifestText);
+    zip.file("00_DANH_SACH_BAI_NOP.csv", "\ufeff" + manifestText);
 
-    const zipBuffer = await zip.generateAsync({
-      type: "nodebuffer",
-      compression: "DEFLATE",
-      compressionOptions: { level: 6 },
+    const zipBuffer = await zip.generateAsync({ type: "nodebuffer" });
+
+    await logActivity({
+      userId: auth.user.userId,
+      userEmail: auth.user.email,
+      action: "EXPORT",
+      entityType: "SUBMISSION",
+      details: `Tải hàng loạt ${submissions.length} bài nộp dạng ZIP`,
     });
-
-    const zipFileName = `BaiNop_SinhVien_${Date.now()}.zip`;
 
     return new NextResponse(new Uint8Array(zipBuffer), {
       status: 200,
       headers: {
-        "Content-Disposition": `attachment; filename="${zipFileName}"`,
+        "Content-Disposition": `attachment; filename="BaiNop_SinhVien_${Date.now()}.zip"`,
         "Content-Type": "application/zip",
         "Content-Length": zipBuffer.length.toString(),
       },
     });
   } catch (error) {
     console.error("Batch download error:", error);
-    return NextResponse.json({ error: "Lỗi tạo tệp ZIP hàng loạt." }, { status: 500 });
+    return NextResponse.json({ error: "Lỗi nén hàng loạt bài tập." }, { status: 500 });
   }
 }

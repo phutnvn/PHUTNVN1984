@@ -5,25 +5,29 @@ import { useSearchParams } from "next/navigation";
 import {
   Download,
   ExternalLink,
+  Eye,
   FileCheck,
-  FileSpreadsheet,
   FileText,
-  Filter,
   Lock,
   Search,
   Unlock,
+  X,
 } from "lucide-react";
 import { formatDateVN } from "@/lib/utils";
+import { useToast } from "@/components/ui/ToastProvider";
 
 interface Resource {
   id: string;
   title: string;
   description: string | null;
+  chapter: string | null;
+  version: string | null;
   fileType: string;
   fileUrl: string;
   isRestricted: boolean;
   downloadCount: number;
   createdAt: string;
+  updatedAt: string;
   course: {
     id: string;
     code: string;
@@ -39,8 +43,9 @@ interface CourseOption {
 
 function ResourcesContent() {
   const searchParams = useSearchParams();
+  const { showToast } = useToast();
   const initialCourseId = searchParams.get("courseId") || "all";
-  const initialType = searchParams.get("type") || "all";
+  const initialType = searchParams.get("type") || searchParams.get("fileType") || "all";
 
   const [resources, setResources] = useState<Resource[]>([]);
   const [courses, setCourses] = useState<CourseOption[]>([]);
@@ -48,20 +53,17 @@ function ResourcesContent() {
   const [selectedType, setSelectedType] = useState<string>(initialType);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(true);
+  const [previewResource, setPreviewResource] = useState<Resource | null>(null);
 
-  // Fetch courses for dropdown
   useEffect(() => {
     fetch("/api/courses")
       .then((res) => res.json())
       .then((data) => {
-        if (data.courses) {
-          setCourses(data.courses);
-        }
+        if (data.courses) setCourses(data.courses);
       })
       .catch((err) => console.error(err));
   }, []);
 
-  // Fetch resources based on filters
   useEffect(() => {
     setLoading(true);
     const params = new URLSearchParams();
@@ -76,9 +78,24 @@ function ResourcesContent() {
           setResources(data.resources);
         }
       })
-      .catch((err) => console.error(err))
+      .catch(() => {
+        showToast("Lỗi tải danh mục tài liệu học tập.", "error");
+      })
       .finally(() => setLoading(false));
-  }, [selectedCourse, selectedType, searchQuery]);
+  }, [selectedCourse, selectedType, searchQuery, showToast]);
+
+  const trackAndOpenResource = async (resItem: Resource) => {
+    try {
+      await fetch(`/api/resources/${resItem.id}/download`, { method: "POST" });
+      setResources((prev) =>
+        prev.map((r) =>
+          r.id === resItem.id ? { ...r, downloadCount: r.downloadCount + 1 } : r
+        )
+      );
+    } catch {
+      // Vẫn cho phép mở file nếu ghi nhận count lỗi
+    }
+  };
 
   const getBadgeForType = (type: string) => {
     switch (type.toUpperCase()) {
@@ -93,12 +110,18 @@ function ResourcesContent() {
       case "XLSX":
       case "XLS":
         return "bg-emerald-100 text-emerald-700 border-emerald-200";
+      case "ZIP":
+        return "bg-indigo-100 text-indigo-700 border-indigo-200";
       case "LINK":
         return "bg-purple-100 text-purple-700 border-purple-200";
       default:
         return "bg-gray-100 text-gray-700 border-gray-200";
     }
   };
+
+  const canPreviewPdf = (resItem: Resource) =>
+    resItem.fileType.toUpperCase() === "PDF" &&
+    (resItem.fileUrl.startsWith("/") || resItem.fileUrl.endsWith(".pdf"));
 
   return (
     <div className="bg-white min-h-screen py-12">
@@ -107,7 +130,7 @@ function ResourcesContent() {
         <div className="border-b border-gray-200 pb-8">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#123B65]/10 text-[#123B65] text-xs font-semibold mb-3">
             <FileText className="w-3.5 h-3.5 text-[#2F80ED]" />
-            <span>Kho Học Liệu Số & Bài Giảng</span>
+            <span>Kho Học Liệu Số &amp; Bài Giảng</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#123B65]">
             Tài liệu Học tập
@@ -120,19 +143,17 @@ function ResourcesContent() {
         {/* Filter Controls Bar */}
         <div className="bg-[#F4F7FB] border border-[#E4E7EC] rounded-2xl p-6 shadow-sm">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-            {/* Search Input */}
             <div className="md:col-span-5 relative">
               <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Tìm theo tên bài giảng hoặc từ khóa..."
+                placeholder="Tìm theo tên bài giảng, chương hoặc từ khóa..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F80ED] focus:border-transparent bg-white"
               />
             </div>
 
-            {/* Course Filter */}
             <div className="md:col-span-4">
               <select
                 value={selectedCourse}
@@ -140,6 +161,7 @@ function ResourcesContent() {
                 className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F80ED] focus:border-transparent bg-white text-[#344054]"
               >
                 <option value="all">Tất cả các học phần</option>
+                <option value="general">Tài liệu học thuật chung</option>
                 {courses.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.code} — {c.name}
@@ -148,7 +170,6 @@ function ResourcesContent() {
               </select>
             </div>
 
-            {/* File Type Filter */}
             <div className="md:col-span-3">
               <select
                 value={selectedType}
@@ -160,6 +181,7 @@ function ResourcesContent() {
                 <option value="DOCX">Văn bản Word (.docx)</option>
                 <option value="PPTX">Bài giảng PowerPoint (.pptx)</option>
                 <option value="XLSX">Bảng tính / Dữ liệu (.xlsx)</option>
+                <option value="ZIP">Mã nguồn / Tệp nén (.zip)</option>
                 <option value="LINK">Liên kết học liệu trực tuyến</option>
               </select>
             </div>
@@ -191,15 +213,21 @@ function ResourcesContent() {
                   className="bg-white border border-[#E4E7EC] rounded-2xl p-6 shadow-sm card-hover flex flex-col justify-between"
                 >
                   <div>
-                    {/* Top badging */}
                     <div className="flex items-center justify-between mb-3">
-                      <span
-                        className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold border uppercase ${getBadgeForType(
-                          res.fileType
-                        )}`}
-                      >
-                        {res.fileType}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold border uppercase ${getBadgeForType(
+                            res.fileType
+                          )}`}
+                        >
+                          {res.fileType}
+                        </span>
+                        {res.version && (
+                          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-gray-100 text-gray-600">
+                            {res.version}
+                          </span>
+                        )}
+                      </div>
 
                       {res.isRestricted ? (
                         <span className="inline-flex items-center text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
@@ -214,17 +242,20 @@ function ResourcesContent() {
                       )}
                     </div>
 
-                    {/* Course Code */}
                     <span className="text-[11px] font-bold text-[#2F80ED] uppercase tracking-wide block mb-1">
                       {res.course ? `${res.course.code} — ${res.course.name}` : "Tài liệu học thuật chung"}
                     </span>
 
-                    {/* Title */}
+                    {res.chapter && (
+                      <span className="text-[11px] font-medium text-gray-500 block mb-1">
+                        {res.chapter}
+                      </span>
+                    )}
+
                     <h3 className="text-base font-bold text-[#123B65] line-clamp-2 mb-2">
                       {res.title}
                     </h3>
 
-                    {/* Description */}
                     {res.description && (
                       <p className="text-xs text-[#344054] line-clamp-3 mb-4 leading-relaxed">
                         {res.description}
@@ -232,37 +263,132 @@ function ResourcesContent() {
                     )}
                   </div>
 
-                  {/* Footer Action */}
-                  <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                    <span className="text-[11px] text-gray-400">
-                      Cập nhật: {formatDateVN(res.createdAt)}
-                    </span>
+                  <div className="pt-4 border-t border-gray-100 space-y-3">
+                    <div className="flex items-center justify-between text-[11px] text-gray-400">
+                      <span>Cập nhật: {formatDateVN(res.updatedAt || res.createdAt)}</span>
+                      <span>{res.downloadCount} lượt tải</span>
+                    </div>
 
-                    <a
-                      href={res.fileUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      download={res.fileType !== "LINK"}
-                      className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#123B65] text-white hover:bg-[#2F80ED] transition-colors"
-                    >
-                      {res.fileType === "LINK" ? (
-                        <>
-                          <ExternalLink className="w-3.5 h-3.5 mr-1" />
-                          Mở liên kết
-                        </>
-                      ) : (
-                        <>
-                          <Download className="w-3.5 h-3.5 mr-1" />
-                          Tải xuống
-                        </>
-                      )}
-                    </a>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setPreviewResource(res)}
+                        className="flex-1 inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-200 text-[#123B65] hover:bg-gray-50 transition-colors"
+                      >
+                        <Eye className="w-3.5 h-3.5 mr-1" />
+                        Chi tiết
+                      </button>
+
+                      <a
+                        href={res.fileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        download={res.fileType !== "LINK"}
+                        onClick={() => trackAndOpenResource(res)}
+                        className="flex-1 inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#123B65] text-white hover:bg-[#2F80ED] transition-colors"
+                      >
+                        {res.fileType === "LINK" ? (
+                          <>
+                            <ExternalLink className="w-3.5 h-3.5 mr-1" />
+                            Mở liên kết
+                          </>
+                        ) : (
+                          <>
+                            <Download className="w-3.5 h-3.5 mr-1" />
+                            Tải xuống
+                          </>
+                        )}
+                      </a>
+                    </div>
                   </div>
                 </div>
               ))}
             </div>
           )}
         </div>
+
+        {/* DETAIL & PREVIEW MODAL */}
+        {previewResource && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
+            <div className="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-gray-100 space-y-5 max-h-[90vh] overflow-y-auto">
+              <div className="flex items-start justify-between gap-4 pb-3 border-b border-gray-100">
+                <div>
+                  <span className="text-[11px] font-bold text-[#2F80ED] uppercase block mb-1">
+                    {previewResource.course
+                      ? `${previewResource.course.code} — ${previewResource.course.name}`
+                      : "Tài liệu học thuật chung"}
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#123B65]">
+                    {previewResource.title}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPreviewResource(null)}
+                  className="p-1.5 text-gray-400 hover:text-gray-700 rounded-lg"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F4F7FB] p-4 rounded-2xl text-xs">
+                <div>
+                  <span className="text-gray-400 block">Định dạng:</span>
+                  <strong className="text-[#123B65]">{previewResource.fileType}</strong>
+                </div>
+                <div>
+                  <span className="text-gray-400 block">Phiên bản:</span>
+                  <strong className="text-[#123B65]">{previewResource.version || "v1.0"}</strong>
+                </div>
+                <div>
+                  <span className="text-gray-400 block">Chủ đề / Chương:</span>
+                  <strong className="text-[#123B65]">{previewResource.chapter || "Chung"}</strong>
+                </div>
+                <div>
+                  <span className="text-gray-400 block">Lượt tải:</span>
+                  <strong className="text-[#123B65]">{previewResource.downloadCount}</strong>
+                </div>
+              </div>
+
+              {previewResource.description && (
+                <div className="text-sm text-[#344054] leading-relaxed">
+                  {previewResource.description}
+                </div>
+              )}
+
+              {canPreviewPdf(previewResource) && (
+                <div className="border border-gray-200 rounded-2xl overflow-hidden bg-gray-50">
+                  <iframe
+                    src={previewResource.fileUrl}
+                    title={previewResource.title}
+                    className="w-full h-80"
+                  />
+                </div>
+              )}
+
+              <div className="flex justify-end gap-3 pt-2 border-t border-gray-100">
+                <button
+                  type="button"
+                  onClick={() => setPreviewResource(null)}
+                  className="px-4 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-gray-600 hover:bg-gray-100"
+                >
+                  Đóng
+                </button>
+                <a
+                  href={previewResource.fileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download={previewResource.fileType !== "LINK"}
+                  onClick={() => trackAndOpenResource(previewResource)}
+                  className="inline-flex items-center px-5 py-2 rounded-xl text-xs font-bold bg-[#2F80ED] text-white hover:bg-[#206bc9] shadow-md"
+                >
+                  <Download className="w-4 h-4 mr-1.5" />
+                  {previewResource.fileType === "LINK" ? "Mở liên kết gốc" : "Tải tài liệu về máy"}
+                </a>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

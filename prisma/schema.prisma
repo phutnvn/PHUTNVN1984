@@ -23,6 +23,8 @@ model Course {
   code           String         @unique // e.g. "IT3010"
   name           String
   description    String
+  credits        Int?           // Số tín chỉ
+  lessonHours    Int?           // Tổng số tiết
   targetStudents String?
   objectives     String?        // Target learning outcomes
   syllabus       String?        // Course syllabus/overview
@@ -38,11 +40,13 @@ model Course {
 
 model Assignment {
   id              String       @id @default(cuid())
+  assignmentCode  String?      // Mã bài tập, VD: BT01, LAB03
   title           String
   courseId        String
   course          Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
   description     String
   requirements    String?
+  openAt          DateTime?    // Thời gian mở nhận bài
   deadline        DateTime
   acceptedFormats String       @default("PDF,DOC,DOCX,PPT,PPTX,XLS,XLSX,ZIP,RAR,7Z,PY,JAVA,CPP,JS,TS")
   maxFileSizeMb   Int          @default(50)
@@ -61,6 +65,7 @@ model Submission {
   studentEmail     String
   assignmentId     String
   assignment       Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  attemptNumber    Int        @default(1) // Lần nộp thứ mấy cho bài tập này
   fileName         String     // Stored unique filename
   fileOriginalName String     // Original name when uploaded
   filePath         String     // Absolute or relative path in private storage
@@ -82,39 +87,44 @@ model Submission {
 }
 
 model Resource {
-  id           String   @id @default(cuid())
-  title        String
-  description  String?
-  courseId     String?
-  course       Course?  @relation(fields: [courseId], references: [id], onDelete: SetNull)
-  fileType     String   // PDF, DOCX, PPTX, XLSX, LINK
-  fileUrl      String
-  isRestricted Boolean  @default(false) // Public vs restricted for enrolled students
-  downloadCount Int     @default(0)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id            String   @id @default(cuid())
+  title         String
+  description   String?
+  courseId      String?
+  course        Course?  @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  chapter       String?  // Chương / Chủ đề / Tuần học
+  version       String?  // Phiên bản tài liệu, VD: "v1.0"
+  fileType      String   // PDF, DOCX, PPTX, XLSX, ZIP, LINK
+  fileUrl       String
+  isRestricted  Boolean  @default(false) // Public vs restricted for enrolled students
+  downloadCount Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 }
 
 model Announcement {
-  id        String   @id @default(cuid())
+  id        String    @id @default(cuid())
   title     String
   content   String
+  category  String?   @default("Chung") // Chung, Lịch thi, Bài tập, Học liệu
   courseId  String?
-  course    Course?  @relation(fields: [courseId], references: [id], onDelete: SetNull)
-  isPinned  Boolean  @default(false)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  course    Course?   @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  isPinned  Boolean   @default(false)
+  expiresAt DateTime? // Thời gian hết hiệu lực (nếu có)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 }
 
 model LecturerProfile {
   id              String   @id @default("default")
   fullName        String   @default("TRINH MINH PHU")
   title           String   @default("Giảng viên | Công nghệ thông tin")
-  tagline         String   @default("Giáo dục và sáng tạo — Chia sẻ tri thức, đồng hành cùng thế hệ tương lai")
-  email           String   @default("phu.tm@university.edu.vn")
-  phone           String   @default("0900.000.000")
-  workplace       String   @default("Khoa Công nghệ Thông tin - Trường Đại học")
-  officeLocation  String   @default("Phòng 402, Tòa nhà A1, Khu giảng đường")
+  tagline         String   @default("Giảng viên | Công nghệ thông tin | Giáo dục và sáng tạo")
+  email           String   @default("phutm@tnus.edu.vn")
+  phone           String   @default("0975090666")
+  workplace       String   @default("Khoa Toán - Tin, Trường Đại học Khoa học")
+  officeLocation  String   @default("Phòng 504, Khu nhà Hiệu bộ")
+  address         String?  @default("Phường Phan Đình Phùng, Thái Nguyên")
   bio             String   @default("Giảng viên với nhiều năm kinh nghiệm nghiên cứu và giảng dạy trong lĩnh vực Công nghệ thông tin, Phát triển phần mềm, Hệ cơ sở dữ liệu và Trí tuệ nhân tạo. Tận tâm hỗ trợ sinh viên phát triển tư duy giải quyết vấn đề và năng lực ứng dụng thực tiễn.")
   educationJson   String   @default("[]")
   researchJson    String   @default("[]")
@@ -133,4 +143,18 @@ model ContactMessage {
   content   String
   isRead    Boolean  @default(false)
   createdAt DateTime @default(now())
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  userEmail  String?
+  action     String   // CREATE, UPDATE, DELETE, GRADE, LOGIN, CHANGE_PASSWORD
+  entityType String   // COURSE, ASSIGNMENT, SUBMISSION, RESOURCE, ANNOUNCEMENT, PROFILE, MESSAGE, AUTH
+  entityId   String?
+  details    String
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([entityType])
 }

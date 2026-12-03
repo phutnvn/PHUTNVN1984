@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { signToken, TOKEN_NAME } from "@/lib/auth";
+import { logActivity } from "@/lib/audit";
+
+export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
   try {
@@ -15,7 +18,7 @@ export async function POST(req: NextRequest) {
     }
 
     const user = await prisma.user.findUnique({
-      where: { email: email.trim().toLowerCase() },
+      where: { email: String(email).trim().toLowerCase() },
     });
 
     if (!user) {
@@ -25,7 +28,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const isMatch = await bcrypt.compare(password, user.password);
+    const isMatch = await bcrypt.compare(String(password), user.password);
     if (!isMatch) {
       return NextResponse.json(
         { error: "Tài khoản hoặc mật khẩu không chính xác." },
@@ -38,6 +41,15 @@ export async function POST(req: NextRequest) {
       email: user.email,
       name: user.name,
       role: user.role,
+    });
+
+    await logActivity({
+      userId: user.id,
+      userEmail: user.email,
+      action: "LOGIN",
+      entityType: "AUTH",
+      entityId: user.id,
+      details: `Đăng nhập cổng quản trị (${user.role})`,
     });
 
     const response = NextResponse.json({
@@ -57,7 +69,7 @@ export async function POST(req: NextRequest) {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
-      maxAge: 7 * 24 * 60 * 60, // 7 days
+      maxAge: 7 * 24 * 60 * 60,
       path: "/",
     });
 

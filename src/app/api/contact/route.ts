@@ -1,10 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { isValidEmail, sanitizeText } from "@/lib/validation";
+
+export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { fullName, email, subject, content } = body;
+    const fullName = sanitizeText(body.fullName, 120);
+    const email = sanitizeText(body.email, 160).toLowerCase();
+    const subject = sanitizeText(body.subject, 200);
+    const content = sanitizeText(body.content, 4000);
 
     if (!fullName || !email || !subject || !content) {
       return NextResponse.json(
@@ -13,8 +19,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    if (!isValidEmail(email)) {
       return NextResponse.json(
         { error: "Địa chỉ email không hợp lệ." },
         { status: 400 }
@@ -23,10 +28,10 @@ export async function POST(req: NextRequest) {
 
     const contactMsg = await prisma.contactMessage.create({
       data: {
-        fullName: fullName.trim(),
-        email: email.trim(),
-        subject: subject.trim(),
-        content: content.trim(),
+        fullName,
+        email,
+        subject,
+        content,
       },
     });
 

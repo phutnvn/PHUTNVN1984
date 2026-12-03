@@ -13,6 +13,7 @@ import {
   Mail,
   User,
   ShieldCheck,
+  Bell,
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -20,6 +21,7 @@ const NAV_ITEMS = [
   { label: "Giới thiệu", href: "/about", icon: User },
   { label: "Giảng dạy", href: "/teaching", icon: BookOpen },
   { label: "Tài liệu học tập", href: "/resources", icon: FileText },
+  { label: "Thông báo", href: "/announcements", icon: Bell },
   { label: "Nộp bài tập", href: "/submissions", icon: UploadCloud, highlight: true },
   { label: "Liên hệ", href: "/contact", icon: Mail },
 ];
@@ -38,22 +40,22 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo / Brand Name */}
-          <Link href="/" className="flex items-center space-x-3 group">
+          <Link href="/" className="flex items-center space-x-3 group shrink-0">
             <div className="w-11 h-11 rounded-xl bg-[#123B65] flex items-center justify-center text-white shadow-sm transition-transform group-hover:scale-105">
               <GraduationCap className="w-6 h-6 text-[#2F80ED]" />
             </div>
             <div className="flex flex-col">
-              <span className="text-xl font-bold tracking-tight text-[#123B65] group-hover:text-[#2F80ED] transition-colors">
+              <span className="text-lg sm:text-xl font-bold tracking-tight text-[#123B65] group-hover:text-[#2F80ED] transition-colors">
                 TRINH MINH PHU
               </span>
-              <span className="text-xs font-medium text-[#344054] tracking-wide">
-                Giảng viên | Công nghệ thông tin
+              <span className="text-[11px] font-medium text-[#344054] tracking-wide">
+                Khoa Toán - Tin • ĐH Khoa học
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-1">
+          <nav className="hidden xl:flex items-center space-x-1">
             {NAV_ITEMS.map((item) => {
               const isActive =
                 item.href === "/"
@@ -71,7 +73,7 @@ export default function Navbar() {
                         : "bg-[#2F80ED] hover:bg-[#256fd1] text-white"
                     }`}
                   >
-                    <UploadCloud className="w-4 h-4 mr-2" />
+                    <UploadCloud className="w-4 h-4 mr-1.5" />
                     {item.label}
                   </Link>
                 );
@@ -81,7 +83,7 @@ export default function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                     isActive
                       ? "text-[#123B65] font-semibold bg-[#F4F7FB]"
                       : "text-[#344054] hover:text-[#123B65] hover:bg-[#F4F7FB]"
@@ -97,7 +99,7 @@ export default function Navbar() {
             {/* Portal Link */}
             <Link
               href="/admin"
-              className="inline-flex items-center px-3 py-2 text-xs font-medium text-[#344054] hover:text-[#123B65] hover:bg-[#F4F7FB] rounded-lg transition-colors border border-gray-200"
+              className="inline-flex items-center px-3 py-2 text-xs font-medium text-[#344054] hover:text-[#123B65] hover:bg-[#F4F7FB] rounded-lg transition-colors border border-gray-200 whitespace-nowrap"
               title="Khu vực dành cho Giảng viên quản lý"
             >
               <ShieldCheck className="w-3.5 h-3.5 mr-1.5 text-[#123B65]" />
@@ -105,8 +107,8 @@ export default function Navbar() {
             </Link>
           </nav>
 
-          {/* Mobile menu button */}
-          <div className="flex items-center lg:hidden space-x-2">
+          {/* Mobile / Tablet menu button */}
+          <div className="flex items-center xl:hidden space-x-2">
             <Link
               href="/submissions"
               className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2F80ED] text-white"
@@ -119,6 +121,7 @@ export default function Navbar() {
               type="button"
               className="p-2 rounded-lg text-gray-600 hover:text-[#123B65] hover:bg-gray-100 focus:outline-none"
               aria-label="Mở menu"
+              aria-expanded={isOpen}
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -128,7 +131,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="lg:hidden border-t border-gray-100 bg-white px-4 pt-3 pb-6 shadow-xl animate-fadeIn">
+        <div className="xl:hidden border-t border-gray-100 bg-white px-4 pt-3 pb-6 shadow-xl animate-fadeIn">
           <div className="space-y-1">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;

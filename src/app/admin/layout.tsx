@@ -14,9 +14,11 @@ import {
   LogOut,
   Mail,
   Menu,
+  Settings,
   ShieldCheck,
   UploadCloud,
   User,
+  Users,
   X,
 } from "lucide-react";
 
@@ -26,9 +28,11 @@ const ADMIN_NAV = [
   { label: "Quản lý Bài nộp", href: "/admin/submissions", icon: FileText },
   { label: "Quản lý Học phần", href: "/admin/courses", icon: BookOpen },
   { label: "Quản lý Tài liệu", href: "/admin/resources", icon: GraduationCap },
+  { label: "Quản lý Sinh viên", href: "/admin/students", icon: Users },
   { label: "Quản lý Thông báo", href: "/admin/announcements", icon: Bell },
   { label: "Hồ sơ Giảng viên", href: "/admin/profile", icon: User },
   { label: "Thư Liên hệ", href: "/admin/messages", icon: Mail },
+  { label: "Cài đặt & Nhật ký", href: "/admin/settings", icon: Settings },
 ];
 
 export default function AdminLayout({

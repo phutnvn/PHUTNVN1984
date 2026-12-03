@@ -1,8 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { generateReceiptCode } from "@/lib/utils";
+import {
+  isDangerousFileExtension,
+  isValidEmail,
+  sanitizeText,
+} from "@/lib/validation";
 import fs from "fs";
 import path from "path";
+
+export const dynamic = "force-dynamic";
 
 const DEFAULT_MAX_MB = 50;
 
@@ -10,12 +17,12 @@ export async function POST(req: NextRequest) {
   try {
     const formData = await req.formData();
 
-    const studentName = (formData.get("studentName") as string)?.trim();
-    const studentId = (formData.get("studentId") as string)?.trim();
-    const studentClass = (formData.get("studentClass") as string)?.trim();
-    const studentEmail = (formData.get("studentEmail") as string)?.trim();
-    const assignmentId = (formData.get("assignmentId") as string)?.trim();
-    const notes = (formData.get("notes") as string)?.trim() || "";
+    const studentName = sanitizeText(formData.get("studentName"), 120);
+    const studentId = sanitizeText(formData.get("studentId"), 40).toUpperCase();
+    const studentClass = sanitizeText(formData.get("studentClass"), 60);
+    const studentEmail = sanitizeText(formData.get("studentEmail"), 160).toLowerCase();
+    const assignmentId = sanitizeText(formData.get("assignmentId"), 80);
+    const notes = sanitizeText(formData.get("notes"), 2000);
     const file = formData.get("file") as File | null;
 
     // 1. Validate required fields
@@ -26,16 +33,21 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 2. Validate student email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(studentEmail)) {
+    if (!isValidEmail(studentEmail)) {
       return NextResponse.json(
         { error: "Địa chỉ email sinh viên không hợp lệ." },
         { status: 400 }
       );
     }
 
-    // 3. Find assignment
+    if (file.size <= 0) {
+      return NextResponse.json(
+        { error: "Tệp đính kèm bị rỗng (0 bytes). Vui lòng kiểm tra lại tệp bài làm." },
+        { status: 400 }
+      );
+    }
+
+    // 2. Find assignment
     const assignment = await prisma.assignment.findUnique({
       where: { id: assignmentId },
       include: { course: true },
@@ -55,7 +67,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 4. Validate file size
+    const serverNow = new Date();
+    if (assignment.openAt && serverNow < new Date(assignment.openAt)) {
+      return NextResponse.json(
+        { error: "Bài tập này chưa đến thời gian mở nhận bài." },
+        { status: 400 }
+      );
+    }
+
+    // 3. Validate file size
     const maxMb = assignment.maxFileSizeMb || DEFAULT_MAX_MB;
     const maxBytes = maxMb * 1024 * 1024;
     if (file.size > maxBytes) {
@@ -70,12 +90,25 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 5. Validate file extension
-    const originalName = file.name;
-    const fileExt = originalName.split(".").pop()?.toUpperCase() || "";
+    // 4. Validate file extension & block dangerous executables
+    const originalName = path.basename(file.name || "submission");
+    const fileExt = originalName.includes(".")
+      ? originalName.split(".").pop()?.toUpperCase() || ""
+      : "";
+
+    if (!fileExt || isDangerousFileExtension(fileExt)) {
+      return NextResponse.json(
+        {
+          error: "Định dạng tệp không an toàn hoặc thiếu phần mở rộng hợp lệ.",
+        },
+        { status: 400 }
+      );
+    }
+
     const acceptedExtensions = assignment.acceptedFormats
       .split(",")
-      .map((ext) => ext.trim().toUpperCase().replace(/^\./, ""));
+      .map((ext) => ext.trim().toUpperCase().replace(/^\./, ""))
+      .filter(Boolean);
 
     if (acceptedExtensions.length > 0 && !acceptedExtensions.includes(fileExt)) {
       return NextResponse.json(
@@ -86,11 +119,17 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 6. Check deadline & lateness based on server time
-    const serverNow = new Date();
+    // 5. Check deadline & attempt history
     const isLate = serverNow > new Date(assignment.deadline);
+    const previousAttemptsCount = await prisma.submission.count({
+      where: {
+        assignmentId,
+        studentId: { equals: studentId, mode: "insensitive" },
+      },
+    });
+    const attemptNumber = previousAttemptsCount + 1;
 
-    // 7. Save file securely (support both serverless /tmp and local storage)
+    // 6. Save file securely (support both serverless /tmp and local storage)
     const storageDir = path.resolve(
       process.env.STORAGE_DIR && process.env.STORAGE_DIR.startsWith("/tmp")
         ? process.env.STORAGE_DIR
@@ -99,18 +138,15 @@ export async function POST(req: NextRequest) {
         : "/tmp/submissions"
     );
 
-    // Generate safe unique filename
     const receiptCode = generateReceiptCode();
-    const sanitizedExt = fileExt ? `.${fileExt.toLowerCase()}` : "";
+    const sanitizedExt = `.${fileExt.toLowerCase()}`;
     const sanitizedBase = studentId.replace(/[^a-zA-Z0-9]/g, "");
     const uniqueFileName = `${receiptCode}_${sanitizedBase}_${Date.now()}${sanitizedExt}`;
     const destinationPath = path.join(storageDir, uniqueFileName);
 
-    // Convert file to buffer
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
 
-    // Write file to disk if directory is writable (e.g., /tmp on serverless or local folder on PC)
     try {
       if (!fs.existsSync(storageDir)) {
         fs.mkdirSync(storageDir, { recursive: true });
@@ -120,7 +156,7 @@ export async function POST(req: NextRequest) {
       console.warn("Filesystem write skipped (handled via database persistence):", fsErr);
     }
 
-    // 8. Record in database with fileData binary backup for 100% cloud persistence
+    // 7. Record in database with fileData binary backup for 100% cloud persistence
     const submission = await prisma.submission.create({
       data: {
         receiptCode,
@@ -129,13 +165,14 @@ export async function POST(req: NextRequest) {
         studentClass,
         studentEmail,
         assignmentId,
+        attemptNumber,
         fileName: uniqueFileName,
         fileOriginalName: originalName,
         filePath: destinationPath,
         fileData: buffer,
         fileSize: file.size,
         mimeType: file.type || "application/octet-stream",
-        notes,
+        notes: notes || null,
         submittedAt: serverNow,
         isLate,
         gradingStatus: "PENDING",
@@ -152,14 +189,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       success: true,
       message: isLate
-        ? "Đã nộp bài thành công (Ghi nhận nộp muộn sau hạn chót)."
-        : "Đã nộp bài thành công đúng hạn!",
+        ? `Đã nộp bài thành công lần ${attemptNumber} (Ghi nhận nộp muộn sau hạn chót).`
+        : `Đã nộp bài thành công đúng hạn (Lần nộp #${attemptNumber})!`,
       receipt: {
+        submissionId: submission.id,
         receiptCode: submission.receiptCode,
         studentName: submission.studentName,
         studentId: submission.studentId,
         studentClass: submission.studentClass,
-        studentEmail: submission.studentEmail,
+        attemptNumber: submission.attemptNumber,
         assignmentTitle: submission.assignment.title,
         courseName: `${submission.assignment.course.code} - ${submission.assignment.course.name}`,
         fileName: submission.fileOriginalName,
@@ -169,10 +207,10 @@ export async function POST(req: NextRequest) {
         isLate: submission.isLate,
       },
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error("Submission error:", error);
     return NextResponse.json(
-      { error: error?.message || "Đã xảy ra lỗi trong quá trình tải lên hoặc xử lý bài nộp. Vui lòng thử lại sau." },
+      { error: "Đã xảy ra lỗi trong quá trình tải lên hoặc xử lý bài nộp. Vui lòng thử lại sau." },
       { status: 500 }
     );
   }

@@ -1,7 +1,21 @@
 import Link from "next/link";
-import { GraduationCap, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { GraduationCap, Mail, MapPin, Phone, ShieldCheck, Building2 } from "lucide-react";
 
-export default function Footer() {
+interface FooterProfileProps {
+  workplace?: string | null;
+  address?: string | null;
+  officeLocation?: string | null;
+  email?: string | null;
+  phone?: string | null;
+}
+
+export default function Footer({ profile }: { profile?: FooterProfileProps | null }) {
+  const workplace = profile?.workplace || "Khoa Toán - Tin, Trường Đại học Khoa học";
+  const address = profile?.address || "Phường Phan Đình Phùng, Thái Nguyên";
+  const officeLocation = profile?.officeLocation || "Phòng 504, Khu nhà Hiệu bộ";
+  const email = profile?.email || "phutm@tnus.edu.vn";
+  const phone = profile?.phone || "0975090666";
+
   return (
     <footer className="bg-[#123B65] text-white pt-14 pb-8 border-t border-blue-900/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -9,16 +23,14 @@ export default function Footer() {
           {/* Col 1: Bio / Brand */}
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-lg bg-[#2F80ED] flex items-center justify-center text-white">
+              <div className="w-10 h-10 rounded-lg bg-[#2F80ED] flex items-center justify-center text-white shrink-0">
                 <GraduationCap className="w-6 h-6" />
               </div>
               <div>
                 <span className="text-lg font-bold tracking-tight text-white block">
                   TRỊNH MINH PHÚ
                 </span>
-                <span className="text-xs text-blue-200">
-                  Khoa Toán - Tin, Trường Đại học Khoa học
-                </span>
+                <span className="text-xs text-blue-200">{workplace}</span>
               </div>
             </div>
             <p className="text-sm text-blue-100/80 leading-relaxed">
@@ -57,8 +69,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/submissions" className="text-blue-100 hover:text-white transition-colors">
-                  Cổng nộp bài tập trực tuyến
+                <Link href="/announcements" className="text-blue-100 hover:text-white transition-colors">
+                  Thông báo học tập
                 </Link>
               </li>
               <li>
@@ -72,29 +84,41 @@ export default function Footer() {
           {/* Col 3: Dành cho Sinh viên */}
           <div>
             <h3 className="text-sm font-semibold tracking-wider uppercase text-blue-200 mb-4">
-              Dành cho Sinh viên
+              Khu vực Sinh viên
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/submissions?tab=submit" className="text-blue-100 hover:text-white transition-colors flex items-center">
+                <Link
+                  href="/submissions?tab=submit"
+                  className="text-blue-100 hover:text-white transition-colors flex items-center"
+                >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#2F80ED] mr-2"></span>
                   Nộp bài tập trực tuyến
                 </Link>
               </li>
               <li>
-                <Link href="/submissions?tab=lookup" className="text-blue-100 hover:text-white transition-colors flex items-center">
+                <Link
+                  href="/submissions?tab=lookup"
+                  className="text-blue-100 hover:text-white transition-colors flex items-center"
+                >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#2F80ED] mr-2"></span>
                   Tra cứu biên nhận nộp bài
                 </Link>
               </li>
               <li>
-                <Link href="/resources?type=PDF" className="text-blue-100 hover:text-white transition-colors flex items-center">
+                <Link
+                  href="/resources?fileType=PDF"
+                  className="text-blue-100 hover:text-white transition-colors flex items-center"
+                >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#2F80ED] mr-2"></span>
                   Tải Slide bài giảng (PDF)
                 </Link>
               </li>
               <li>
-                <Link href="/teaching" className="text-blue-100 hover:text-white transition-colors flex items-center">
+                <Link
+                  href="/teaching"
+                  className="text-blue-100 hover:text-white transition-colors flex items-center"
+                >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#2F80ED] mr-2"></span>
                   Đề cương chi tiết môn học
                 </Link>
@@ -109,37 +133,42 @@ export default function Footer() {
             </h3>
             <div className="space-y-3 text-sm text-blue-100/90">
               <div className="flex items-start">
+                <Building2 className="w-4 h-4 text-[#2F80ED] mr-2.5 mt-0.5 shrink-0" />
+                <span>{officeLocation}</span>
+              </div>
+              <div className="flex items-start">
                 <MapPin className="w-4 h-4 text-[#2F80ED] mr-2.5 mt-0.5 shrink-0" />
-                <span>Phường Phan Đình Phùng, Thái Nguyên</span>
+                <span>{address}</span>
               </div>
               <div className="flex items-center">
                 <Mail className="w-4 h-4 text-[#2F80ED] mr-2.5 shrink-0" />
-                <a href="mailto:phutm@tnus.edu.vn" className="hover:text-white transition-colors">
-                  phutm@tnus.edu.vn
+                <a href={`mailto:${email}`} className="hover:text-white transition-colors">
+                  {email}
                 </a>
               </div>
               <div className="flex items-center">
                 <Phone className="w-4 h-4 text-[#2F80ED] mr-2.5 shrink-0" />
-                <span>0975090666</span>
+                <a href={`tel:${phone}`} className="hover:text-white transition-colors">
+                  {phone}
+                </a>
               </div>
               <div className="pt-2">
                 <Link
                   href="/admin"
-                  className="inline-flex items-center text-xs text-blue-200 hover:text-white bg-blue-900/60 px-2.5 py-1.5 rounded border border-blue-700/50"
+                  className="inline-flex items-center text-xs text-blue-200 hover:text-white bg-blue-900/40 px-3 py-1.5 rounded-md border border-blue-800/50 transition-colors"
                 >
-                  <ShieldCheck className="w-3.5 h-3.5 mr-1 text-[#2F80ED]" />
-                  Quản trị viên / Giảng viên
+                  <ShieldCheck className="w-3.5 h-3.5 mr-1.5" />
+                  Đăng nhập Quản trị Giảng viên
                 </Link>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-blue-900/50 flex flex-col sm:flex-row items-center justify-between text-xs text-blue-200/70">
-          <p>© {new Date().getFullYear()} ThS. Trịnh Minh Phú. All rights reserved.</p>
-          <p className="mt-2 sm:mt-0">
-            Hệ thống quản lý học tập & thu bài tập đại học trực tuyến.
+        <div className="pt-8 border-t border-blue-900/50 flex flex-col sm:flex-row justify-between items-center text-xs text-blue-200/70 gap-4">
+          <p>&copy; {new Date().getFullYear()} TRINH MINH PHU. Bảo lưu mọi quyền học thuật.</p>
+          <p>
+            Thiết kế tối giản phục vụ giảng dạy đại học &bull; Bảo mật thông tin &amp; bài nộp sinh viên.
           </p>
         </div>
       </div>

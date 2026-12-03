@@ -1,9 +1,42 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, Save, User } from "lucide-react";
+import { CheckCircle2, Plus, Save, Trash2 } from "lucide-react";
+import { safeJsonParse } from "@/lib/utils";
+import { useToast } from "@/components/ui/ToastProvider";
+
+interface EduItem {
+  degree: string;
+  institution: string;
+  period: string;
+  description: string;
+}
+
+interface ExpItem {
+  role: string;
+  organization: string;
+  period: string;
+  description: string;
+}
+
+interface ResearchItem {
+  topic: string;
+  description: string;
+}
+
+interface ActivityItem {
+  title: string;
+  year: string;
+  description: string;
+}
+
+interface SocialItem {
+  platform: string;
+  url: string;
+}
 
 export default function AdminProfilePage() {
+  const { showToast } = useToast();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState<string | null>(null);
@@ -15,10 +48,17 @@ export default function AdminProfilePage() {
   const [phone, setPhone] = useState("");
   const [workplace, setWorkplace] = useState("");
   const [officeLocation, setOfficeLocation] = useState("");
+  const [address, setAddress] = useState("");
   const [bio, setBio] = useState("");
 
+  const [education, setEducation] = useState<EduItem[]>([]);
+  const [teachingExp, setTeachingExp] = useState<ExpItem[]>([]);
+  const [research, setResearch] = useState<ResearchItem[]>([]);
+  const [activities, setActivities] = useState<ActivityItem[]>([]);
+  const [socialLinks, setSocialLinks] = useState<SocialItem[]>([]);
+
   useEffect(() => {
-    fetch("/api/profile")
+    fetch("/api/admin/profile")
       .then((res) => res.json())
       .then((data) => {
         if (data.profile) {
@@ -30,11 +70,18 @@ export default function AdminProfilePage() {
           setPhone(p.phone || "");
           setWorkplace(p.workplace || "");
           setOfficeLocation(p.officeLocation || "");
+          setAddress(p.address || "Phường Phan Đình Phùng, Thái Nguyên");
           setBio(p.bio || "");
+          setEducation(safeJsonParse<EduItem[]>(p.educationJson, []));
+          setTeachingExp(safeJsonParse<ExpItem[]>(p.teachingExpJson, []));
+          setResearch(safeJsonParse<ResearchItem[]>(p.researchJson, []));
+          setActivities(safeJsonParse<ActivityItem[]>(p.activitiesJson, []));
+          setSocialLinks(safeJsonParse<SocialItem[]>(p.socialLinksJson, []));
         }
       })
+      .catch(() => showToast("Lỗi tải hồ sơ giảng viên.", "error"))
       .finally(() => setLoading(false));
-  }, []);
+  }, [showToast]);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,17 +100,25 @@ export default function AdminProfilePage() {
           phone,
           workplace,
           officeLocation,
+          address,
           bio,
+          educationJson: education,
+          teachingExpJson: teachingExp,
+          researchJson: research,
+          activitiesJson: activities,
+          socialLinksJson: socialLinks,
         }),
       });
 
+      const data = await res.json();
       if (res.ok) {
-        setSuccess("Đã cập nhật thông tin hồ sơ giảng viên thành công!");
+        setSuccess("Đã cập nhật toàn bộ thông tin hồ sơ giảng viên thành công!");
+        showToast("Đã lưu hồ sơ giảng viên!", "success");
       } else {
-        alert("Lỗi lưu hồ sơ giảng viên.");
+        showToast(data.error || "Lỗi lưu hồ sơ giảng viên.", "error");
       }
     } catch {
-      alert("Lỗi kết nối.");
+      showToast("Lỗi kết nối máy chủ.", "error");
     } finally {
       setSaving(false);
     }
@@ -79,13 +134,13 @@ export default function AdminProfilePage() {
   }
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-6 max-w-5xl">
       <div>
         <h1 className="text-2xl font-extrabold text-[#123B65]">
           Quản lý Hồ sơ Giảng viên
         </h1>
         <p className="text-xs text-[#344054] mt-1">
-          Chỉnh sửa thông tin cá nhân, chức danh học thuật, địa chỉ phòng làm việc và lời giới thiệu hiển thị ngoài trang chủ và trang giới thiệu.
+          Chỉnh sửa thông tin cá nhân, liên hệ, học vấn, quá trình công tác và nghiên cứu hiển thị công khai trên toàn website.
         </p>
       </div>
 
@@ -96,120 +151,465 @@ export default function AdminProfilePage() {
         </div>
       )}
 
-      <form onSubmit={handleSave} className="bg-white border border-[#E4E7EC] rounded-3xl p-8 shadow-xs space-y-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
-            <label className="block text-xs font-bold text-[#123B65] mb-1.5">
-              Họ và tên hiển thị <span className="text-rose-500">*</span>
-            </label>
-            <input
-              type="text"
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
-              required
-            />
+      <form onSubmit={handleSave} className="space-y-8">
+        {/* 1. Basic Info */}
+        <div className="bg-white border border-[#E4E7EC] rounded-3xl p-6 sm:p-8 shadow-xs space-y-5">
+          <h2 className="text-base font-extrabold text-[#123B65] border-b border-gray-100 pb-3">
+            1. Thông tin cơ bản &amp; Liên hệ
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label className="block text-xs font-bold text-[#123B65] mb-1.5">
+                Họ và tên hiển thị <span className="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-[#123B65] mb-1.5">
+                Chức danh / Vị trí <span className="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                required
+              />
+            </div>
           </div>
 
           <div>
             <label className="block text-xs font-bold text-[#123B65] mb-1.5">
-              Chức danh / Vị trí <span className="text-rose-500">*</span>
+              Dòng khẩu hiệu học thuật (Tagline)
             </label>
             <input
               type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
-              required
-            />
-          </div>
-        </div>
-
-        <div>
-          <label className="block text-xs font-bold text-[#123B65] mb-1.5">
-            Dòng khẩu hiệu học thuật (Tagline)
-          </label>
-          <input
-            type="text"
-            value={tagline}
-            onChange={(e) => setTagline(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
-          />
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
-            <label className="block text-xs font-bold text-[#123B65] mb-1.5">
-              Email công tác <span className="text-rose-500">*</span>
-            </label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-mono focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
-              required
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-[#123B65] mb-1.5">
-              Số điện thoại
-            </label>
-            <input
-              type="text"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
-            />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
-            <label className="block text-xs font-bold text-[#123B65] mb-1.5">
-              Đơn vị công tác (Khoa / Trường)
-            </label>
-            <input
-              type="text"
-              value={workplace}
-              onChange={(e) => setWorkplace(e.target.value)}
+              value={tagline}
+              onChange={(e) => setTagline(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
             />
           </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label className="block text-xs font-bold text-[#123B65] mb-1.5">
+                Email công tác <span className="text-rose-500">*</span>
+              </label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-mono focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-[#123B65] mb-1.5">
+                Số điện thoại
+              </label>
+              <input
+                type="text"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div>
+              <label className="block text-xs font-bold text-[#123B65] mb-1.5">
+                Đơn vị công tác (Khoa / Trường)
+              </label>
+              <input
+                type="text"
+                value={workplace}
+                onChange={(e) => setWorkplace(e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-[#123B65] mb-1.5">
+                Văn phòng làm việc
+              </label>
+              <input
+                type="text"
+                value={officeLocation}
+                onChange={(e) => setOfficeLocation(e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-[#123B65] mb-1.5">
+                Địa chỉ cơ quan
+              </label>
+              <input
+                type="text"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+              />
+            </div>
+          </div>
+
           <div>
             <label className="block text-xs font-bold text-[#123B65] mb-1.5">
-              Văn phòng làm việc / Phòng tiếp sinh viên
+              Tiểu sử &amp; Định hướng giáo dục (Bio)
             </label>
-            <input
-              type="text"
-              value={officeLocation}
-              onChange={(e) => setOfficeLocation(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+            <textarea
+              rows={4}
+              value={bio}
+              onChange={(e) => setBio(e.target.value)}
+              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none leading-relaxed"
             />
           </div>
         </div>
 
-        <div>
-          <label className="block text-xs font-bold text-[#123B65] mb-1.5">
-            Tiểu sử & Định hướng giáo dục (Bio)
-          </label>
-          <textarea
-            rows={5}
-            value={bio}
-            onChange={(e) => setBio(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none leading-relaxed"
-          />
+        {/* 2. Education */}
+        <div className="bg-white border border-[#E4E7EC] rounded-3xl p-6 sm:p-8 shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+            <h2 className="text-base font-extrabold text-[#123B65]">2. Học vấn &amp; Bằng cấp</h2>
+            <button
+              type="button"
+              onClick={() =>
+                setEducation([
+                  ...education,
+                  { degree: "", institution: "", period: "", description: "" },
+                ])
+              }
+              className="inline-flex items-center px-3 py-1.5 rounded-xl bg-blue-50 text-[#2F80ED] text-xs font-bold hover:bg-blue-100"
+            >
+              <Plus className="w-3.5 h-3.5 mr-1" /> Thêm mục
+            </button>
+          </div>
+
+          {education.map((edu, idx) => (
+            <div key={idx} className="p-4 rounded-2xl bg-[#F4F7FB] border border-gray-200 space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input
+                  type="text"
+                  placeholder="Bằng cấp / Chuyên ngành"
+                  value={edu.degree}
+                  onChange={(e) => {
+                    const next = [...education];
+                    next[idx].degree = e.target.value;
+                    setEducation(next);
+                  }}
+                  className="px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                />
+                <input
+                  type="text"
+                  placeholder="Cơ sở đào tạo"
+                  value={edu.institution}
+                  onChange={(e) => {
+                    const next = [...education];
+                    next[idx].institution = e.target.value;
+                    setEducation(next);
+                  }}
+                  className="px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                />
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    placeholder="Thời gian (VD: 2012 - 2015)"
+                    value={edu.period}
+                    onChange={(e) => {
+                      const next = [...education];
+                      next[idx].period = e.target.value;
+                      setEducation(next);
+                    }}
+                    className="flex-1 px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setEducation(education.filter((_, i) => i !== idx))}
+                    className="p-2 text-rose-500 hover:bg-rose-50 rounded-xl"
+                    title="Xóa"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+              <textarea
+                rows={2}
+                placeholder="Mô tả chi tiết..."
+                value={edu.description}
+                onChange={(e) => {
+                  const next = [...education];
+                  next[idx].description = e.target.value;
+                  setEducation(next);
+                }}
+                className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+              />
+            </div>
+          ))}
         </div>
 
-        <div className="pt-4 border-t border-gray-100 flex justify-end">
+        {/* 3. Teaching Experience */}
+        <div className="bg-white border border-[#E4E7EC] rounded-3xl p-6 sm:p-8 shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+            <h2 className="text-base font-extrabold text-[#123B65]">
+              3. Quá trình công tác &amp; Giảng dạy
+            </h2>
+            <button
+              type="button"
+              onClick={() =>
+                setTeachingExp([
+                  ...teachingExp,
+                  { role: "", organization: "", period: "", description: "" },
+                ])
+              }
+              className="inline-flex items-center px-3 py-1.5 rounded-xl bg-blue-50 text-[#2F80ED] text-xs font-bold hover:bg-blue-100"
+            >
+              <Plus className="w-3.5 h-3.5 mr-1" /> Thêm mục
+            </button>
+          </div>
+
+          {teachingExp.map((exp, idx) => (
+            <div key={idx} className="p-4 rounded-2xl bg-[#F4F7FB] border border-gray-200 space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input
+                  type="text"
+                  placeholder="Chức danh / Vai trò"
+                  value={exp.role}
+                  onChange={(e) => {
+                    const next = [...teachingExp];
+                    next[idx].role = e.target.value;
+                    setTeachingExp(next);
+                  }}
+                  className="px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                />
+                <input
+                  type="text"
+                  placeholder="Đơn vị công tác"
+                  value={exp.organization}
+                  onChange={(e) => {
+                    const next = [...teachingExp];
+                    next[idx].organization = e.target.value;
+                    setTeachingExp(next);
+                  }}
+                  className="px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                />
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    placeholder="Thời gian"
+                    value={exp.period}
+                    onChange={(e) => {
+                      const next = [...teachingExp];
+                      next[idx].period = e.target.value;
+                      setTeachingExp(next);
+                    }}
+                    className="flex-1 px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setTeachingExp(teachingExp.filter((_, i) => i !== idx))}
+                    className="p-2 text-rose-500 hover:bg-rose-50 rounded-xl"
+                    title="Xóa"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+              <textarea
+                rows={2}
+                placeholder="Mô tả công việc..."
+                value={exp.description}
+                onChange={(e) => {
+                  const next = [...teachingExp];
+                  next[idx].description = e.target.value;
+                  setTeachingExp(next);
+                }}
+                className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* 4. Research Areas & Activities & Social Links */}
+        <div className="bg-white border border-[#E4E7EC] rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+              <h2 className="text-base font-extrabold text-[#123B65]">
+                4. Chuyên môn &amp; Lĩnh vực nghiên cứu
+              </h2>
+              <button
+                type="button"
+                onClick={() => setResearch([...research, { topic: "", description: "" }])}
+                className="inline-flex items-center px-3 py-1.5 rounded-xl bg-blue-50 text-[#2F80ED] text-xs font-bold hover:bg-blue-100"
+              >
+                <Plus className="w-3.5 h-3.5 mr-1" /> Thêm lĩnh vực
+              </button>
+            </div>
+            {research.map((r, idx) => (
+              <div key={idx} className="p-4 rounded-2xl bg-[#F4F7FB] border border-gray-200 space-y-2">
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    placeholder="Tên lĩnh vực nghiên cứu"
+                    value={r.topic}
+                    onChange={(e) => {
+                      const next = [...research];
+                      next[idx].topic = e.target.value;
+                      setResearch(next);
+                    }}
+                    className="flex-1 px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setResearch(research.filter((_, i) => i !== idx))}
+                    className="p-2 text-rose-500 hover:bg-rose-50 rounded-xl"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+                <textarea
+                  rows={2}
+                  placeholder="Mô tả..."
+                  value={r.description}
+                  onChange={(e) => {
+                    const next = [...research];
+                    next[idx].description = e.target.value;
+                    setResearch(next);
+                  }}
+                  className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="space-y-4">
+            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+              <h2 className="text-base font-extrabold text-[#123B65]">
+                5. Thành tích, Chứng chỉ &amp; Hoạt động chuyên môn
+              </h2>
+              <button
+                type="button"
+                onClick={() =>
+                  setActivities([...activities, { title: "", year: "", description: "" }])
+                }
+                className="inline-flex items-center px-3 py-1.5 rounded-xl bg-blue-50 text-[#2F80ED] text-xs font-bold hover:bg-blue-100"
+              >
+                <Plus className="w-3.5 h-3.5 mr-1" /> Thêm hoạt động
+              </button>
+            </div>
+            {activities.map((a, idx) => (
+              <div key={idx} className="p-4 rounded-2xl bg-[#F4F7FB] border border-gray-200 space-y-2">
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    placeholder="Tiêu đề thành tích / chứng chỉ"
+                    value={a.title}
+                    onChange={(e) => {
+                      const next = [...activities];
+                      next[idx].title = e.target.value;
+                      setActivities(next);
+                    }}
+                    className="flex-1 px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Năm"
+                    value={a.year}
+                    onChange={(e) => {
+                      const next = [...activities];
+                      next[idx].year = e.target.value;
+                      setActivities(next);
+                    }}
+                    className="w-28 px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setActivities(activities.filter((_, i) => i !== idx))}
+                    className="p-2 text-rose-500 hover:bg-rose-50 rounded-xl"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+                <textarea
+                  rows={2}
+                  placeholder="Mô tả..."
+                  value={a.description}
+                  onChange={(e) => {
+                    const next = [...activities];
+                    next[idx].description = e.target.value;
+                    setActivities(next);
+                  }}
+                  className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="space-y-4">
+            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+              <h2 className="text-base font-extrabold text-[#123B65]">
+                6. Liên kết nền tảng học thuật
+              </h2>
+              <button
+                type="button"
+                onClick={() => setSocialLinks([...socialLinks, { platform: "", url: "" }])}
+                className="inline-flex items-center px-3 py-1.5 rounded-xl bg-blue-50 text-[#2F80ED] text-xs font-bold hover:bg-blue-100"
+              >
+                <Plus className="w-3.5 h-3.5 mr-1" /> Thêm liên kết
+              </button>
+            </div>
+            {socialLinks.map((s, idx) => (
+              <div key={idx} className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="text"
+                  placeholder="Tên nền tảng (VD: Google Scholar)"
+                  value={s.platform}
+                  onChange={(e) => {
+                    const next = [...socialLinks];
+                    next[idx].platform = e.target.value;
+                    setSocialLinks(next);
+                  }}
+                  className="sm:w-1/3 px-3 py-2 rounded-xl border border-gray-200 bg-[#F4F7FB] text-xs"
+                />
+                <input
+                  type="url"
+                  placeholder="https://..."
+                  value={s.url}
+                  onChange={(e) => {
+                    const next = [...socialLinks];
+                    next[idx].url = e.target.value;
+                    setSocialLinks(next);
+                  }}
+                  className="flex-1 px-3 py-2 rounded-xl border border-gray-200 bg-[#F4F7FB] text-xs font-mono"
+                />
+                <button
+                  type="button"
+                  onClick={() => setSocialLinks(socialLinks.filter((_, i) => i !== idx))}
+                  className="p-2 text-rose-500 hover:bg-rose-50 rounded-xl self-start"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex justify-end">
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center px-6 py-3 rounded-xl text-sm font-bold bg-[#2F80ED] text-white hover:bg-[#206bc9] disabled:bg-gray-400 transition-all shadow-md"
+            className="inline-flex items-center px-8 py-3.5 rounded-xl text-sm font-bold bg-[#2F80ED] text-white hover:bg-[#206bc9] disabled:bg-gray-400 transition-all shadow-md"
           >
             <Save className="w-4 h-4 mr-2" />
-            <span>{saving ? "Đang lưu..." : "Lưu Thay Đổi"}</span>
+            <span>{saving ? "Đang lưu..." : "Lưu Toàn Bộ Hồ Sơ"}</span>
           </button>
         </div>
       </form>

@@ -1,23 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Download, ExternalLink, FileText, Lock, Plus, Trash2, Unlock, X } from "lucide-react";
+import { Edit, ExternalLink, FileText, Lock, Plus, Trash2, Unlock, X } from "lucide-react";
 import { formatDateVN } from "@/lib/utils";
+import { useToast } from "@/components/ui/ToastProvider";
+import ConfirmModal from "@/components/ui/ConfirmModal";
 
 export default function AdminResourcesPage() {
+  const { showToast } = useToast();
   const [resources, setResources] = useState<any[]>([]);
   const [courses, setCourses] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Modal
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [courseId, setCourseId] = useState("none");
+  const [chapter, setChapter] = useState("");
+  const [version, setVersion] = useState("v1.0");
   const [fileType, setFileType] = useState("PDF");
   const [fileUrl, setFileUrl] = useState("");
   const [isRestricted, setIsRestricted] = useState(false);
   const [saving, setSaving] = useState(false);
+
+  const [deleteTarget, setDeleteTarget] = useState<any | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const fetchResources = () => {
     setLoading(true);
@@ -26,68 +34,105 @@ export default function AdminResourcesPage() {
       .then((data) => {
         if (data.resources) setResources(data.resources);
       })
-      .catch((err) => console.error(err))
+      .catch(() => showToast("Lỗi tải danh mục tài liệu.", "error"))
       .finally(() => setLoading(false));
   };
 
   useEffect(() => {
     fetchResources();
-    fetch("/api/courses")
+    fetch("/api/admin/courses")
       .then((r) => r.json())
       .then((d) => {
         if (d.courses) setCourses(d.courses);
-      });
+      })
+      .catch(() => {});
   }, []);
 
-  const openModal = () => {
+  const openCreateModal = () => {
+    setEditingId(null);
     setTitle("");
     setDescription("");
     setCourseId("none");
+    setChapter("");
+    setVersion("v1.0");
     setFileType("PDF");
     setFileUrl("");
     setIsRestricted(false);
     setIsModalOpen(true);
   };
 
-  const handleCreate = async (e: React.FormEvent) => {
+  const openEditModal = (r: any) => {
+    setEditingId(r.id);
+    setTitle(r.title);
+    setDescription(r.description || "");
+    setCourseId(r.courseId || "none");
+    setChapter(r.chapter || "");
+    setVersion(r.version || "v1.0");
+    setFileType(r.fileType);
+    setFileUrl(r.fileUrl);
+    setIsRestricted(!!r.isRestricted);
+    setIsModalOpen(true);
+  };
+
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
 
     try {
+      const method = editingId ? "PUT" : "POST";
       const res = await fetch("/api/admin/resources", {
-        method: "POST",
+        method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          id: editingId,
           title,
           description,
           courseId,
+          chapter,
+          version,
           fileType,
           fileUrl,
           isRestricted,
         }),
       });
 
+      const data = await res.json();
       if (res.ok) {
+        showToast(
+          editingId ? "Cập nhật tài liệu thành công!" : "Thêm tài liệu mới thành công!",
+          "success"
+        );
         setIsModalOpen(false);
         fetchResources();
       } else {
-        const err = await res.json();
-        alert(err.error || "Lỗi lưu tài liệu.");
+        showToast(data.error || "Lỗi lưu tài liệu.", "error");
       }
     } catch {
-      alert("Lỗi kết nối máy chủ.");
+      showToast("Lỗi kết nối máy chủ.", "error");
     } finally {
       setSaving(false);
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("Xác nhận xóa tài liệu này?")) return;
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
     try {
-      const res = await fetch(`/api/admin/resources?id=${id}`, { method: "DELETE" });
-      if (res.ok) fetchResources();
+      const res = await fetch(`/api/admin/resources?id=${deleteTarget.id}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        showToast("Đã xóa tài liệu thành công.", "success");
+        setDeleteTarget(null);
+        fetchResources();
+      } else {
+        const data = await res.json().catch(() => ({}));
+        showToast(data.error || "Lỗi xóa tài liệu.", "error");
+      }
     } catch {
-      alert("Lỗi kết nối.");
+      showToast("Lỗi kết nối máy chủ.", "error");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -96,15 +141,15 @@ export default function AdminResourcesPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-[#123B65]">
-            Quản lý Tài liệu & Học liệu số
+            Quản lý Tài liệu &amp; Học liệu số
           </h1>
           <p className="text-xs text-[#344054] mt-1">
-            Đăng tải slide bài giảng, đề cương và giáo trình cho sinh viên tham khảo.
+            Đăng tải slide bài giảng, phân loại theo chương/chủ đề, phiên bản và quản lý quyền truy cập.
           </p>
         </div>
 
         <button
-          onClick={openModal}
+          onClick={openCreateModal}
           className="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-bold bg-[#2F80ED] text-white hover:bg-[#206bc9] transition-all shadow-md shadow-[#2F80ED]/20"
         >
           <Plus className="w-4 h-4 mr-1.5" />
@@ -118,46 +163,60 @@ export default function AdminResourcesPage() {
             <div className="w-8 h-8 border-4 border-[#2F80ED] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
             <p className="text-xs text-gray-500">Đang tải danh mục tài liệu...</p>
           </div>
+        ) : resources.length === 0 ? (
+          <div className="text-center py-16">
+            <FileText className="w-10 h-10 text-gray-300 mx-auto mb-2" />
+            <p className="text-sm font-semibold text-gray-500">Chưa có tài liệu nào</p>
+          </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-[#F4F7FB] text-gray-600 font-semibold border-b border-gray-200">
                 <tr>
                   <th className="py-3 px-4">Tên Tài Liệu</th>
-                  <th className="py-3 px-3">Loại</th>
-                  <th className="py-3 px-3">Học Phần</th>
-                  <th className="py-3 px-3">Quyền Truy Cập</th>
-                  <th className="py-3 px-3">Ngày Đăng</th>
+                  <th className="py-3 px-3">Loại / Phiên bản</th>
+                  <th className="py-3 px-3">Học Phần / Chương</th>
+                  <th className="py-3 px-3">Quyền</th>
+                  <th className="py-3 px-3 text-center">Lượt Tải</th>
+                  <th className="py-3 px-3">Cập Nhật</th>
                   <th className="py-3 px-4 text-right">Hành Động</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {resources.map((r) => (
                   <tr key={r.id} className="hover:bg-gray-50/80">
-                    <td className="py-3 px-4 max-w-sm">
+                    <td className="py-3 px-4 max-w-xs">
                       <p className="font-bold text-[#123B65] line-clamp-1">{r.title}</p>
                       <p className="text-[11px] text-gray-400 line-clamp-1 mt-0.5">
                         {r.description || "—"}
                       </p>
                     </td>
 
-                    <td className="py-3 px-3">
+                    <td className="py-3 px-3 whitespace-nowrap">
                       <span className="font-mono font-bold bg-blue-100 text-[#123B65] px-2 py-0.5 rounded text-[10px]">
                         {r.fileType}
                       </span>
-                    </td>
-
-                    <td className="py-3 px-3">
-                      {r.course ? (
-                        <span className="font-semibold text-gray-700">
-                          {r.course.code}
+                      {r.version && (
+                        <span className="ml-1 text-[10px] font-mono text-gray-500">
+                          {r.version}
                         </span>
-                      ) : (
-                        <span className="text-gray-400 italic">Chung</span>
                       )}
                     </td>
 
                     <td className="py-3 px-3">
+                      {r.course ? (
+                        <span className="font-semibold text-gray-700 block">
+                          {r.course.code}
+                        </span>
+                      ) : (
+                        <span className="text-gray-400 italic block">Chung</span>
+                      )}
+                      {r.chapter && (
+                        <span className="text-[10px] text-gray-500">{r.chapter}</span>
+                      )}
+                    </td>
+
+                    <td className="py-3 px-3 whitespace-nowrap">
                       {r.isRestricted ? (
                         <span className="inline-flex items-center text-[10px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
                           <Lock className="w-3 h-3 mr-1" />
@@ -171,8 +230,12 @@ export default function AdminResourcesPage() {
                       )}
                     </td>
 
+                    <td className="py-3 px-3 text-center font-bold text-[#123B65]">
+                      {r.downloadCount ?? 0}
+                    </td>
+
                     <td className="py-3 px-3 text-gray-500 whitespace-nowrap">
-                      {formatDateVN(r.createdAt)}
+                      {formatDateVN(r.updatedAt || r.createdAt)}
                     </td>
 
                     <td className="py-3 px-4 text-right space-x-1 whitespace-nowrap">
@@ -181,12 +244,19 @@ export default function AdminResourcesPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center p-1.5 text-gray-500 hover:text-[#2F80ED] rounded"
-                        title="Xem liên kết"
+                        title="Mở liên kết"
                       >
                         <ExternalLink className="w-4 h-4" />
                       </a>
                       <button
-                        onClick={() => handleDelete(r.id)}
+                        onClick={() => openEditModal(r)}
+                        className="p-1.5 text-gray-500 hover:text-[#2F80ED] hover:bg-blue-50 rounded"
+                        title="Chỉnh sửa"
+                      >
+                        <Edit className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => setDeleteTarget(r)}
                         className="p-1.5 text-gray-400 hover:text-rose-600 rounded"
                         title="Xóa"
                       >
@@ -201,13 +271,13 @@ export default function AdminResourcesPage() {
         )}
       </div>
 
-      {/* CREATE MODAL */}
+      {/* CREATE / EDIT MODAL */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gray-100 space-y-5">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gray-100 space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
               <h3 className="text-lg font-extrabold text-[#123B65]">
-                Thêm Tài Liệu Học Tập Mới
+                {editingId ? "Chỉnh Sửa Tài Liệu" : "Thêm Tài Liệu Học Tập Mới"}
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
@@ -217,7 +287,7 @@ export default function AdminResourcesPage() {
               </button>
             </div>
 
-            <form onSubmit={handleCreate} className="space-y-4">
+            <form onSubmit={handleSave} className="space-y-4">
               <div>
                 <label className="block text-xs font-bold text-[#123B65] mb-1">
                   Tên tài liệu / Bài giảng <span className="text-rose-500">*</span>
@@ -233,9 +303,7 @@ export default function AdminResourcesPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#123B65] mb-1">
-                  Mô tả ngắn
-                </label>
+                <label className="block text-xs font-bold text-[#123B65] mb-1">Mô tả ngắn</label>
                 <textarea
                   rows={2}
                   placeholder="Mô tả tóm tắt nội dung tài liệu..."
@@ -277,18 +345,45 @@ export default function AdminResourcesPage() {
                     <option value="DOCX">DOCX (Word)</option>
                     <option value="PPTX">PPTX (PowerPoint)</option>
                     <option value="XLSX">XLSX (Excel)</option>
+                    <option value="ZIP">ZIP (Mã nguồn / Nén)</option>
                     <option value="LINK">Liên kết trực tuyến</option>
                   </select>
                 </div>
               </div>
 
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-[#123B65] mb-1">
+                    Chương / Chủ đề / Tuần học
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="VD: Chương 1 / Tuần 1"
+                    value={chapter}
+                    onChange={(e) => setChapter(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-[#123B65] mb-1">Phiên bản</label>
+                  <input
+                    type="text"
+                    placeholder="VD: v1.0"
+                    value={version}
+                    onChange={(e) => setVersion(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-mono focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                  />
+                </div>
+              </div>
+
               <div>
                 <label className="block text-xs font-bold text-[#123B65] mb-1">
-                  Đường dẫn tệp (URL / Google Drive / Github / ...) <span className="text-rose-500">*</span>
+                  Đường dẫn tệp (URL hoặc /materials/...) <span className="text-rose-500">*</span>
                 </label>
                 <input
-                  type="url"
-                  placeholder="https://drive.google.com/... hoặc https://github.com/..."
+                  type="text"
+                  placeholder="https://drive.google.com/... hoặc /materials/ten-file.pdf"
                   value={fileUrl}
                   onChange={(e) => setFileUrl(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none font-mono"
@@ -329,6 +424,16 @@ export default function AdminResourcesPage() {
           </div>
         </div>
       )}
+
+      <ConfirmModal
+        open={!!deleteTarget}
+        title="Xác nhận xóa tài liệu"
+        description={`Bạn có chắc chắn muốn xóa tài liệu "${deleteTarget?.title}"?`}
+        confirmLabel="Xóa tài liệu"
+        loading={deleting}
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

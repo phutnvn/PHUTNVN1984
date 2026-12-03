@@ -1,24 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  Calendar,
-  Clock,
-  Edit,
-  FileCheck,
-  Plus,
-  Trash2,
-  UploadCloud,
-  X,
-} from "lucide-react";
+import { Edit, Plus, Trash2, UploadCloud, X } from "lucide-react";
 import { formatDateTimeVN } from "@/lib/utils";
+import { useToast } from "@/components/ui/ToastProvider";
+import ConfirmModal from "@/components/ui/ConfirmModal";
 
 interface Assignment {
   id: string;
+  assignmentCode: string | null;
   title: string;
   courseId: string;
   description: string;
   requirements: string | null;
+  openAt: string | null;
   deadline: string;
   acceptedFormats: string;
   maxFileSizeMb: number;
@@ -34,22 +29,27 @@ interface Assignment {
 }
 
 export default function AdminAssignmentsPage() {
+  const { showToast } = useToast();
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [courses, setCourses] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Modal create/edit
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [assignmentCode, setAssignmentCode] = useState("");
   const [title, setTitle] = useState("");
   const [courseId, setCourseId] = useState("");
   const [description, setDescription] = useState("");
   const [requirements, setRequirements] = useState("");
+  const [openAt, setOpenAt] = useState("");
   const [deadline, setDeadline] = useState("");
   const [acceptedFormats, setAcceptedFormats] = useState("PDF,DOCX,ZIP");
   const [maxFileSizeMb, setMaxFileSizeMb] = useState("50");
   const [status, setStatus] = useState("OPEN");
   const [saving, setSaving] = useState(false);
+
+  const [deleteTarget, setDeleteTarget] = useState<Assignment | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const fetchAssignments = () => {
     setLoading(true);
@@ -58,30 +58,34 @@ export default function AdminAssignmentsPage() {
       .then((data) => {
         if (data.assignments) setAssignments(data.assignments);
       })
-      .catch((err) => console.error(err))
+      .catch(() => showToast("Lỗi tải danh sách bài tập.", "error"))
       .finally(() => setLoading(false));
   };
 
   useEffect(() => {
     fetchAssignments();
-    fetch("/api/courses")
+    fetch("/api/admin/courses")
       .then((res) => res.json())
       .then((data) => {
         if (data.courses) setCourses(data.courses);
-      });
+      })
+      .catch(() => {});
   }, []);
+
+  const toLocalDateTimeInput = (dateVal: Date) => {
+    const tzOffset = dateVal.getTimezoneOffset() * 60000;
+    return new Date(dateVal.getTime() - tzOffset).toISOString().slice(0, 16);
+  };
 
   const openCreateModal = () => {
     setEditingId(null);
+    setAssignmentCode("");
     setTitle("");
     setCourseId(courses[0]?.id || "");
     setDescription("");
     setRequirements("");
-    // Default deadline: 7 days from now formatted for datetime-local
-    const future = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
-    const tzOffset = future.getTimezoneOffset() * 60000;
-    const localISOTime = new Date(future.getTime() - tzOffset).toISOString().slice(0, 16);
-    setDeadline(localISOTime);
+    setOpenAt("");
+    setDeadline(toLocalDateTimeInput(new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)));
     setAcceptedFormats("PDF,DOCX,ZIP");
     setMaxFileSizeMb("50");
     setStatus("OPEN");
@@ -90,14 +94,13 @@ export default function AdminAssignmentsPage() {
 
   const openEditModal = (a: Assignment) => {
     setEditingId(a.id);
+    setAssignmentCode(a.assignmentCode || "");
     setTitle(a.title);
     setCourseId(a.courseId);
     setDescription(a.description);
     setRequirements(a.requirements || "");
-    const d = new Date(a.deadline);
-    const tzOffset = d.getTimezoneOffset() * 60000;
-    const localISOTime = new Date(d.getTime() - tzOffset).toISOString().slice(0, 16);
-    setDeadline(localISOTime);
+    setOpenAt(a.openAt ? toLocalDateTimeInput(new Date(a.openAt)) : "");
+    setDeadline(toLocalDateTimeInput(new Date(a.deadline)));
     setAcceptedFormats(a.acceptedFormats);
     setMaxFileSizeMb(String(a.maxFileSizeMb));
     setStatus(a.status);
@@ -110,10 +113,12 @@ export default function AdminAssignmentsPage() {
 
     const payload = {
       id: editingId,
+      assignmentCode,
       title,
       courseId,
       description,
       requirements,
+      openAt: openAt || null,
       deadline,
       acceptedFormats,
       maxFileSizeMb,
@@ -128,37 +133,44 @@ export default function AdminAssignmentsPage() {
         body: JSON.stringify(payload),
       });
 
+      const data = await res.json();
       if (res.ok) {
+        showToast(
+          editingId ? "Đã cập nhật bài tập!" : "Đã tạo bài tập mới thành công!",
+          "success"
+        );
         setIsModalOpen(false);
         fetchAssignments();
       } else {
-        const err = await res.json();
-        alert(err.error || "Lỗi lưu bài tập.");
+        showToast(data.error || "Lỗi lưu bài tập.", "error");
       }
     } catch {
-      alert("Lỗi kết nối máy chủ.");
+      showToast("Lỗi kết nối máy chủ.", "error");
     } finally {
       setSaving(false);
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("Bạn có chắc chắn muốn xóa bài tập này cùng toàn bộ bài nộp liên quan?"))
-      return;
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
 
     try {
-      const res = await fetch(`/api/admin/assignments?id=${id}`, {
+      const res = await fetch(`/api/admin/assignments?id=${deleteTarget.id}`, {
         method: "DELETE",
       });
-
+      const data = await res.json().catch(() => ({}));
       if (res.ok) {
+        showToast("Đã xóa bài tập thành công.", "success");
+        setDeleteTarget(null);
         fetchAssignments();
       } else {
-        const data = await res.json().catch(() => ({}));
-        alert(data.error || "Lỗi khi xóa bài tập. Vui lòng thử lại.");
+        showToast(data.error || "Lỗi khi xóa bài tập.", "error");
       }
     } catch {
-      alert("Lỗi kết nối máy chủ.");
+      showToast("Lỗi kết nối máy chủ.", "error");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -167,10 +179,10 @@ export default function AdminAssignmentsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-[#123B65]">
-            Quản lý Bài tập & Hạn nộp
+            Quản lý Bài tập &amp; Hạn nộp
           </h1>
           <p className="text-xs text-[#344054] mt-1">
-            Thiết lập các đợt nộp bài tập, quy định định dạng tệp và hạn chót cho từng học phần.
+            Thiết lập các đợt nộp bài tập, mã bài tập, thời gian mở/đóng và định dạng tệp.
           </p>
         </div>
 
@@ -190,6 +202,11 @@ export default function AdminAssignmentsPage() {
             <div className="w-8 h-8 border-4 border-[#2F80ED] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
             <p className="text-xs text-gray-500">Đang tải danh sách bài tập...</p>
           </div>
+        ) : assignments.length === 0 ? (
+          <div className="text-center py-16">
+            <UploadCloud className="w-10 h-10 text-gray-300 mx-auto mb-2" />
+            <p className="text-sm font-semibold text-gray-500">Chưa có bài tập nào</p>
+          </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
@@ -198,7 +215,7 @@ export default function AdminAssignmentsPage() {
                   <th className="py-3 px-4">Tên Bài Tập</th>
                   <th className="py-3 px-3">Học Phần</th>
                   <th className="py-3 px-3">Hạn Nộp</th>
-                  <th className="py-3 px-3">Định Dạng / Max Size</th>
+                  <th className="py-3 px-3">Định Dạng / Max</th>
                   <th className="py-3 px-3">Trạng Thái</th>
                   <th className="py-3 px-3 text-center">Đã Nộp</th>
                   <th className="py-3 px-4 text-right">Hành Động</th>
@@ -208,14 +225,21 @@ export default function AdminAssignmentsPage() {
                 {assignments.map((a) => (
                   <tr key={a.id} className="hover:bg-gray-50/80">
                     <td className="py-3 px-4 max-w-xs">
-                      <p className="font-bold text-[#123B65] line-clamp-1">{a.title}</p>
+                      <p className="font-bold text-[#123B65] line-clamp-1">
+                        {a.assignmentCode ? (
+                          <span className="font-mono text-[#2F80ED] mr-1.5">
+                            [{a.assignmentCode}]
+                          </span>
+                        ) : null}
+                        {a.title}
+                      </p>
                       <p className="text-[11px] text-gray-400 line-clamp-1 mt-0.5">
                         {a.description}
                       </p>
                     </td>
 
-                    <td className="py-3 px-3 whitespace-nowrap">
-                      <span className="font-mono font-bold bg-blue-50 text-[#123B65] px-2 py-0.5 rounded text-[11px]">
+                    <td className="py-3 px-3">
+                      <span className="font-mono font-bold text-[#123B65] bg-blue-50 px-2 py-0.5 rounded">
                         {a.course.code}
                       </span>
                     </td>
@@ -224,11 +248,11 @@ export default function AdminAssignmentsPage() {
                       {formatDateTimeVN(a.deadline)}
                     </td>
 
-                    <td className="py-3 px-3 text-gray-500">
-                      <span className="font-mono text-[11px]">{a.acceptedFormats}</span>
-                      <span className="text-[10px] text-gray-400 block">
-                        ({a.maxFileSizeMb} MB)
+                    <td className="py-3 px-3">
+                      <span className="font-mono text-[11px] text-[#123B65] font-medium block">
+                        {a.acceptedFormats}
                       </span>
+                      <span className="text-[10px] text-gray-400">({a.maxFileSizeMb} MB)</span>
                     </td>
 
                     <td className="py-3 px-3">
@@ -262,7 +286,7 @@ export default function AdminAssignmentsPage() {
                         <Edit className="w-4 h-4" />
                       </button>
                       <button
-                        onClick={() => handleDelete(a.id)}
+                        onClick={() => setDeleteTarget(a)}
                         className="p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded"
                         title="Xóa"
                       >
@@ -294,23 +318,40 @@ export default function AdminAssignmentsPage() {
             </div>
 
             <form onSubmit={handleSave} className="space-y-4">
-              <div>
-                <label className="block text-xs font-bold text-[#123B65] mb-1">
-                  Thuộc Học Phần <span className="text-rose-500">*</span>
-                </label>
-                <select
-                  value={courseId}
-                  onChange={(e) => setCourseId(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
-                  required
-                >
-                  <option value="" disabled>-- Chọn học phần --</option>
-                  {courses.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.code} — {c.name}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-[#123B65] mb-1">
+                    Thuộc Học Phần <span className="text-rose-500">*</span>
+                  </label>
+                  <select
+                    value={courseId}
+                    onChange={(e) => setCourseId(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                    required
+                  >
+                    <option value="" disabled>
+                      -- Chọn học phần --
                     </option>
-                  ))}
-                </select>
+                    {courses.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.code} — {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-[#123B65] mb-1">
+                    Mã bài tập
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="VD: BT01"
+                    value={assignmentCode}
+                    onChange={(e) => setAssignmentCode(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm font-mono uppercase focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                  />
+                </div>
               </div>
 
               <div>
@@ -329,11 +370,11 @@ export default function AdminAssignmentsPage() {
 
               <div>
                 <label className="block text-xs font-bold text-[#123B65] mb-1">
-                  Mô tả bài tập <span className="text-rose-500">*</span>
+                  Mô tả chi tiết <span className="text-rose-500">*</span>
                 </label>
                 <textarea
                   rows={3}
-                  placeholder="Mô tả mục tiêu và nội dung cơ bản của bài tập..."
+                  placeholder="Mô tả mục tiêu và nội dung chính của bài tập..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
@@ -343,11 +384,11 @@ export default function AdminAssignmentsPage() {
 
               <div>
                 <label className="block text-xs font-bold text-[#123B65] mb-1">
-                  Yêu cầu thực hiện & Đóng gói sản phẩm
+                  Yêu cầu thực hiện (Quy cách đóng gói, đặt tên tệp...)
                 </label>
                 <textarea
                   rows={3}
-                  placeholder="1. File mã nguồn định dạng .zip;&#10;2. Báo cáo định dạng .pdf;&#10;3. Quy tắc đặt tên file..."
+                  placeholder="1. Đặt tên tệp: MSSV_HoTen.zip; 2. Có file báo cáo PDF..."
                   value={requirements}
                   onChange={(e) => setRequirements(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
@@ -357,17 +398,31 @@ export default function AdminAssignmentsPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-[#123B65] mb-1">
+                    Thời gian mở bài (tùy chọn)
+                  </label>
+                  <input
+                    type="datetime-local"
+                    value={openAt}
+                    onChange={(e) => setOpenAt(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-[#123B65] mb-1">
                     Hạn nộp bài <span className="text-rose-500">*</span>
                   </label>
                   <input
                     type="datetime-local"
                     value={deadline}
                     onChange={(e) => setDeadline(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
                     required
                   />
                 </div>
+              </div>
 
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-[#123B65] mb-1">
                     Trạng thái thu bài
@@ -375,23 +430,21 @@ export default function AdminAssignmentsPage() {
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
                   >
                     <option value="OPEN">Đang nhận bài (OPEN)</option>
-                    <option value="CLOSING_SOON">Sắp đến hạn (CLOSING SOON)</option>
-                    <option value="CLOSED">Đã đóng nhận bài (CLOSED)</option>
+                    <option value="CLOSING_SOON">Sắp đến hạn</option>
+                    <option value="CLOSED">Đã đóng (CLOSED)</option>
                   </select>
                 </div>
-              </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-[#123B65] mb-1">
-                    Định dạng tệp cho phép (phân cách bằng dấu phẩy)
+                    Định dạng cho phép
                   </label>
                   <input
                     type="text"
-                    placeholder="PDF,DOCX,ZIP,SQL,CPP"
+                    placeholder="PDF,DOCX,ZIP"
                     value={acceptedFormats}
                     onChange={(e) => setAcceptedFormats(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-mono uppercase focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
@@ -406,10 +459,10 @@ export default function AdminAssignmentsPage() {
                   <input
                     type="number"
                     min="1"
-                    max="500"
+                    max="200"
                     value={maxFileSizeMb}
                     onChange={(e) => setMaxFileSizeMb(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
                     required
                   />
                 </div>
@@ -435,6 +488,18 @@ export default function AdminAssignmentsPage() {
           </div>
         </div>
       )}
+
+      <ConfirmModal
+        open={!!deleteTarget}
+        title="Xác nhận xóa bài tập"
+        description={`Bạn có chắc chắn muốn xóa bài tập "${deleteTarget?.title}" cùng toàn bộ ${
+          deleteTarget?._count?.submissions ?? 0
+        } bài nộp liên quan?`}
+        confirmLabel="Xóa bài tập"
+        loading={deleting}
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }
