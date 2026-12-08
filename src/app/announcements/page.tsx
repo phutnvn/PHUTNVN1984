@@ -54,41 +54,51 @@ export default function AnnouncementsPage() {
   }, [selectedCourse, selectedCategory, searchQuery]);
 
   return (
-    <div className="bg-white min-h-screen py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        {/* Header */}
-        <div className="border-b border-gray-200 pb-8">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#123B65]/10 text-[#123B65] text-xs font-semibold mb-3">
-            <Bell className="w-3.5 h-3.5 text-[#2F80ED]" />
+    <div className="bg-white min-h-screen pb-20">
+      {/* Editorial Page Header */}
+      <section className="bg-[#F8FAFC] bg-editorial-grid border-b border-slate-200 py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-[#0F2942] mb-3">
+            <Bell className="w-3.5 h-3.5 text-[#2563EB]" />
             <span>Bảng Tin &amp; Thông Báo Học Tập</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#123B65]">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0F2942]">
             Thông báo Giảng dạy
           </h1>
-          <p className="text-base text-[#344054] mt-2 max-w-3xl">
+          <p className="text-base text-slate-600 mt-3 max-w-3xl leading-relaxed">
             Cập nhật lịch học, lịch thi, hướng dẫn làm bài tập lớn và các thông tin quan trọng dành cho sinh viên.
           </p>
         </div>
+      </section>
 
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-8">
         {/* Filter Bar */}
-        <div className="bg-[#F4F7FB] border border-[#E4E7EC] rounded-2xl p-6 shadow-sm">
+        <div className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-5 shadow-editorial">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
             <div className="md:col-span-5 relative">
-              <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <label htmlFor="announcement-search" className="sr-only">
+                Tìm kiếm thông báo
+              </label>
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
+                id="announcement-search"
                 type="text"
                 placeholder="Tìm kiếm thông báo..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F80ED] bg-white"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] bg-white"
               />
             </div>
 
             <div className="md:col-span-4">
+              <label htmlFor="announcement-course" className="sr-only">
+                Lọc theo học phần
+              </label>
               <select
+                id="announcement-course"
                 value={selectedCourse}
                 onChange={(e) => setSelectedCourse(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F80ED] bg-white text-[#344054]"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-700 focus:border-[#2563EB]"
               >
                 <option value="all">Tất cả học phần</option>
                 <option value="general">Thông báo chung</option>
@@ -101,10 +111,14 @@ export default function AnnouncementsPage() {
             </div>
 
             <div className="md:col-span-3">
+              <label htmlFor="announcement-category" className="sr-only">
+                Lọc theo phân loại
+              </label>
               <select
+                id="announcement-category"
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F80ED] bg-white text-[#344054]"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-700 focus:border-[#2563EB]"
               >
                 <option value="all">Tất cả phân loại</option>
                 <option value="Chung">Thông báo chung</option>
@@ -119,14 +133,16 @@ export default function AnnouncementsPage() {
         {/* Announcements List */}
         {loading ? (
           <div className="text-center py-16">
-            <div className="w-8 h-8 border-4 border-[#2F80ED] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-            <p className="text-sm text-gray-500">Đang tải thông báo...</p>
+            <div className="w-8 h-8 border-2 border-[#2563EB] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+            <p className="text-sm text-slate-600">Đang tải thông báo...</p>
           </div>
         ) : announcements.length === 0 ? (
-          <div className="text-center py-16 bg-[#F4F7FB] rounded-2xl border border-dashed border-gray-300">
-            <Bell className="w-10 h-10 text-gray-300 mx-auto mb-3" />
-            <p className="text-base font-bold text-[#123B65]">Không có thông báo phù hợp</p>
-            <p className="text-xs text-gray-500 mt-1">
+          <div className="text-center py-16 bg-[#F8FAFC] rounded-2xl border border-dashed border-slate-300">
+            <Bell className="w-10 h-10 text-slate-400 mx-auto mb-3" />
+            <p className="font-serif text-xl font-bold text-[#0F2942]">
+              Không có thông báo phù hợp
+            </p>
+            <p className="text-sm text-slate-600 mt-1">
               Thử thay đổi từ khóa tìm kiếm hoặc bộ lọc học phần.
             </p>
           </div>
@@ -135,49 +151,51 @@ export default function AnnouncementsPage() {
             {announcements.map((ann) => (
               <article
                 key={ann.id}
-                className={`rounded-2xl p-6 sm:p-8 border shadow-sm transition-all ${
+                className={`rounded-2xl p-6 sm:p-8 border shadow-editorial transition-colors duration-200 ${
                   ann.isPinned
-                    ? "bg-[#F4F7FB] border-blue-200"
-                    : "bg-white border-[#E4E7EC]"
+                    ? "bg-[#F8FAFC] border-[#2563EB]/30 border-l-4 border-l-[#2563EB]"
+                    : "bg-white border-slate-200"
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div className="flex flex-wrap items-center gap-2">
                     {ann.isPinned && (
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-[#123B65] text-white">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#0F2942] text-white">
                         <Pin className="w-3 h-3 mr-1" />
                         Ghim quan trọng
                       </span>
                     )}
                     {ann.category && (
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-blue-100 text-[#123B65]">
-                        <Tag className="w-3 h-3 mr-1" />
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-blue-50 text-[#0F2942] border border-blue-200/70">
+                        <Tag className="w-3 h-3 mr-1 text-[#2563EB]" />
                         {ann.category}
                       </span>
                     )}
                     {ann.course ? (
                       <Link
                         href={`/teaching/${encodeURIComponent(ann.course.code)}`}
-                        className="text-xs font-bold text-[#2F80ED] hover:underline"
+                        className="text-xs font-semibold text-[#2563EB] hover:text-[#0F2942] hover:underline transition-colors"
                       >
                         {ann.course.code} — {ann.course.name}
                       </Link>
                     ) : (
-                      <span className="text-xs font-semibold text-gray-500">
+                      <span className="text-xs font-medium text-slate-500">
                         Thông báo chung
                       </span>
                     )}
                   </div>
 
-                  <div className="flex items-center text-xs text-gray-500">
-                    <Calendar className="w-3.5 h-3.5 mr-1.5 text-gray-400" />
+                  <div className="flex items-center text-xs text-slate-500">
+                    <Calendar className="w-3.5 h-3.5 mr-1.5 text-slate-400" />
                     <span>Đăng ngày: {formatDateVN(ann.createdAt)}</span>
                   </div>
                 </div>
 
-                <h2 className="text-xl font-bold text-[#123B65] mb-3">{ann.title}</h2>
+                <h2 className="font-serif text-2xl font-bold text-[#0F2942] mb-2.5">
+                  {ann.title}
+                </h2>
 
-                <div className="text-sm text-[#344054] leading-relaxed whitespace-pre-line">
+                <div className="text-sm text-slate-600 leading-relaxed whitespace-pre-line max-w-4xl">
                   {ann.content}
                 </div>
               </article>

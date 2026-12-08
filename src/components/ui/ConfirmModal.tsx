@@ -28,39 +28,49 @@ export default function ConfirmModal({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gray-100 space-y-4">
+    <div
+      className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirm-modal-title"
+    >
+      <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
         <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center gap-3">
             <div
               className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                 variant === "danger"
-                  ? "bg-rose-50 text-rose-600"
-                  : "bg-blue-50 text-[#2F80ED]"
+                  ? "bg-rose-50 text-rose-600 border border-rose-200"
+                  : "bg-blue-50 text-[#2563EB] border border-blue-200"
               }`}
             >
               <AlertTriangle className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-extrabold text-[#123B65]">{title}</h3>
+            <h3
+              id="confirm-modal-title"
+              className="font-serif text-xl font-bold text-[#0F2942]"
+            >
+              {title}
+            </h3>
           </div>
           <button
             type="button"
             onClick={onCancel}
-            className="p-1 text-gray-400 hover:text-gray-600 rounded"
+            className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors"
             aria-label="Đóng"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <p className="text-xs text-[#344054] leading-relaxed pl-13">{description}</p>
+        <p className="text-sm text-slate-600 leading-relaxed">{description}</p>
 
-        <div className="flex space-x-3 pt-2">
+        <div className="flex gap-3 pt-2">
           <button
             type="button"
             onClick={onCancel}
             disabled={loading}
-            className="w-1/2 py-2.5 px-4 rounded-xl border border-gray-200 text-xs font-semibold text-gray-600 hover:bg-gray-100 disabled:opacity-50"
+            className="w-1/2 py-2.5 px-4 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 transition-colors"
           >
             {cancelLabel}
           </button>
@@ -68,10 +78,10 @@ export default function ConfirmModal({
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className={`w-1/2 py-2.5 px-4 rounded-xl text-xs font-bold text-white shadow-md disabled:bg-gray-400 transition-colors ${
+            className={`w-1/2 py-2.5 px-4 rounded-lg text-xs font-semibold text-white disabled:bg-slate-400 transition-colors ${
               variant === "danger"
                 ? "bg-rose-600 hover:bg-rose-700"
-                : "bg-[#2F80ED] hover:bg-[#206bc9]"
+                : "bg-[#2563EB] hover:bg-[#1D4ED8]"
             }`}
           >
             {loading ? "Đang xử lý..." : confirmLabel}

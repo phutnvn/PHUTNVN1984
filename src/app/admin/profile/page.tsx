@@ -127,159 +127,165 @@ export default function AdminProfilePage() {
   if (loading) {
     return (
       <div className="py-20 text-center">
-        <div className="w-8 h-8 border-4 border-[#2F80ED] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-        <p className="text-xs text-gray-500">Đang nạp dữ liệu hồ sơ...</p>
+        <div className="w-8 h-8 border-2 border-[#2563EB] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+        <p className="text-xs text-slate-500">Đang nạp dữ liệu hồ sơ...</p>
       </div>
     );
   }
 
   return (
     <div className="space-y-6 max-w-5xl">
-      <div>
-        <h1 className="text-2xl font-extrabold text-[#123B65]">
+      <div className="pb-5 border-b border-slate-200">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
+          Lý lịch học thuật
+        </p>
+        <h1 className="font-serif text-3xl font-bold text-[#0F2942] mt-1">
           Quản lý Hồ sơ Giảng viên
         </h1>
-        <p className="text-xs text-[#344054] mt-1">
+        <p className="text-sm text-slate-600 mt-1">
           Chỉnh sửa thông tin cá nhân, liên hệ, học vấn, quá trình công tác và nghiên cứu hiển thị công khai trên toàn website.
         </p>
       </div>
 
       {success && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center space-x-2">
+        <div
+          role="status"
+          className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-2.5"
+        >
           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>{success}</span>
         </div>
       )}
 
-      <form onSubmit={handleSave} className="space-y-8">
+      <form onSubmit={handleSave} className="space-y-6">
         {/* 1. Basic Info */}
-        <div className="bg-white border border-[#E4E7EC] rounded-3xl p-6 sm:p-8 shadow-xs space-y-5">
-          <h2 className="text-base font-extrabold text-[#123B65] border-b border-gray-100 pb-3">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-editorial space-y-5">
+          <h2 className="font-serif text-xl font-bold text-[#0F2942] border-b border-slate-100 pb-3">
             1. Thông tin cơ bản &amp; Liên hệ
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label className="block text-xs font-bold text-[#123B65] mb-1.5">
-                Họ và tên hiển thị <span className="text-rose-500">*</span>
+              <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                Họ và tên hiển thị <span className="text-rose-600">*</span>
               </label>
               <input
                 type="text"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#123B65] mb-1.5">
-                Chức danh / Vị trí <span className="text-rose-500">*</span>
+              <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                Chức danh / Vị trí <span className="text-rose-600">*</span>
               </label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
                 required
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#123B65] mb-1.5">
+            <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
               Dòng khẩu hiệu học thuật (Tagline)
             </label>
             <input
               type="text"
               value={tagline}
               onChange={(e) => setTagline(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label className="block text-xs font-bold text-[#123B65] mb-1.5">
-                Email công tác <span className="text-rose-500">*</span>
+              <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                Email công tác <span className="text-rose-600">*</span>
               </label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-mono focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm font-mono text-slate-900 focus:border-[#2563EB]"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#123B65] mb-1.5">
+              <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
                 Số điện thoại
               </label>
               <input
                 type="text"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             <div>
-              <label className="block text-xs font-bold text-[#123B65] mb-1.5">
+              <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
                 Đơn vị công tác (Khoa / Trường)
               </label>
               <input
                 type="text"
                 value={workplace}
                 onChange={(e) => setWorkplace(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#123B65] mb-1.5">
+              <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
                 Văn phòng làm việc
               </label>
               <input
                 type="text"
                 value={officeLocation}
                 onChange={(e) => setOfficeLocation(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#123B65] mb-1.5">
+              <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
                 Địa chỉ cơ quan
               </label>
               <input
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#123B65] mb-1.5">
+            <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
               Tiểu sử &amp; Định hướng giáo dục (Bio)
             </label>
             <textarea
               rows={4}
               value={bio}
               onChange={(e) => setBio(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none leading-relaxed"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB] leading-relaxed"
             />
           </div>
         </div>
 
         {/* 2. Education */}
-        <div className="bg-white border border-[#E4E7EC] rounded-3xl p-6 sm:p-8 shadow-xs space-y-4">
-          <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-            <h2 className="text-base font-extrabold text-[#123B65]">2. Học vấn &amp; Bằng cấp</h2>
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-editorial space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 className="font-serif text-xl font-bold text-[#0F2942]">2. Học vấn &amp; Bằng cấp</h2>
             <button
               type="button"
               onClick={() =>
@@ -288,14 +294,14 @@ export default function AdminProfilePage() {
                   { degree: "", institution: "", period: "", description: "" },
                 ])
               }
-              className="inline-flex items-center px-3 py-1.5 rounded-xl bg-blue-50 text-[#2F80ED] text-xs font-bold hover:bg-blue-100"
+              className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#2563EB] text-xs font-semibold hover:bg-blue-100 transition-colors"
             >
               <Plus className="w-3.5 h-3.5 mr-1" /> Thêm mục
             </button>
           </div>
 
           {education.map((edu, idx) => (
-            <div key={idx} className="p-4 rounded-2xl bg-[#F4F7FB] border border-gray-200 space-y-3">
+            <div key={idx} className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <input
                   type="text"
@@ -306,7 +312,7 @@ export default function AdminProfilePage() {
                     next[idx].degree = e.target.value;
                     setEducation(next);
                   }}
-                  className="px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                  className="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs text-slate-900"
                 />
                 <input
                   type="text"
@@ -317,7 +323,7 @@ export default function AdminProfilePage() {
                     next[idx].institution = e.target.value;
                     setEducation(next);
                   }}
-                  className="px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                  className="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs text-slate-900"
                 />
                 <div className="flex gap-2">
                   <input
@@ -329,13 +335,14 @@ export default function AdminProfilePage() {
                       next[idx].period = e.target.value;
                       setEducation(next);
                     }}
-                    className="flex-1 px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                    className="flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs text-slate-900"
                   />
                   <button
                     type="button"
                     onClick={() => setEducation(education.filter((_, i) => i !== idx))}
-                    className="p-2 text-rose-500 hover:bg-rose-50 rounded-xl"
+                    className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                     title="Xóa"
+                    aria-label="Xóa mục học vấn"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -350,16 +357,16 @@ export default function AdminProfilePage() {
                   next[idx].description = e.target.value;
                   setEducation(next);
                 }}
-                className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs text-slate-900"
               />
             </div>
           ))}
         </div>
 
         {/* 3. Teaching Experience */}
-        <div className="bg-white border border-[#E4E7EC] rounded-3xl p-6 sm:p-8 shadow-xs space-y-4">
-          <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-            <h2 className="text-base font-extrabold text-[#123B65]">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-editorial space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 className="font-serif text-xl font-bold text-[#0F2942]">
               3. Quá trình công tác &amp; Giảng dạy
             </h2>
             <button
@@ -370,14 +377,14 @@ export default function AdminProfilePage() {
                   { role: "", organization: "", period: "", description: "" },
                 ])
               }
-              className="inline-flex items-center px-3 py-1.5 rounded-xl bg-blue-50 text-[#2F80ED] text-xs font-bold hover:bg-blue-100"
+              className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#2563EB] text-xs font-semibold hover:bg-blue-100 transition-colors"
             >
               <Plus className="w-3.5 h-3.5 mr-1" /> Thêm mục
             </button>
           </div>
 
           {teachingExp.map((exp, idx) => (
-            <div key={idx} className="p-4 rounded-2xl bg-[#F4F7FB] border border-gray-200 space-y-3">
+            <div key={idx} className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <input
                   type="text"
@@ -388,7 +395,7 @@ export default function AdminProfilePage() {
                     next[idx].role = e.target.value;
                     setTeachingExp(next);
                   }}
-                  className="px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                  className="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs text-slate-900"
                 />
                 <input
                   type="text"
@@ -399,7 +406,7 @@ export default function AdminProfilePage() {
                     next[idx].organization = e.target.value;
                     setTeachingExp(next);
                   }}
-                  className="px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                  className="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs text-slate-900"
                 />
                 <div className="flex gap-2">
                   <input
@@ -411,13 +418,14 @@ export default function AdminProfilePage() {
                       next[idx].period = e.target.value;
                       setTeachingExp(next);
                     }}
-                    className="flex-1 px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                    className="flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs text-slate-900"
                   />
                   <button
                     type="button"
                     onClick={() => setTeachingExp(teachingExp.filter((_, i) => i !== idx))}
-                    className="p-2 text-rose-500 hover:bg-rose-50 rounded-xl"
+                    className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                     title="Xóa"
+                    aria-label="Xóa mục công tác"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -432,29 +440,29 @@ export default function AdminProfilePage() {
                   next[idx].description = e.target.value;
                   setTeachingExp(next);
                 }}
-                className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs text-slate-900"
               />
             </div>
           ))}
         </div>
 
         {/* 4. Research Areas & Activities & Social Links */}
-        <div className="bg-white border border-[#E4E7EC] rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-editorial space-y-6">
           <div className="space-y-4">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-              <h2 className="text-base font-extrabold text-[#123B65]">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h2 className="font-serif text-xl font-bold text-[#0F2942]">
                 4. Chuyên môn &amp; Lĩnh vực nghiên cứu
               </h2>
               <button
                 type="button"
                 onClick={() => setResearch([...research, { topic: "", description: "" }])}
-                className="inline-flex items-center px-3 py-1.5 rounded-xl bg-blue-50 text-[#2F80ED] text-xs font-bold hover:bg-blue-100"
+                className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#2563EB] text-xs font-semibold hover:bg-blue-100 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5 mr-1" /> Thêm lĩnh vực
               </button>
             </div>
             {research.map((r, idx) => (
-              <div key={idx} className="p-4 rounded-2xl bg-[#F4F7FB] border border-gray-200 space-y-2">
+              <div key={idx} className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-2">
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -465,12 +473,13 @@ export default function AdminProfilePage() {
                       next[idx].topic = e.target.value;
                       setResearch(next);
                     }}
-                    className="flex-1 px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                    className="flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs text-slate-900"
                   />
                   <button
                     type="button"
                     onClick={() => setResearch(research.filter((_, i) => i !== idx))}
-                    className="p-2 text-rose-500 hover:bg-rose-50 rounded-xl"
+                    className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                    aria-label="Xóa lĩnh vực nghiên cứu"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -484,15 +493,15 @@ export default function AdminProfilePage() {
                     next[idx].description = e.target.value;
                     setResearch(next);
                   }}
-                  className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs text-slate-900"
                 />
               </div>
             ))}
           </div>
 
           <div className="space-y-4">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-              <h2 className="text-base font-extrabold text-[#123B65]">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h2 className="font-serif text-xl font-bold text-[#0F2942]">
                 5. Thành tích, Chứng chỉ &amp; Hoạt động chuyên môn
               </h2>
               <button
@@ -500,13 +509,13 @@ export default function AdminProfilePage() {
                 onClick={() =>
                   setActivities([...activities, { title: "", year: "", description: "" }])
                 }
-                className="inline-flex items-center px-3 py-1.5 rounded-xl bg-blue-50 text-[#2F80ED] text-xs font-bold hover:bg-blue-100"
+                className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#2563EB] text-xs font-semibold hover:bg-blue-100 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5 mr-1" /> Thêm hoạt động
               </button>
             </div>
             {activities.map((a, idx) => (
-              <div key={idx} className="p-4 rounded-2xl bg-[#F4F7FB] border border-gray-200 space-y-2">
+              <div key={idx} className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-2">
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -517,7 +526,7 @@ export default function AdminProfilePage() {
                       next[idx].title = e.target.value;
                       setActivities(next);
                     }}
-                    className="flex-1 px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                    className="flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs text-slate-900"
                   />
                   <input
                     type="text"
@@ -528,12 +537,13 @@ export default function AdminProfilePage() {
                       next[idx].year = e.target.value;
                       setActivities(next);
                     }}
-                    className="w-28 px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                    className="w-28 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs text-slate-900"
                   />
                   <button
                     type="button"
                     onClick={() => setActivities(activities.filter((_, i) => i !== idx))}
-                    className="p-2 text-rose-500 hover:bg-rose-50 rounded-xl"
+                    className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                    aria-label="Xóa hoạt động"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -547,21 +557,21 @@ export default function AdminProfilePage() {
                     next[idx].description = e.target.value;
                     setActivities(next);
                   }}
-                  className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs text-slate-900"
                 />
               </div>
             ))}
           </div>
 
           <div className="space-y-4">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-              <h2 className="text-base font-extrabold text-[#123B65]">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h2 className="font-serif text-xl font-bold text-[#0F2942]">
                 6. Liên kết nền tảng học thuật
               </h2>
               <button
                 type="button"
                 onClick={() => setSocialLinks([...socialLinks, { platform: "", url: "" }])}
-                className="inline-flex items-center px-3 py-1.5 rounded-xl bg-blue-50 text-[#2F80ED] text-xs font-bold hover:bg-blue-100"
+                className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#2563EB] text-xs font-semibold hover:bg-blue-100 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5 mr-1" /> Thêm liên kết
               </button>
@@ -577,7 +587,7 @@ export default function AdminProfilePage() {
                     next[idx].platform = e.target.value;
                     setSocialLinks(next);
                   }}
-                  className="sm:w-1/3 px-3 py-2 rounded-xl border border-gray-200 bg-[#F4F7FB] text-xs"
+                  className="sm:w-1/3 px-3 py-2 rounded-lg border border-slate-300 bg-[#F8FAFC] text-xs text-slate-900"
                 />
                 <input
                   type="url"
@@ -588,12 +598,13 @@ export default function AdminProfilePage() {
                     next[idx].url = e.target.value;
                     setSocialLinks(next);
                   }}
-                  className="flex-1 px-3 py-2 rounded-xl border border-gray-200 bg-[#F4F7FB] text-xs font-mono"
+                  className="flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-[#F8FAFC] text-xs font-mono text-slate-900"
                 />
                 <button
                   type="button"
                   onClick={() => setSocialLinks(socialLinks.filter((_, i) => i !== idx))}
-                  className="p-2 text-rose-500 hover:bg-rose-50 rounded-xl self-start"
+                  className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg self-start transition-colors"
+                  aria-label="Xóa liên kết"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -606,7 +617,7 @@ export default function AdminProfilePage() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center px-8 py-3.5 rounded-xl text-sm font-bold bg-[#2F80ED] text-white hover:bg-[#206bc9] disabled:bg-gray-400 transition-all shadow-md"
+            className="inline-flex items-center px-7 py-3 rounded-lg text-sm font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] disabled:bg-slate-400 transition-colors"
           >
             <Save className="w-4 h-4 mr-2" />
             <span>{saving ? "Đang lưu..." : "Lưu Toàn Bộ Hồ Sơ"}</span>

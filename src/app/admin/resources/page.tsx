@@ -138,127 +138,136 @@ export default function AdminResourcesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#123B65]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
+            Kho học liệu số
+          </p>
+          <h1 className="font-serif text-3xl font-bold text-[#0F2942] mt-1">
             Quản lý Tài liệu &amp; Học liệu số
           </h1>
-          <p className="text-xs text-[#344054] mt-1">
+          <p className="text-sm text-slate-600 mt-1">
             Đăng tải slide bài giảng, phân loại theo chương/chủ đề, phiên bản và quản lý quyền truy cập.
           </p>
         </div>
 
         <button
+          type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-bold bg-[#2F80ED] text-white hover:bg-[#206bc9] transition-all shadow-md shadow-[#2F80ED]/20"
+          className="inline-flex items-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-colors duration-200 shrink-0"
         >
           <Plus className="w-4 h-4 mr-1.5" />
           Thêm tài liệu mới
         </button>
       </div>
 
-      <div className="bg-white border border-[#E4E7EC] rounded-2xl overflow-hidden shadow-xs">
+      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-editorial">
         {loading ? (
           <div className="text-center py-16">
-            <div className="w-8 h-8 border-4 border-[#2F80ED] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-            <p className="text-xs text-gray-500">Đang tải danh mục tài liệu...</p>
+            <div className="w-8 h-8 border-2 border-[#2563EB] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+            <p className="text-xs text-slate-500">Đang tải danh mục tài liệu...</p>
           </div>
         ) : resources.length === 0 ? (
           <div className="text-center py-16">
-            <FileText className="w-10 h-10 text-gray-300 mx-auto mb-2" />
-            <p className="text-sm font-semibold text-gray-500">Chưa có tài liệu nào</p>
+            <FileText className="w-10 h-10 text-slate-300 mx-auto mb-2" />
+            <p className="font-serif text-lg font-bold text-[#0F2942]">Chưa có tài liệu nào</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F4F7FB] text-gray-600 font-semibold border-b border-gray-200">
+              <thead className="bg-[#F8FAFC] text-slate-600 font-semibold border-b border-slate-200">
                 <tr>
-                  <th className="py-3 px-4">Tên Tài Liệu</th>
-                  <th className="py-3 px-3">Loại / Phiên bản</th>
-                  <th className="py-3 px-3">Học Phần / Chương</th>
-                  <th className="py-3 px-3">Quyền</th>
-                  <th className="py-3 px-3 text-center">Lượt Tải</th>
-                  <th className="py-3 px-3">Cập Nhật</th>
-                  <th className="py-3 px-4 text-right">Hành Động</th>
+                  <th className="py-3.5 px-4">Tên Tài Liệu</th>
+                  <th className="py-3.5 px-3">Loại / Phiên bản</th>
+                  <th className="py-3.5 px-3">Học Phần / Chương</th>
+                  <th className="py-3.5 px-3">Quyền</th>
+                  <th className="py-3.5 px-3 text-center">Lượt Tải</th>
+                  <th className="py-3.5 px-3">Cập Nhật</th>
+                  <th className="py-3.5 px-4 text-right">Hành Động</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-slate-100">
                 {resources.map((r) => (
-                  <tr key={r.id} className="hover:bg-gray-50/80">
-                    <td className="py-3 px-4 max-w-xs">
-                      <p className="font-bold text-[#123B65] line-clamp-1">{r.title}</p>
-                      <p className="text-[11px] text-gray-400 line-clamp-1 mt-0.5">
+                  <tr key={r.id} className="hover:bg-slate-50 transition-colors">
+                    <td className="py-3.5 px-4 max-w-xs">
+                      <p className="font-semibold text-[#0F2942] line-clamp-1">{r.title}</p>
+                      <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
                         {r.description || "—"}
                       </p>
                     </td>
 
-                    <td className="py-3 px-3 whitespace-nowrap">
-                      <span className="font-mono font-bold bg-blue-100 text-[#123B65] px-2 py-0.5 rounded text-[10px]">
+                    <td className="py-3.5 px-3 whitespace-nowrap">
+                      <span className="font-mono font-bold bg-[#0F2942]/5 border border-[#0F2942]/10 text-[#0F2942] px-2 py-0.5 rounded-md text-[11px]">
                         {r.fileType}
                       </span>
                       {r.version && (
-                        <span className="ml-1 text-[10px] font-mono text-gray-500">
+                        <span className="ml-1.5 text-[11px] font-mono text-slate-500">
                           {r.version}
                         </span>
                       )}
                     </td>
 
-                    <td className="py-3 px-3">
+                    <td className="py-3.5 px-3">
                       {r.course ? (
-                        <span className="font-semibold text-gray-700 block">
+                        <span className="font-mono font-semibold text-[#0F2942] block">
                           {r.course.code}
                         </span>
                       ) : (
-                        <span className="text-gray-400 italic block">Chung</span>
+                        <span className="text-slate-400 italic block">Chung</span>
                       )}
                       {r.chapter && (
-                        <span className="text-[10px] text-gray-500">{r.chapter}</span>
+                        <span className="text-[11px] text-slate-500">{r.chapter}</span>
                       )}
                     </td>
 
-                    <td className="py-3 px-3 whitespace-nowrap">
+                    <td className="py-3.5 px-3 whitespace-nowrap">
                       {r.isRestricted ? (
-                        <span className="inline-flex items-center text-[10px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                        <span className="inline-flex items-center text-[11px] font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
                           <Lock className="w-3 h-3 mr-1" />
                           Nội bộ
                         </span>
                       ) : (
-                        <span className="inline-flex items-center text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                        <span className="inline-flex items-center text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
                           <Unlock className="w-3 h-3 mr-1" />
                           Công khai
                         </span>
                       )}
                     </td>
 
-                    <td className="py-3 px-3 text-center font-bold text-[#123B65]">
+                    <td className="py-3.5 px-3 text-center font-serif text-base font-bold text-[#0F2942]">
                       {r.downloadCount ?? 0}
                     </td>
 
-                    <td className="py-3 px-3 text-gray-500 whitespace-nowrap">
+                    <td className="py-3.5 px-3 text-slate-600 whitespace-nowrap">
                       {formatDateVN(r.updatedAt || r.createdAt)}
                     </td>
 
-                    <td className="py-3 px-4 text-right space-x-1 whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-right space-x-1 whitespace-nowrap">
                       <a
                         href={r.fileUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center p-1.5 text-gray-500 hover:text-[#2F80ED] rounded"
+                        className="inline-flex items-center p-2 text-slate-600 hover:text-[#2563EB] hover:bg-blue-50 rounded-lg transition-colors"
                         title="Mở liên kết"
+                        aria-label={`Mở ${r.title}`}
                       >
                         <ExternalLink className="w-4 h-4" />
                       </a>
                       <button
+                        type="button"
                         onClick={() => openEditModal(r)}
-                        className="p-1.5 text-gray-500 hover:text-[#2F80ED] hover:bg-blue-50 rounded"
+                        className="p-2 text-slate-600 hover:text-[#2563EB] hover:bg-blue-50 rounded-lg transition-colors"
                         title="Chỉnh sửa"
+                        aria-label={`Chỉnh sửa ${r.title}`}
                       >
                         <Edit className="w-4 h-4" />
                       </button>
                       <button
+                        type="button"
                         onClick={() => setDeleteTarget(r)}
-                        className="p-1.5 text-gray-400 hover:text-rose-600 rounded"
+                        className="p-2 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                         title="Xóa"
+                        aria-label={`Xóa ${r.title}`}
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -273,15 +282,25 @@ export default function AdminResourcesPage() {
 
       {/* CREATE / EDIT MODAL */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gray-100 space-y-5 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-              <h3 className="text-lg font-extrabold text-[#123B65]">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="resource-edit-modal-title"
+        >
+          <div className="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
+              <h3
+                id="resource-edit-modal-title"
+                className="font-serif text-2xl font-bold text-[#0F2942]"
+              >
                 {editingId ? "Chỉnh Sửa Tài Liệu" : "Thêm Tài Liệu Học Tập Mới"}
               </h3>
               <button
+                type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 text-gray-400 hover:text-gray-600 rounded"
+                className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors"
+                aria-label="Đóng"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -289,39 +308,39 @@ export default function AdminResourcesPage() {
 
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[#123B65] mb-1">
-                  Tên tài liệu / Bài giảng <span className="text-rose-500">*</span>
+                <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                  Tên tài liệu / Bài giảng <span className="text-rose-600">*</span>
                 </label>
                 <input
                   type="text"
                   placeholder="VD: Giáo trình & Slide Chương 3 - Next.js App Router"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#123B65] mb-1">Mô tả ngắn</label>
+                <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">Mô tả ngắn</label>
                 <textarea
                   rows={2}
                   placeholder="Mô tả tóm tắt nội dung tài liệu..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#123B65] mb-1">
+                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
                     Thuộc học phần
                   </label>
                   <select
                     value={courseId}
                     onChange={(e) => setCourseId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-900 focus:border-[#2563EB]"
                   >
                     <option value="none">-- Tài liệu chung --</option>
                     {courses.map((c) => (
@@ -333,13 +352,13 @@ export default function AdminResourcesPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#123B65] mb-1">
+                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
                     Loại định dạng
                   </label>
                   <select
                     value={fileType}
                     onChange={(e) => setFileType(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-900 focus:border-[#2563EB]"
                   >
                     <option value="PDF">PDF</option>
                     <option value="DOCX">DOCX (Word)</option>
@@ -353,7 +372,7 @@ export default function AdminResourcesPage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#123B65] mb-1">
+                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
                     Chương / Chủ đề / Tuần học
                   </label>
                   <input
@@ -361,61 +380,61 @@ export default function AdminResourcesPage() {
                     placeholder="VD: Chương 1 / Tuần 1"
                     value={chapter}
                     onChange={(e) => setChapter(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#123B65] mb-1">Phiên bản</label>
+                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">Phiên bản</label>
                   <input
                     type="text"
                     placeholder="VD: v1.0"
                     value={version}
                     onChange={(e) => setVersion(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-mono focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs font-mono text-slate-900 focus:border-[#2563EB]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#123B65] mb-1">
-                  Đường dẫn tệp (URL hoặc /materials/...) <span className="text-rose-500">*</span>
+                <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                  Đường dẫn tệp (URL hoặc /materials/...) <span className="text-rose-600">*</span>
                 </label>
                 <input
                   type="text"
                   placeholder="https://drive.google.com/... hoặc /materials/ten-file.pdf"
                   value={fileUrl}
                   onChange={(e) => setFileUrl(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none font-mono"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 font-mono focus:border-[#2563EB]"
                   required
                 />
               </div>
 
-              <div className="flex items-center space-x-2 pt-1">
+              <div className="flex items-center gap-2 pt-1">
                 <input
                   type="checkbox"
                   id="restricted-check"
                   checked={isRestricted}
                   onChange={(e) => setIsRestricted(e.target.checked)}
-                  className="rounded border-gray-300 text-[#2F80ED] focus:ring-[#2F80ED]"
+                  className="rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB]"
                 />
-                <label htmlFor="restricted-check" className="text-xs font-semibold text-[#123B65]">
+                <label htmlFor="restricted-check" className="text-xs font-semibold text-[#0F2942]">
                   Chỉ dành cho sinh viên nội bộ của học phần (Có gắn nhãn Nội bộ)
                 </label>
               </div>
 
-              <div className="flex space-x-3 pt-3">
+              <div className="flex gap-3 pt-3">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="w-1/2 py-2.5 px-4 rounded-xl border border-gray-200 text-xs font-semibold text-gray-600 hover:bg-gray-100"
+                  className="w-1/2 py-2.5 px-4 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
                 >
                   Hủy bỏ
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="w-1/2 py-2.5 px-4 rounded-xl bg-[#2F80ED] text-xs font-bold text-white hover:bg-[#206bc9] disabled:bg-gray-400 shadow-md"
+                  className="w-1/2 py-2.5 px-4 rounded-lg bg-[#2563EB] text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:bg-slate-400 transition-colors"
                 >
                   {saving ? "Đang lưu..." : "Lưu Tài Liệu"}
                 </button>

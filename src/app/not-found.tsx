@@ -3,24 +3,28 @@ import { ArrowLeft, FileQuestion } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[70vh] flex items-center justify-center px-4 py-16 bg-[#F4F7FB]">
-      <div className="text-center max-w-md bg-white p-8 sm:p-10 rounded-3xl border border-[#E4E7EC] shadow-sm space-y-4">
-        <div className="w-16 h-16 rounded-2xl bg-blue-50 text-[#123B65] flex items-center justify-center mx-auto">
-          <FileQuestion className="w-8 h-8 text-[#2F80ED]" />
+    <div className="min-h-[70vh] flex items-center justify-center px-4 py-16 bg-[#F8FAFC] bg-editorial-grid">
+      <div className="text-center max-w-md bg-white p-8 sm:p-10 rounded-2xl border border-slate-200 shadow-editorial space-y-5">
+        <div className="w-14 h-14 rounded-xl bg-slate-100 text-[#0F2942] flex items-center justify-center mx-auto border border-slate-200">
+          <FileQuestion className="w-7 h-7 text-[#2563EB]" />
         </div>
-        <h1 className="text-4xl font-extrabold text-[#123B65]">404</h1>
-        <h2 className="text-lg font-bold text-[#123B65]">
-          Không Tìm Thấy Trang Yêu Cầu
-        </h2>
-        <p className="text-xs text-[#344054] leading-relaxed">
+        <div className="space-y-1.5">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
+            Lỗi 404
+          </p>
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#0F2942]">
+            Không Tìm Thấy Trang
+          </h1>
+        </div>
+        <p className="text-sm text-slate-600 leading-relaxed">
           Đường dẫn bạn vừa truy cập không tồn tại hoặc tài liệu đã được chuyển sang vị trí khác.
         </p>
         <div className="pt-2">
           <Link
             href="/"
-            className="inline-flex items-center px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#123B65] hover:bg-[#1f4b7a] transition-all shadow-sm"
+            className="inline-flex items-center px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#0F2942] hover:bg-[#163A5F] transition-colors duration-200"
           >
-            <ArrowLeft className="w-3.5 h-3.5 mr-1.5" />
+            <ArrowLeft className="w-4 h-4 mr-2" />
             Quay về Trang chủ
           </Link>
         </div>

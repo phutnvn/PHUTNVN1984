@@ -69,74 +69,81 @@ export default function AdminMessagesPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-extrabold text-[#123B65]">
+      <div className="pb-5 border-b border-slate-200">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
+          Trao đổi trực tuyến
+        </p>
+        <h1 className="font-serif text-3xl font-bold text-[#0F2942] mt-1">
           Hòm Thư Liên Hệ Từ Sinh Viên
         </h1>
-        <p className="text-xs text-[#344054] mt-1">
+        <p className="text-sm text-slate-600 mt-1">
           Các tin nhắn gửi từ biểu mẫu liên hệ trực tuyến trên website.
         </p>
       </div>
 
-      <div className="bg-white border border-[#E4E7EC] rounded-2xl overflow-hidden shadow-xs">
+      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-editorial">
         {loading ? (
           <div className="text-center py-16">
-            <div className="w-8 h-8 border-4 border-[#2F80ED] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-            <p className="text-xs text-gray-500">Đang tải thư liên hệ...</p>
+            <div className="w-8 h-8 border-2 border-[#2563EB] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+            <p className="text-xs text-slate-500">Đang tải thư liên hệ...</p>
           </div>
         ) : messages.length === 0 ? (
           <div className="text-center py-16">
-            <Mail className="w-10 h-10 text-gray-300 mx-auto mb-2" />
-            <p className="text-sm font-semibold text-gray-500">Hòm thư trống</p>
-            <p className="text-xs text-gray-400 mt-0.5">Chưa có tin nhắn liên hệ mới nào.</p>
+            <Mail className="w-10 h-10 text-slate-300 mx-auto mb-2" />
+            <p className="font-serif text-lg font-bold text-[#0F2942]">Hòm thư trống</p>
+            <p className="text-xs text-slate-500 mt-0.5">Chưa có tin nhắn liên hệ mới nào.</p>
           </div>
         ) : (
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-slate-100">
             {messages.map((msg) => (
               <div
                 key={msg.id}
                 className={`p-6 transition-colors flex flex-col sm:flex-row sm:items-start justify-between gap-4 ${
-                  msg.isRead ? "bg-white" : "bg-blue-50/40"
+                  msg.isRead ? "bg-white" : "bg-blue-50/40 border-l-4 border-l-[#2563EB]"
                 }`}
               >
                 <div className="space-y-2 max-w-3xl">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
-                      className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${
+                      className={`inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold ${
                         msg.isRead
-                          ? "bg-gray-100 text-gray-600"
-                          : "bg-blue-600 text-white"
+                          ? "bg-slate-100 text-slate-600"
+                          : "bg-[#2563EB] text-white"
                       }`}
                     >
                       {msg.isRead ? "Đã đọc" : "Chưa đọc"}
                     </span>
-                    <strong className="text-xs text-[#123B65]">{msg.fullName}</strong>
-                    <span className="text-xs font-mono text-gray-500">
+                    <strong className="text-xs text-[#0F2942]">{msg.fullName}</strong>
+                    <span className="text-xs font-mono text-slate-500">
                       &lt;{msg.email}&gt;
                     </span>
-                    <span className="text-[11px] text-gray-400">
-                      • {formatDateTimeVN(msg.createdAt)}
+                    <span className="text-xs text-slate-500">
+                      &bull; {formatDateTimeVN(msg.createdAt)}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-[#123B65]">{msg.subject}</h3>
-                  <p className="text-xs text-[#344054] leading-relaxed whitespace-pre-line bg-gray-50/80 p-3.5 rounded-xl border border-gray-100">
+                  <h3 className="font-serif text-xl font-bold text-[#0F2942]">{msg.subject}</h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line bg-[#F8FAFC] p-4 rounded-xl border border-slate-200/80">
                     {msg.content}
                   </p>
                 </div>
 
-                <div className="flex items-center space-x-2 shrink-0">
+                <div className="flex items-center gap-1.5 shrink-0">
                   <button
+                    type="button"
                     onClick={() => toggleRead(msg.id, msg.isRead)}
-                    className="p-2 text-gray-500 hover:text-[#2F80ED] hover:bg-gray-100 rounded-lg transition-colors"
+                    className="p-2 text-slate-600 hover:text-[#2563EB] hover:bg-blue-50 rounded-lg transition-colors"
                     title={msg.isRead ? "Đánh dấu chưa đọc" : "Đánh dấu đã đọc"}
+                    aria-label={msg.isRead ? "Đánh dấu chưa đọc" : "Đánh dấu đã đọc"}
                   >
                     {msg.isRead ? <Mail className="w-4 h-4" /> : <MailOpen className="w-4 h-4" />}
                   </button>
                   <button
+                    type="button"
                     onClick={() => setDeleteTarget(msg)}
-                    className="p-2 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                    className="p-2 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                     title="Xóa thư"
+                    aria-label="Xóa thư"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>

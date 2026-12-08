@@ -58,23 +58,31 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="lg:col-span-7 bg-white border border-[#E4E7EC] rounded-3xl p-8 sm:p-10 shadow-sm space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold text-[#123B65]">Gửi Tin nhắn Trực tuyến</h2>
-        <p className="text-xs text-[#344054] mt-1">
+    <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-7 sm:p-9 shadow-editorial space-y-6">
+      <div className="pb-4 border-b border-slate-100">
+        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0F2942]">
+          Gửi Tin nhắn Trực tuyến
+        </h2>
+        <p className="text-sm text-slate-600 mt-1.5">
           Điền thông tin vào biểu mẫu dưới đây để gửi câu hỏi hoặc thắc mắc về học phần tới Giảng viên.
         </p>
       </div>
 
       {successMsg && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center space-x-2">
+        <div
+          role="status"
+          className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-2.5"
+        >
           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>{successMsg}</span>
         </div>
       )}
 
       {errorMsg && (
-        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center space-x-2">
+        <div
+          role="alert"
+          className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm flex items-center gap-2.5"
+        >
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{errorMsg}</span>
         </div>
@@ -83,58 +91,74 @@ export default function ContactForm() {
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold text-[#123B65] mb-1.5">
-              Họ và tên của bạn <span className="text-rose-500">*</span>
+            <label
+              htmlFor="contact-fullname"
+              className="block text-xs font-semibold text-[#0F2942] mb-1.5"
+            >
+              Họ và tên của bạn <span className="text-rose-600">*</span>
             </label>
             <input
+              id="contact-fullname"
               type="text"
               placeholder="Nguyễn Văn A"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] bg-white"
               required
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#123B65] mb-1.5">
-              Địa chỉ Email phản hồi <span className="text-rose-500">*</span>
+            <label
+              htmlFor="contact-email"
+              className="block text-xs font-semibold text-[#0F2942] mb-1.5"
+            >
+              Địa chỉ Email phản hồi <span className="text-rose-600">*</span>
             </label>
             <input
+              id="contact-email"
               type="email"
               placeholder="email@student.edu.vn"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] bg-white"
               required
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-bold text-[#123B65] mb-1.5">
-            Chủ đề trao đổi <span className="text-rose-500">*</span>
+          <label
+            htmlFor="contact-subject"
+            className="block text-xs font-semibold text-[#0F2942] mb-1.5"
+          >
+            Chủ đề trao đổi <span className="text-rose-600">*</span>
           </label>
           <input
+            id="contact-subject"
             type="text"
             placeholder="VD: Thắc mắc về bài tập lớn môn Lập trình Web..."
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] bg-white"
             required
           />
         </div>
 
         <div>
-          <label className="block text-xs font-bold text-[#123B65] mb-1.5">
-            Nội dung chi tiết <span className="text-rose-500">*</span>
+          <label
+            htmlFor="contact-content"
+            className="block text-xs font-semibold text-[#0F2942] mb-1.5"
+          >
+            Nội dung chi tiết <span className="text-rose-600">*</span>
           </label>
           <textarea
+            id="contact-content"
             rows={5}
             placeholder="Kính thưa Thầy, em có câu hỏi về nội dung..."
             value={content}
             onChange={(e) => setContent(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#2F80ED] focus:outline-none"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] bg-white"
             required
           />
         </div>
@@ -142,7 +166,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full py-3.5 px-6 rounded-xl text-sm font-bold text-white bg-[#123B65] hover:bg-[#1a4a7e] disabled:bg-gray-400 transition-all shadow-md flex items-center justify-center space-x-2"
+          className="w-full py-3.5 px-6 rounded-lg text-sm font-semibold text-white bg-[#0F2942] hover:bg-[#163A5F] disabled:bg-slate-400 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
         >
           <Send className="w-4 h-4" />
           <span>{submitting ? "Đang gửi tin nhắn..." : "Gửi tin nhắn đến Giảng viên"}</span>

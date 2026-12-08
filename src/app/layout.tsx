@@ -1,12 +1,23 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Crimson_Pro } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { prisma } from "@/lib/prisma";
 
-const inter = Inter({ subsets: ["latin", "vietnamese"], variable: "--font-inter" });
+const inter = Inter({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const crimsonPro = Crimson_Pro({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-crimson",
+  display: "swap",
+});
 
 export const viewport = {
   width: "device-width",
@@ -96,8 +107,8 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang="vi" className={inter.variable}>
-      <body className="min-h-screen flex flex-col bg-white text-[#1d2939] antialiased selection:bg-[#2F80ED] selection:text-white">
+    <html lang="vi" className={`${inter.variable} ${crimsonPro.variable}`}>
+      <body className="min-h-screen flex flex-col bg-white text-[#0F172A] font-sans antialiased selection:bg-[#2563EB] selection:text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
