@@ -44,7 +44,7 @@ export default function Navbar() {
       } z-50 transition-colors duration-200 ${
         transparentHeroHeader
           ? "bg-transparent border-b border-transparent"
-          : "bg-[#F9FAF8]/95 backdrop-blur-md border-b border-[#D6DFE3]"
+          : "bg-white/95 backdrop-blur-md border-b border-[#D5E2F2]"
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
@@ -54,8 +54,8 @@ export default function Navbar() {
             href="/"
             className={`font-serif text-xl sm:text-2xl font-semibold tracking-tight shrink-0 transition-colors duration-200 ${
               transparentHeroHeader
-                ? "text-white hover:text-[#B9E6D8]"
-                : "text-[#0B1F2E] hover:text-[#0F6E56]"
+                ? "text-white hover:text-[#BAE6FD]"
+                : "text-[#032357] hover:text-[#0052CC]"
             }`}
           >
             Trịnh Minh Phú
@@ -80,17 +80,17 @@ export default function Navbar() {
                     transparentHeroHeader
                       ? isActive
                         ? "text-white font-semibold"
-                        : "text-white/80 hover:text-white"
+                        : "text-white/90 hover:text-white"
                       : isActive
-                      ? "text-[#0B1F2E] font-semibold"
-                      : "text-[#4A5D6A] hover:text-[#0B1F2E]"
+                      ? "text-[#032357] font-semibold"
+                      : "text-[#425B76] hover:text-[#032357]"
                   }`}
                 >
                   {item.label}
                   {isActive && (
                     <span
                       className={`absolute left-0 right-0 -bottom-1 h-[2px] rounded-full ${
-                        transparentHeroHeader ? "bg-[#5EEAD4]" : "bg-[#0F6E56]"
+                        transparentHeroHeader ? "bg-[#FBBF24]" : "bg-[#0052CC]"
                       }`}
                     />
                   )}
@@ -100,7 +100,7 @@ export default function Navbar() {
 
             <div
               className={`h-4 w-px ${
-                transparentHeroHeader ? "bg-white/20" : "bg-[#D6DFE3]"
+                transparentHeroHeader ? "bg-white/25" : "bg-[#D5E2F2]"
               }`}
               aria-hidden="true"
             />
@@ -109,8 +109,8 @@ export default function Navbar() {
               href="/admin"
               className={`text-sm font-medium transition-colors duration-200 whitespace-nowrap inline-flex items-center gap-1.5 ${
                 transparentHeroHeader
-                  ? "text-white/80 hover:text-white"
-                  : "text-[#4A5D6A] hover:text-[#0B1F2E]"
+                  ? "text-white/90 hover:text-white"
+                  : "text-[#425B76] hover:text-[#032357]"
               }`}
               title="Khu vực dành cho giảng viên quản lý"
             >
@@ -120,7 +120,11 @@ export default function Navbar() {
 
             <Link
               href="/submissions"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#0F6E56] hover:bg-[#0B5643] transition-colors duration-200 whitespace-nowrap"
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors duration-200 whitespace-nowrap ${
+                transparentHeroHeader
+                  ? "bg-white text-[#032357] hover:bg-[#EAF3FF]"
+                  : "bg-[#0052CC] text-white hover:bg-[#003E9E]"
+              }`}
             >
               <UploadCloud className="w-4 h-4" />
               <span>Nộp bài tập</span>
@@ -131,7 +135,11 @@ export default function Navbar() {
           <div className="flex items-center lg:hidden gap-2 shrink-0">
             <Link
               href="/submissions"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg text-sm font-semibold bg-[#0F6E56] hover:bg-[#0B5643] text-white transition-colors duration-200 whitespace-nowrap"
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg text-sm font-semibold transition-colors duration-200 whitespace-nowrap ${
+                transparentHeroHeader
+                  ? "bg-white text-[#032357] hover:bg-[#EAF3FF]"
+                  : "bg-[#0052CC] text-white hover:bg-[#003E9E]"
+              }`}
             >
               <UploadCloud className="w-4 h-4" />
               <span>Nộp bài</span>
@@ -141,8 +149,8 @@ export default function Navbar() {
               type="button"
               className={`p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg transition-colors duration-200 ${
                 transparentHeroHeader
-                  ? "text-white hover:bg-white/10"
-                  : "text-[#0B1F2E] hover:bg-[#EEF2F0]"
+                  ? "text-white hover:bg-white/15"
+                  : "text-[#032357] hover:bg-[#EDF4FC]"
               }`}
               aria-label={isOpen ? "Đóng menu" : "Mở menu"}
               aria-expanded={isOpen}
@@ -155,8 +163,8 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="lg:hidden border-t border-[#D6DFE3] bg-[#F9FAF8] px-5 pt-3 pb-6 shadow-editorial">
-          <nav aria-label="Điều hướng di động" className="divide-y divide-[#D6DFE3]/70">
+        <div className="lg:hidden border-t border-[#D5E2F2] bg-white px-5 pt-3 pb-6 shadow-editorial">
+          <nav aria-label="Điều hướng di động" className="divide-y divide-[#D5E2F2]/70">
             {NAV_ITEMS.map((item) => {
               const isActive =
                 item.href === "/"
@@ -170,13 +178,13 @@ export default function Navbar() {
                   onClick={() => setIsOpen(false)}
                   className={`flex items-center justify-between py-3.5 text-base transition-colors duration-200 ${
                     isActive
-                      ? "text-[#0F6E56] font-semibold"
-                      : "text-[#0D1B24] hover:text-[#0F6E56]"
+                      ? "text-[#0052CC] font-semibold"
+                      : "text-[#032357] hover:text-[#0052CC]"
                   }`}
                 >
                   <span>{item.label}</span>
                   {isActive && (
-                    <span className="w-2 h-2 rounded-full bg-[#0F6E56]" aria-hidden="true" />
+                    <span className="w-2 h-2 rounded-full bg-[#0052CC]" aria-hidden="true" />
                   )}
                 </Link>
               );
@@ -185,9 +193,9 @@ export default function Navbar() {
             <Link
               href="/admin"
               onClick={() => setIsOpen(false)}
-              className="flex items-center gap-2 py-3.5 text-base font-medium text-[#4A5D6A] hover:text-[#0B1F2E] transition-colors duration-200"
+              className="flex items-center gap-2 py-3.5 text-base font-medium text-[#425B76] hover:text-[#032357] transition-colors duration-200"
             >
-              <ShieldCheck className="w-4 h-4 text-[#0F6E56]" />
+              <ShieldCheck className="w-4 h-4 text-[#0052CC]" />
               <span>Cổng quản trị giảng viên</span>
             </Link>
           </nav>
