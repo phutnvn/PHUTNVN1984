@@ -3,174 +3,47 @@
 @tailwind utilities;
 
 :root {
-  --bg-page: #F9FAF8;
-  --bg-surface: #FFFFFF;
-  --bg-mist: #EEF2F0;
-  --ink-primary: #0D1B24;
-  --ink-deep: #0B1F2E;
-  --ink-muted: #4A5D6A;
-  --accent-viridian: #0F6E56;
-  --accent-viridian-hover: #0B5643;
-  --accent-viridian-soft: #E6F3EF;
-  --border-hairline: #D6DFE3;
-
-  /* Strict 3-size body scale */
-  --text-heading: clamp(1.75rem, 2.5vw, 2.25rem);
-  --text-body: 1rem;
-  --text-sm: 0.875rem;
+  --primary-dark: #123B65;
+  --accent-blue: #2F80ED;
+  --bg-surface: #F4F7FB;
+  --text-muted: #344054;
 }
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    background-color: var(--bg-page);
-  }
-
-  body {
-    color: var(--ink-primary);
-    background-color: var(--bg-page);
-    font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-    font-size: var(--text-body);
-    line-height: 1.65;
-    overflow-x: hidden;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  }
-
-  h1, h2, .font-editorial {
-    font-family: var(--font-newsreader), "Newsreader", Georgia, serif;
-    letter-spacing: -0.028em;
-  }
-
-  h3, h4 {
-    letter-spacing: -0.015em;
-  }
-
-  a, button, [role="button"] {
-    cursor: pointer;
-  }
-
-  a:focus-visible,
-  button:focus-visible,
-  input:focus-visible,
-  select:focus-visible,
-  textarea:focus-visible {
-    outline: 2px solid var(--accent-viridian);
-    outline-offset: 2px;
-  }
+body {
+  color: #1d2939;
+  background-color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
 }
 
-/* Tabular figures for codes, counts, dates, and grades without a 3rd monospace font */
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Consistent body-scale utilities */
-.type-heading {
-  font-family: var(--font-newsreader), "Newsreader", Georgia, serif;
-  font-size: var(--text-heading);
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-}
-
-.type-body {
-  font-size: var(--text-body);
-  line-height: 1.65;
-}
-
-.type-sm {
-  font-size: var(--text-sm);
-  line-height: 1.5;
-}
-
-/* Architectural hairline grid for subtle surface texture */
-.bg-architectural-grid,
-.bg-editorial-grid {
-  background-image:
-    linear-gradient(to right, rgba(15, 41, 66, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 41, 66, 0.04) 1px, transparent 1px);
-  background-size: 36px 36px;
-}
-
-.card-hover {
-  transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
-}
-
-.card-hover:hover {
-  border-color: #CBD5E1;
-  box-shadow: 0 4px 12px rgba(15, 41, 66, 0.06), 0 12px 28px rgba(15, 41, 66, 0.08);
-}
-
-/* Hero entrance animation (visible at rest, smooth kinetic reveal) */
-@keyframes heroRise {
-  from {
-    opacity: 0.01;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-hero-rise {
-  animation: heroRise 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-hero-rise-delay-1 {
-  animation: heroRise 640ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
-}
-
-.animate-hero-rise-delay-2 {
-  animation: heroRise 640ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
-}
-
-/* Calibrated surface transition (explicit properties only) */
-.surface-lift {
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.surface-lift:hover {
-  transform: translateY(-2px);
-}
-
-/* Custom refined scrollbar */
+/* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-mist);
+  background: #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #b8c6cc;
+  background: #cbd5e1;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #8ea3ad;
+  background: #94a3b8;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+.subtle-border {
+  border: 1px solid #E4E7EC;
+}
 
-  .animate-hero-rise,
-  .animate-hero-rise-delay-1,
-  .animate-hero-rise-delay-2 {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
+.card-hover {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
 
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(18, 59, 101, 0.08), 0 8px 10px -6px rgba(18, 59, 101, 0.04);
 }

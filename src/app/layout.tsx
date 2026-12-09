@@ -1,25 +1,12 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Newsreader } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { prisma } from "@/lib/prisma";
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
+const inter = Inter({ subsets: ["latin", "vietnamese"], variable: "--font-inter" });
 
 export const viewport = {
   width: "device-width",
@@ -32,11 +19,11 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://phutnvn-1984.verce
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Trịnh Minh Phú | Giảng viên Khoa Toán - Tin, Trường Đại học Khoa học",
-    template: "%s | Trịnh Minh Phú",
+    default: "TRINH MINH PHU | Giảng viên Khoa Toán - Tin, Trường Đại học Khoa học",
+    template: "%s | TRINH MINH PHU",
   },
   description:
-    "Cổng thông tin học thuật cá nhân của giảng viên Trịnh Minh Phú (Khoa Toán - Tin, Trường Đại học Khoa học): Giảng dạy, kho tài liệu số và hệ thống nộp bài tập trực tuyến an toàn dành cho sinh viên.",
+    "Cổng thông tin học thuật cá nhân của giảng viên Trịnh Minh Phú (Khoa Toán - Tin, Trường Đại học Khoa học) — Giảng dạy, kho tài liệu số và hệ thống nộp bài tập trực tuyến an toàn dành cho sinh viên.",
   keywords: [
     "Trịnh Minh Phú",
     "Giảng viên CNTT",
@@ -52,8 +39,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "vi_VN",
     url: SITE_URL,
-    siteName: "Trịnh Minh Phú | Cổng thông tin học thuật",
-    title: "Trịnh Minh Phú | Giảng viên Công nghệ Thông tin",
+    siteName: "TRINH MINH PHU — Cổng thông tin học thuật",
+    title: "TRINH MINH PHU | Giảng viên Công nghệ Thông tin",
     description:
       "Giới thiệu giảng viên, học phần giảng dạy, kho học liệu số và hệ thống thu bài tập trực tuyến dành cho sinh viên.",
     images: [
@@ -61,7 +48,7 @@ export const metadata: Metadata = {
         url: "/images/lecturer-portrait.jpg",
         width: 1080,
         height: 810,
-        alt: "ThS. Trịnh Minh Phú, Giảng viên Khoa Toán - Tin",
+        alt: "ThS. Trịnh Minh Phú — Giảng viên Khoa Toán - Tin",
       },
     ],
   },
@@ -109,8 +96,8 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang="vi" className={`${jakarta.variable} ${newsreader.variable}`}>
-      <body className="min-h-screen flex flex-col bg-[#F9FAF8] text-[#0D1B24] font-sans antialiased selection:bg-[#0F6E56] selection:text-white">
+    <html lang="vi" className={inter.variable}>
+      <body className="min-h-screen flex flex-col bg-white text-[#1d2939] antialiased selection:bg-[#2F80ED] selection:text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
