@@ -178,10 +178,10 @@ export default function AdminAssignmentsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#0F6E56]">
             Quản trị đào tạo
           </p>
-          <h1 className="font-serif text-3xl font-bold text-[#0F2942] mt-1">
+          <h1 className="font-serif text-3xl font-bold text-[#0B1F2E] mt-1">
             Quản lý Bài tập &amp; Hạn nộp
           </h1>
           <p className="text-sm text-slate-600 mt-1">
@@ -192,7 +192,7 @@ export default function AdminAssignmentsPage() {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-colors duration-200 shrink-0"
+          className="inline-flex items-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#0F6E56] text-white hover:bg-[#0B5643] transition-colors duration-200 shrink-0"
         >
           <Plus className="w-4 h-4 mr-1.5" />
           Tạo bài tập mới
@@ -203,18 +203,18 @@ export default function AdminAssignmentsPage() {
       <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-editorial">
         {loading ? (
           <div className="text-center py-16">
-            <div className="w-8 h-8 border-2 border-[#2563EB] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+            <div className="w-8 h-8 border-2 border-[#0F6E56] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
             <p className="text-xs text-slate-500">Đang tải danh sách bài tập...</p>
           </div>
         ) : assignments.length === 0 ? (
           <div className="text-center py-16">
             <UploadCloud className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-            <p className="font-serif text-lg font-bold text-[#0F2942]">Chưa có bài tập nào</p>
+            <p className="font-serif text-lg font-bold text-[#0B1F2E]">Chưa có bài tập nào</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F8FAFC] text-slate-600 font-semibold border-b border-slate-200">
+              <thead className="bg-[#F9FAF8] text-slate-600 font-semibold border-b border-slate-200">
                 <tr>
                   <th className="py-3.5 px-4">Tên Bài Tập</th>
                   <th className="py-3.5 px-3">Học Phần</th>
@@ -229,9 +229,9 @@ export default function AdminAssignmentsPage() {
                 {assignments.map((a) => (
                   <tr key={a.id} className="hover:bg-slate-50 transition-colors">
                     <td className="py-3.5 px-4 max-w-xs">
-                      <p className="font-semibold text-[#0F2942] line-clamp-1">
+                      <p className="font-semibold text-[#0B1F2E] line-clamp-1">
                         {a.assignmentCode ? (
-                          <span className="font-mono text-[#2563EB] mr-1.5">
+                          <span className="tabular-nums text-[#0F6E56] mr-1.5">
                             [{a.assignmentCode}]
                           </span>
                         ) : null}
@@ -243,7 +243,7 @@ export default function AdminAssignmentsPage() {
                     </td>
 
                     <td className="py-3.5 px-3">
-                      <span className="font-mono font-bold text-[#0F2942] bg-[#0F2942]/5 border border-[#0F2942]/10 px-2 py-0.5 rounded-md">
+                      <span className="tabular-nums font-bold text-[#0B1F2E] bg-[#0B1F2E]/5 border border-[#0B1F2E]/10 px-2 py-0.5 rounded-md">
                         {a.course.code}
                       </span>
                     </td>
@@ -253,7 +253,7 @@ export default function AdminAssignmentsPage() {
                     </td>
 
                     <td className="py-3.5 px-3">
-                      <span className="font-mono text-[11px] text-[#0F2942] font-medium block">
+                      <span className="tabular-nums text-[11px] text-[#0B1F2E] font-medium block">
                         {a.acceptedFormats}
                       </span>
                       <span className="text-[11px] text-slate-500">({a.maxFileSizeMb} MB)</span>
@@ -277,7 +277,7 @@ export default function AdminAssignmentsPage() {
                       </span>
                     </td>
 
-                    <td className="py-3.5 px-3 text-center font-serif text-base font-bold text-[#0F2942]">
+                    <td className="py-3.5 px-3 text-center font-serif text-base font-bold text-[#0B1F2E]">
                       {a._count?.submissions ?? 0}
                     </td>
 
@@ -285,7 +285,7 @@ export default function AdminAssignmentsPage() {
                       <button
                         type="button"
                         onClick={() => openEditModal(a)}
-                        className="p-2 text-slate-600 hover:text-[#2563EB] hover:bg-blue-50 rounded-lg transition-colors"
+                        className="p-2 text-slate-600 hover:text-[#0F6E56] hover:bg-blue-50 rounded-lg transition-colors"
                         title="Chỉnh sửa"
                         aria-label={`Chỉnh sửa ${a.title}`}
                       >
@@ -321,7 +321,7 @@ export default function AdminAssignmentsPage() {
             <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
               <h3
                 id="assignment-edit-modal-title"
-                className="font-serif text-2xl font-bold text-[#0F2942]"
+                className="font-serif text-2xl font-bold text-[#0B1F2E]"
               >
                 {editingId ? "Chỉnh Sửa Bài Tập" : "Tạo Bài Tập Mới"}
               </h3>
@@ -338,13 +338,13 @@ export default function AdminAssignmentsPage() {
             <form onSubmit={handleSave} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                     Thuộc Học Phần <span className="text-rose-600">*</span>
                   </label>
                   <select
                     value={courseId}
                     onChange={(e) => setCourseId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white text-slate-900 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white text-slate-900 focus:border-[#0F6E56]"
                     required
                   >
                     <option value="" disabled>
@@ -359,7 +359,7 @@ export default function AdminAssignmentsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                     Mã bài tập
                   </label>
                   <input
@@ -367,13 +367,13 @@ export default function AdminAssignmentsPage() {
                     placeholder="VD: BT01"
                     value={assignmentCode}
                     onChange={(e) => setAssignmentCode(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-mono uppercase text-slate-900 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs sm:text-sm tabular-nums uppercase text-slate-900 focus:border-[#0F6E56]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                   Tiêu đề bài tập <span className="text-rose-600">*</span>
                 </label>
                 <input
@@ -381,13 +381,13 @@ export default function AdminAssignmentsPage() {
                   placeholder="VD: Bài tập lớn: Xây dựng hệ thống Web Full-stack..."
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#0F6E56]"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                   Mô tả chi tiết <span className="text-rose-600">*</span>
                 </label>
                 <textarea
@@ -395,13 +395,13 @@ export default function AdminAssignmentsPage() {
                   placeholder="Mô tả mục tiêu và nội dung chính của bài tập..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#0F6E56]"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                   Yêu cầu thực hiện (Quy cách đóng gói, đặt tên tệp...)
                 </label>
                 <textarea
@@ -409,32 +409,32 @@ export default function AdminAssignmentsPage() {
                   placeholder="1. Đặt tên tệp: MSSV_HoTen.zip; 2. Có file báo cáo PDF..."
                   value={requirements}
                   onChange={(e) => setRequirements(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#0F6E56]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                     Thời gian mở bài (tùy chọn)
                   </label>
                   <input
                     type="datetime-local"
                     value={openAt}
                     onChange={(e) => setOpenAt(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#0F6E56]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                     Hạn nộp bài <span className="text-rose-600">*</span>
                   </label>
                   <input
                     type="datetime-local"
                     value={deadline}
                     onChange={(e) => setDeadline(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#0F6E56]"
                     required
                   />
                 </div>
@@ -442,13 +442,13 @@ export default function AdminAssignmentsPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                     Trạng thái thu bài
                   </label>
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-900 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-900 focus:border-[#0F6E56]"
                   >
                     <option value="OPEN">Đang nhận bài (OPEN)</option>
                     <option value="CLOSING_SOON">Sắp đến hạn</option>
@@ -457,7 +457,7 @@ export default function AdminAssignmentsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                     Định dạng cho phép
                   </label>
                   <input
@@ -465,13 +465,13 @@ export default function AdminAssignmentsPage() {
                     placeholder="PDF,DOCX,ZIP"
                     value={acceptedFormats}
                     onChange={(e) => setAcceptedFormats(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs font-mono uppercase text-slate-900 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs tabular-nums uppercase text-slate-900 focus:border-[#0F6E56]"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                     Dung lượng tối đa (MB)
                   </label>
                   <input
@@ -480,7 +480,7 @@ export default function AdminAssignmentsPage() {
                     max="200"
                     value={maxFileSizeMb}
                     onChange={(e) => setMaxFileSizeMb(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#0F6E56]"
                     required
                   />
                 </div>
@@ -497,7 +497,7 @@ export default function AdminAssignmentsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="w-1/2 py-2.5 px-4 rounded-lg bg-[#2563EB] text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:bg-slate-400 transition-colors"
+                  className="w-1/2 py-2.5 px-4 rounded-lg bg-[#0F6E56] text-xs font-semibold text-white hover:bg-[#0B5643] disabled:bg-slate-400 transition-colors"
                 >
                   {saving ? "Đang lưu..." : "Lưu Bài Tập"}
                 </button>

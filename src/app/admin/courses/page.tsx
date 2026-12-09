@@ -165,10 +165,10 @@ export default function AdminCoursesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#0F6E56]">
             Chương trình giảng dạy
           </p>
-          <h1 className="font-serif text-3xl font-bold text-[#0F2942] mt-1">
+          <h1 className="font-serif text-3xl font-bold text-[#0B1F2E] mt-1">
             Quản lý Học phần Giảng dạy
           </h1>
           <p className="text-sm text-slate-600 mt-1">
@@ -179,7 +179,7 @@ export default function AdminCoursesPage() {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-colors duration-200 shrink-0"
+          className="inline-flex items-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#0F6E56] text-white hover:bg-[#0B5643] transition-colors duration-200 shrink-0"
         >
           <Plus className="w-4 h-4 mr-1.5" />
           Thêm học phần mới
@@ -190,18 +190,18 @@ export default function AdminCoursesPage() {
       <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-editorial">
         {loading ? (
           <div className="text-center py-16">
-            <div className="w-8 h-8 border-2 border-[#2563EB] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+            <div className="w-8 h-8 border-2 border-[#0F6E56] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
             <p className="text-xs text-slate-500">Đang tải danh sách môn học...</p>
           </div>
         ) : courses.length === 0 ? (
           <div className="text-center py-16">
             <BookOpen className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-            <p className="font-serif text-lg font-bold text-[#0F2942]">Chưa có học phần nào</p>
+            <p className="font-serif text-lg font-bold text-[#0B1F2E]">Chưa có học phần nào</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F8FAFC] text-slate-600 font-semibold border-b border-slate-200">
+              <thead className="bg-[#F9FAF8] text-slate-600 font-semibold border-b border-slate-200">
                 <tr>
                   <th className="py-3.5 px-4">Mã Môn</th>
                   <th className="py-3.5 px-3">Tên Môn Học</th>
@@ -217,12 +217,12 @@ export default function AdminCoursesPage() {
                 {courses.map((c) => (
                   <tr key={c.id} className="hover:bg-slate-50 transition-colors">
                     <td className="py-3.5 px-4">
-                      <span className="font-mono font-bold text-[#0F2942] bg-[#0F2942]/5 border border-[#0F2942]/10 px-2 py-0.5 rounded-md">
+                      <span className="tabular-nums font-bold text-[#0B1F2E] bg-[#0B1F2E]/5 border border-[#0B1F2E]/10 px-2 py-0.5 rounded-md">
                         {c.code}
                       </span>
                     </td>
                     <td className="py-3.5 px-3">
-                      <p className="font-semibold text-[#0F2942]">{c.name}</p>
+                      <p className="font-semibold text-[#0B1F2E]">{c.name}</p>
                       <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
                         {c.description}
                       </p>
@@ -234,10 +234,10 @@ export default function AdminCoursesPage() {
                     <td className="py-3.5 px-3 text-slate-600 whitespace-nowrap">
                       {c.semester} &mdash; {c.academicYear}
                     </td>
-                    <td className="py-3.5 px-3 text-center font-serif text-base font-bold text-[#0F2942]">
+                    <td className="py-3.5 px-3 text-center font-serif text-base font-bold text-[#0B1F2E]">
                       {c._count?.assignments ?? 0}
                     </td>
-                    <td className="py-3.5 px-3 text-center font-serif text-base font-bold text-[#0F2942]">
+                    <td className="py-3.5 px-3 text-center font-serif text-base font-bold text-[#0B1F2E]">
                       {c._count?.resources ?? 0}
                     </td>
                     <td className="py-3.5 px-3">
@@ -255,7 +255,7 @@ export default function AdminCoursesPage() {
                       <button
                         type="button"
                         onClick={() => openEditModal(c)}
-                        className="p-2 text-slate-600 hover:text-[#2563EB] hover:bg-blue-50 rounded-lg transition-colors"
+                        className="p-2 text-slate-600 hover:text-[#0F6E56] hover:bg-blue-50 rounded-lg transition-colors"
                         title="Chỉnh sửa"
                         aria-label={`Chỉnh sửa ${c.code}`}
                       >
@@ -291,7 +291,7 @@ export default function AdminCoursesPage() {
             <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
               <h3
                 id="course-modal-title"
-                className="font-serif text-2xl font-bold text-[#0F2942]"
+                className="font-serif text-2xl font-bold text-[#0B1F2E]"
               >
                 {editingId ? "Chỉnh Sửa Học Phần" : "Thêm Học Phần Mới"}
               </h3>
@@ -308,7 +308,7 @@ export default function AdminCoursesPage() {
             <form onSubmit={handleSave} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                     Mã môn học <span className="text-rose-600">*</span>
                   </label>
                   <input
@@ -316,13 +316,13 @@ export default function AdminCoursesPage() {
                     placeholder="VD: IT3010"
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-mono uppercase text-slate-900 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs sm:text-sm tabular-nums uppercase text-slate-900 focus:border-[#0F6E56]"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                     Tên môn học <span className="text-rose-600">*</span>
                   </label>
                   <input
@@ -330,7 +330,7 @@ export default function AdminCoursesPage() {
                     placeholder="VD: Lập trình Web Nâng cao"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs sm:text-sm text-slate-900 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs sm:text-sm text-slate-900 focus:border-[#0F6E56]"
                     required
                   />
                 </div>
@@ -338,7 +338,7 @@ export default function AdminCoursesPage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                     Số tín chỉ
                   </label>
                   <input
@@ -348,11 +348,11 @@ export default function AdminCoursesPage() {
                     placeholder="3"
                     value={credits}
                     onChange={(e) => setCredits(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#0F6E56]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                     Tổng số tiết
                   </label>
                   <input
@@ -362,13 +362,13 @@ export default function AdminCoursesPage() {
                     placeholder="45"
                     value={lessonHours}
                     onChange={(e) => setLessonHours(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#0F6E56]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                   Mô tả môn học <span className="text-rose-600">*</span>
                 </label>
                 <textarea
@@ -376,13 +376,13 @@ export default function AdminCoursesPage() {
                   placeholder="Mô tả tóm tắt nội dung và mục tiêu học phần..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#0F6E56]"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                   Đối tượng sinh viên
                 </label>
                 <input
@@ -390,12 +390,12 @@ export default function AdminCoursesPage() {
                   placeholder="VD: Sinh viên năm 3 ngành CNTT..."
                   value={targetStudents}
                   onChange={(e) => setTargetStudents(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#0F6E56]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                   Chuẩn đầu ra / Mục tiêu học tập (phân cách bằng dấu chấm phẩy ;)
                 </label>
                 <textarea
@@ -403,12 +403,12 @@ export default function AdminCoursesPage() {
                   placeholder="1. Thành thạo Next.js; 2. Thiết kế RESTful API; 3. Triển khai Cloud"
                   value={objectives}
                   onChange={(e) => setObjectives(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#0F6E56]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                   Khung đề cương chi tiết
                 </label>
                 <textarea
@@ -416,28 +416,28 @@ export default function AdminCoursesPage() {
                   placeholder="Chương 1: ... | Chương 2: ... | Chương 3: ..."
                   value={syllabus}
                   onChange={(e) => setSyllabus(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#0F6E56]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">Học kỳ</label>
+                  <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">Học kỳ</label>
                   <input
                     type="text"
                     value={semester}
                     onChange={(e) => setSemester(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#0F6E56]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">Năm học</label>
+                  <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">Năm học</label>
                   <input
                     type="text"
                     value={academicYear}
                     onChange={(e) => setAcademicYear(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#0F6E56]"
                   />
                 </div>
               </div>
@@ -448,9 +448,9 @@ export default function AdminCoursesPage() {
                   id="course-active"
                   checked={isActive}
                   onChange={(e) => setIsActive(e.target.checked)}
-                  className="rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB]"
+                  className="rounded border-slate-300 text-[#0F6E56] focus:ring-[#0F6E56]"
                 />
-                <label htmlFor="course-active" className="text-xs font-semibold text-[#0F2942]">
+                <label htmlFor="course-active" className="text-xs font-semibold text-[#0B1F2E]">
                   Hiển thị học phần công khai cho sinh viên
                 </label>
               </div>
@@ -466,7 +466,7 @@ export default function AdminCoursesPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="w-1/2 py-2.5 px-4 rounded-lg bg-[#2563EB] text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:bg-slate-400 transition-colors"
+                  className="w-1/2 py-2.5 px-4 rounded-lg bg-[#0F6E56] text-xs font-semibold text-white hover:bg-[#0B5643] disabled:bg-slate-400 transition-colors"
                 >
                   {saving ? "Đang lưu..." : "Lưu Học Phần"}
                 </button>

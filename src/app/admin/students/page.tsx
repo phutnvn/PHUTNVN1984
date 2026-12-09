@@ -50,10 +50,10 @@ export default function AdminStudentsPage() {
   return (
     <div className="space-y-6">
       <div className="pb-5 border-b border-slate-200">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#0F6E56]">
           Theo dõi học tập
         </p>
-        <h1 className="font-serif text-3xl font-bold text-[#0F2942] mt-1">
+        <h1 className="font-serif text-3xl font-bold text-[#0B1F2E] mt-1">
           Quản lý Sinh viên Tham gia Học phần
         </h1>
         <p className="text-sm text-slate-600 mt-1">
@@ -71,7 +71,7 @@ export default function AdminStudentsPage() {
               placeholder="Tìm theo MSSV, Họ tên, Lớp hoặc Email sinh viên..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] bg-white"
+              className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#0F6E56] bg-white"
             />
           </div>
 
@@ -79,7 +79,7 @@ export default function AdminStudentsPage() {
             <select
               value={classFilter}
               onChange={(e) => setClassFilter(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-700 bg-white focus:border-[#2563EB]"
+              className="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-700 bg-white focus:border-[#0F6E56]"
             >
               <option value="all">Tất cả các lớp ({classes.length})</option>
               {classes.map((cls) => (
@@ -96,20 +96,20 @@ export default function AdminStudentsPage() {
       <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-editorial">
         {loading ? (
           <div className="text-center py-16">
-            <div className="w-8 h-8 border-2 border-[#2563EB] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+            <div className="w-8 h-8 border-2 border-[#0F6E56] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
             <p className="text-xs text-slate-500">Đang tổng hợp dữ liệu sinh viên...</p>
           </div>
         ) : students.length === 0 ? (
           <div className="text-center py-16">
             <Users className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-            <p className="font-serif text-lg font-bold text-[#0F2942]">
+            <p className="font-serif text-lg font-bold text-[#0B1F2E]">
               Chưa có dữ liệu sinh viên phù hợp
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F8FAFC] text-slate-600 font-semibold border-b border-slate-200">
+              <thead className="bg-[#F9FAF8] text-slate-600 font-semibold border-b border-slate-200">
                 <tr>
                   <th className="py-3.5 px-4">MSSV</th>
                   <th className="py-3.5 px-3">Họ và Tên</th>
@@ -124,27 +124,27 @@ export default function AdminStudentsPage() {
               <tbody className="divide-y divide-slate-100">
                 {students.map((st) => (
                   <tr key={st.studentId} className="hover:bg-slate-50 transition-colors">
-                    <td className="py-3.5 px-4 font-mono font-bold text-[#0F2942]">
+                    <td className="py-3.5 px-4 tabular-nums font-bold text-[#0B1F2E]">
                       {st.studentId}
                     </td>
-                    <td className="py-3.5 px-3 font-semibold text-[#0F2942]">{st.studentName}</td>
+                    <td className="py-3.5 px-3 font-semibold text-[#0B1F2E]">{st.studentName}</td>
                     <td className="py-3.5 px-3">
                       <span className="font-medium text-slate-700 block">{st.studentClass}</span>
-                      <span className="text-[11px] text-slate-500 font-mono">{st.studentEmail}</span>
+                      <span className="text-[11px] text-slate-500 tabular-nums">{st.studentEmail}</span>
                     </td>
                     <td className="py-3.5 px-3">
                       <div className="flex flex-wrap gap-1">
                         {st.courses.map((code) => (
                           <span
                             key={code}
-                            className="px-2 py-0.5 rounded-md bg-[#0F2942]/5 border border-[#0F2942]/10 text-[#0F2942] font-mono text-[11px] font-semibold"
+                            className="px-2 py-0.5 rounded-md bg-[#0B1F2E]/5 border border-[#0B1F2E]/10 text-[#0B1F2E] tabular-nums text-[11px] font-semibold"
                           >
                             {code}
                           </span>
                         ))}
                       </div>
                     </td>
-                    <td className="py-3.5 px-3 text-center font-serif text-base font-bold text-[#0F2942]">
+                    <td className="py-3.5 px-3 text-center font-serif text-base font-bold text-[#0B1F2E]">
                       {st.totalSubmissions}
                     </td>
                     <td className="py-3.5 px-3 text-center">
@@ -158,7 +158,7 @@ export default function AdminStudentsPage() {
                         {st.lateSubmissions}
                       </span>
                     </td>
-                    <td className="py-3.5 px-3 text-center font-serif text-base font-bold text-[#2563EB]">
+                    <td className="py-3.5 px-3 text-center font-serif text-base font-bold text-[#0F6E56]">
                       {st.averageScore !== null ? st.averageScore : "—"}
                     </td>
                     <td className="py-3.5 px-4 text-slate-600 whitespace-nowrap">

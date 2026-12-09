@@ -22,19 +22,19 @@ import {
 } from "lucide-react";
 
 const ADMIN_NAV = [
-  { label: "Dashboard Thống kê", href: "/admin", icon: LayoutDashboard, group: "Tổng quan" },
-  { label: "Quản lý Bài tập", href: "/admin/assignments", icon: UploadCloud, group: "Đào tạo & Thu bài" },
-  { label: "Quản lý Bài nộp", href: "/admin/submissions", icon: FileText, group: "Đào tạo & Thu bài" },
-  { label: "Quản lý Học phần", href: "/admin/courses", icon: BookOpen, group: "Đào tạo & Thu bài" },
-  { label: "Quản lý Tài liệu", href: "/admin/resources", icon: GraduationCap, group: "Đào tạo & Thu bài" },
-  { label: "Quản lý Sinh viên", href: "/admin/students", icon: Users, group: "Đào tạo & Thu bài" },
-  { label: "Quản lý Thông báo", href: "/admin/announcements", icon: Bell, group: "Nội dung & Hệ thống" },
-  { label: "Hồ sơ Giảng viên", href: "/admin/profile", icon: User, group: "Nội dung & Hệ thống" },
-  { label: "Thư Liên hệ", href: "/admin/messages", icon: Mail, group: "Nội dung & Hệ thống" },
-  { label: "Cài đặt & Nhật ký", href: "/admin/settings", icon: Settings, group: "Nội dung & Hệ thống" },
+  { label: "Tổng quan thống kê", href: "/admin", icon: LayoutDashboard, group: "Tổng quan" },
+  { label: "Quản lý bài tập", href: "/admin/assignments", icon: UploadCloud, group: "Đào tạo và thu bài" },
+  { label: "Quản lý bài nộp", href: "/admin/submissions", icon: FileText, group: "Đào tạo và thu bài" },
+  { label: "Quản lý học phần", href: "/admin/courses", icon: BookOpen, group: "Đào tạo và thu bài" },
+  { label: "Quản lý tài liệu", href: "/admin/resources", icon: GraduationCap, group: "Đào tạo và thu bài" },
+  { label: "Quản lý sinh viên", href: "/admin/students", icon: Users, group: "Đào tạo và thu bài" },
+  { label: "Quản lý thông báo", href: "/admin/announcements", icon: Bell, group: "Nội dung và hệ thống" },
+  { label: "Hồ sơ giảng viên", href: "/admin/profile", icon: User, group: "Nội dung và hệ thống" },
+  { label: "Thư liên hệ", href: "/admin/messages", icon: Mail, group: "Nội dung và hệ thống" },
+  { label: "Cài đặt và nhật ký", href: "/admin/settings", icon: Settings, group: "Nội dung và hệ thống" },
 ];
 
-const NAV_GROUPS = ["Tổng quan", "Đào tạo & Thu bài", "Nội dung & Hệ thống"];
+const NAV_GROUPS = ["Tổng quan", "Đào tạo và thu bài", "Nội dung và hệ thống"];
 
 export default function AdminLayout({
   children,
@@ -90,10 +90,10 @@ export default function AdminLayout({
 
   if (checkingAuth) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F9FAF8] flex items-center justify-center">
         <div className="text-center">
-          <div className="w-9 h-9 border-2 border-[#2563EB] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-          <p className="text-xs font-semibold text-[#0F2942]">
+          <div className="w-8 h-8 border-2 border-[#0F6E56] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+          <p className="type-sm font-medium text-[#0B1F2E]">
             Đang xác thực quyền truy cập giảng viên...
           </p>
         </div>
@@ -106,27 +106,22 @@ export default function AdminLayout({
   );
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex">
+    <div className="min-h-screen bg-[#F9FAF8] flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 bg-[#0F2942] text-slate-200 shrink-0 border-r border-slate-800">
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 bg-[#0B1F2E] text-[#D7E2E8] shrink-0 border-r border-white/10">
         {/* Brand */}
-        <div className="px-5 py-5 border-b border-white/10 flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-[#2563EB] flex items-center justify-center text-white shrink-0">
-            <GraduationCap className="w-5 h-5" />
-          </div>
-          <div className="min-w-0">
-            <p className="font-serif font-bold text-base tracking-tight text-white leading-tight truncate">
-              TRINH MINH PHU
-            </p>
-            <p className="text-[11px] text-slate-300">Cổng Quản trị Giảng viên</p>
-          </div>
+        <div className="px-5 py-6 border-b border-white/10">
+          <p className="font-serif font-semibold text-xl tracking-tight text-white leading-tight truncate">
+            Trịnh Minh Phú
+          </p>
+          <p className="text-[13px] text-[#9FB3BF] mt-0.5">Cổng quản trị giảng viên</p>
         </div>
 
         {/* Grouped Navigation */}
-        <nav aria-label="Điều hướng quản trị" className="flex-1 px-3 py-5 space-y-5 overflow-y-auto">
+        <nav aria-label="Điều hướng quản trị" className="flex-1 px-3 py-5 space-y-6 overflow-y-auto">
           {NAV_GROUPS.map((group) => (
             <div key={group} className="space-y-1">
-              <p className="px-3 text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1.5">
+              <p className="px-3 text-[13px] font-medium text-[#8FA4B0] mb-1.5">
                 {group}
               </p>
               {ADMIN_NAV.filter((item) => item.group === group).map((item) => {
@@ -140,10 +135,10 @@ export default function AdminLayout({
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center px-3 py-2.5 rounded-lg text-xs font-medium transition-colors duration-200 ${
+                    className={`flex items-center px-3 py-2.5 rounded-lg text-[13px] font-medium transition-colors duration-200 ${
                       isActive
-                        ? "bg-[#2563EB] text-white font-semibold shadow-sm"
-                        : "text-slate-300 hover:bg-white/10 hover:text-white"
+                        ? "bg-[#0F6E56] text-white font-semibold"
+                        : "text-[#B8C7D0] hover:bg-white/10 hover:text-white"
                     }`}
                   >
                     <Icon className="w-4 h-4 mr-2.5 shrink-0" />
@@ -156,28 +151,23 @@ export default function AdminLayout({
         </nav>
 
         {/* Bottom Profile & Logout */}
-        <div className="p-4 border-t border-white/10 space-y-3 bg-slate-950/20">
-          <div className="flex items-center gap-2.5 px-1">
-            <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-white font-serif font-bold text-sm shrink-0">
-              P
-            </div>
-            <div className="min-w-0">
-              <p className="text-xs font-semibold text-white truncate">
-                {currentUser?.name || "ThS. Trịnh Minh Phú"}
-              </p>
-              <p className="text-[10px] text-slate-400 truncate font-mono">
-                {currentUser?.email}
-              </p>
-            </div>
+        <div className="p-4 border-t border-white/10 space-y-3 bg-black/15">
+          <div className="px-1">
+            <p className="text-[13px] font-semibold text-white truncate">
+              {currentUser?.name || "ThS. Trịnh Minh Phú"}
+            </p>
+            <p className="text-[13px] text-[#9FB3BF] truncate">
+              {currentUser?.email}
+            </p>
           </div>
 
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full flex items-center justify-center px-3 py-2 rounded-lg text-xs font-semibold bg-rose-500/15 text-rose-200 border border-rose-500/20 hover:bg-rose-600 hover:text-white transition-colors duration-200"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-[13px] font-semibold bg-white/10 text-white hover:bg-rose-600 transition-colors duration-200"
           >
-            <LogOut className="w-3.5 h-3.5 mr-2" />
-            Đăng xuất
+            <LogOut className="w-4 h-4" />
+            <span>Đăng xuất</span>
           </button>
         </div>
       </aside>
@@ -185,48 +175,43 @@ export default function AdminLayout({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header */}
-        <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 h-16 flex items-center justify-between px-4 sm:px-8 shrink-0">
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#D6DFE3] h-16 flex items-center justify-between px-5 sm:px-8 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"
+              className="lg:hidden p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-[#0B1F2E] hover:bg-[#EEF2F0]"
               aria-label="Mở thanh điều hướng"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="hidden sm:flex items-center gap-2 text-xs text-slate-500 min-w-0">
-              <span className="truncate">Hệ thống Quản lý Giảng dạy</span>
-              <ChevronRight className="w-3.5 h-3.5 shrink-0 text-slate-400" />
-              <span className="font-semibold text-[#0F2942] truncate">
-                {activeNav?.label || "Trang Quản trị"}
+            <div className="hidden sm:flex items-center gap-2 type-sm text-[#4A5D6A] min-w-0">
+              <span className="truncate">Hệ thống quản lý giảng dạy</span>
+              <ChevronRight className="w-4 h-4 shrink-0 text-[#9FB3BF]" />
+              <span className="font-semibold text-[#0B1F2E] truncate">
+                {activeNav?.label || "Trang quản trị"}
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-4 shrink-0">
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold text-[#0F2942] bg-[#F8FAFC] border border-slate-200 hover:bg-slate-100 transition-colors duration-200"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] font-semibold text-[#0B1F2E] bg-[#F9FAF8] border border-[#D6DFE3] hover:border-[#0F6E56] hover:text-[#0F6E56] transition-colors duration-200"
             >
-              <ExternalLink className="w-3.5 h-3.5 mr-1.5 text-[#2563EB]" />
-              Xem trang chính
+              <ExternalLink className="w-3.5 h-3.5" />
+              <span>Xem trang chính</span>
             </Link>
 
-            <div className="h-4 w-px bg-slate-200" aria-hidden="true" />
-
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true" />
-              <span className="text-xs font-semibold text-[#0F2942] hidden md:inline">
-                {currentUser?.name || "Giảng viên"}
-              </span>
-            </div>
+            <span className="text-[13px] font-medium text-[#0B1F2E] hidden md:inline">
+              {currentUser?.name || "Giảng viên"}
+            </span>
           </div>
         </header>
 
         {/* Content Body */}
-        <main className="flex-1 p-4 sm:p-8 overflow-y-auto max-w-[1440px] w-full mx-auto">
+        <main className="flex-1 p-5 sm:p-8 overflow-y-auto max-w-[1440px] w-full mx-auto">
           {children}
         </main>
       </div>
@@ -235,21 +220,16 @@ export default function AdminLayout({
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#0B1F2E]/60 backdrop-blur-xs"
             onClick={() => setSidebarOpen(false)}
           />
-          <div className="relative w-72 max-w-[85vw] bg-[#0F2942] text-white flex flex-col z-10 p-4 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#2563EB] flex items-center justify-center">
-                  <GraduationCap className="w-4 h-4 text-white" />
-                </div>
-                <span className="font-serif font-bold text-base">TRINH MINH PHU</span>
-              </div>
+          <div className="relative w-72 max-w-[85vw] bg-[#0B1F2E] text-white flex flex-col z-10 p-5 space-y-4">
+            <div className="flex items-center justify-between pb-4 border-b border-white/10">
+              <span className="font-serif font-semibold text-xl">Trịnh Minh Phú</span>
               <button
                 type="button"
                 onClick={() => setSidebarOpen(false)}
-                className="p-2 text-slate-300 hover:text-white rounded-lg"
+                className="p-2 text-[#B8C7D0] hover:text-white rounded-lg"
                 aria-label="Đóng menu"
               >
                 <X className="w-5 h-5" />
@@ -269,10 +249,10 @@ export default function AdminLayout({
                     key={item.href}
                     href={item.href}
                     onClick={() => setSidebarOpen(false)}
-                    className={`flex items-center px-3 py-2.5 min-h-[44px] rounded-lg text-xs font-medium transition-colors ${
+                    className={`flex items-center px-3 py-2.5 min-h-[44px] rounded-lg type-sm font-medium transition-colors duration-200 ${
                       isActive
-                        ? "bg-[#2563EB] text-white font-semibold"
-                        : "text-slate-300 hover:bg-white/10 hover:text-white"
+                        ? "bg-[#0F6E56] text-white font-semibold"
+                        : "text-[#B8C7D0] hover:bg-white/10 hover:text-white"
                     }`}
                   >
                     <Icon className="w-4 h-4 mr-2.5 shrink-0" />
@@ -285,7 +265,7 @@ export default function AdminLayout({
             <button
               type="button"
               onClick={handleLogout}
-              className="w-full py-2.5 min-h-[44px] text-center text-xs font-semibold bg-rose-600 hover:bg-rose-700 rounded-lg text-white transition-colors"
+              className="w-full py-2.5 min-h-[44px] text-center type-sm font-semibold bg-rose-600 hover:bg-rose-700 rounded-lg text-white transition-colors duration-200"
             >
               Đăng xuất
             </button>

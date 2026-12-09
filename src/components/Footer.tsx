@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GraduationCap, Mail, MapPin, Phone, ShieldCheck, Building2, ArrowUpRight } from "lucide-react";
+import { Mail, MapPin, Phone, ShieldCheck, Building2, ArrowUpRight } from "lucide-react";
 
 interface FooterProfileProps {
   workplace?: string | null;
@@ -17,34 +17,25 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
   const phone = profile?.phone || "0975090666";
 
   return (
-    <footer className="bg-[#0F2942] text-slate-200 pt-16 pb-10 border-t border-slate-800/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-          {/* Col 1: Bio / Brand */}
+    <footer className="bg-[#0B1F2E] text-[#D7E2E8] pt-16 pb-12 border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/12">
+          {/* Col 1: Brand & Bio */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-[#2563EB] flex items-center justify-center text-white shrink-0">
-                <GraduationCap className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="font-serif text-xl font-bold tracking-tight text-white block leading-tight">
-                  TRỊNH MINH PHÚ
-                </span>
-                <span className="text-xs text-slate-300">{workplace}</span>
-              </div>
+            <div>
+              <span className="font-serif text-2xl font-semibold tracking-tight text-white block leading-tight">
+                Trịnh Minh Phú
+              </span>
+              <span className="text-sm text-[#9FB3BF] mt-1 block">{workplace}</span>
             </div>
-            <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
-              Cổng thông tin học thuật, kho tài liệu bài giảng và hệ thống thu nhận bài tập trực tuyến chính thức phục vụ sinh viên các học phần Công nghệ Thông tin.
+            <p className="text-sm text-[#B8C7D0] leading-relaxed max-w-sm">
+              Cổng thông tin học thuật, kho học liệu bài giảng và hệ thống thu nhận bài tập trực tuyến dành cho sinh viên các học phần Công nghệ Thông tin.
             </p>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-200">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true" />
-              <span>Cổng nộp bài đang hoạt động</span>
-            </div>
           </div>
 
-          {/* Col 2: Điều hướng chính */}
+          {/* Col 2: Điều hướng */}
           <div className="lg:col-span-2">
-            <h3 className="font-sans text-xs font-semibold tracking-widest uppercase text-slate-300 mb-4">
+            <h3 className="font-sans text-sm font-semibold text-white mb-4">
               Điều hướng
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -59,7 +50,7 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-slate-300 hover:text-white transition-colors duration-200"
+                    className="text-[#B8C7D0] hover:text-white transition-colors duration-200"
                   >
                     {link.label}
                   </Link>
@@ -68,75 +59,81 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
             </ul>
           </div>
 
-          {/* Col 3: Dành cho Sinh viên */}
+          {/* Col 3: Dành cho sinh viên */}
           <div className="lg:col-span-3">
-            <h3 className="font-sans text-xs font-semibold tracking-widest uppercase text-slate-300 mb-4">
-              Dành cho Sinh viên
+            <h3 className="font-sans text-sm font-semibold text-white mb-4">
+              Dành cho sinh viên
             </h3>
             <ul className="space-y-2.5 text-sm">
               {[
                 { label: "Nộp bài tập trực tuyến", href: "/submissions?tab=submit" },
                 { label: "Tra cứu biên nhận nộp bài", href: "/submissions?tab=lookup" },
-                { label: "Tải Slide bài giảng (PDF)", href: "/resources?fileType=PDF" },
+                { label: "Tải slide bài giảng (PDF)", href: "/resources?fileType=PDF" },
                 { label: "Đề cương chi tiết môn học", href: "/teaching" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-slate-300 hover:text-white transition-colors duration-200 inline-flex items-center gap-1.5 group"
+                    className="text-[#B8C7D0] hover:text-white transition-colors duration-200 inline-flex items-center gap-1.5 group"
                   >
                     <span>{link.label}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-blue-400 opacity-70 group-hover:opacity-100 transition-opacity" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#5EEAD4] opacity-75 group-hover:opacity-100 transition-opacity duration-200" />
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Col 4: Thông tin Liên hệ */}
+          {/* Col 4: Liên hệ */}
           <div className="lg:col-span-3">
-            <h3 className="font-sans text-xs font-semibold tracking-widest uppercase text-slate-300 mb-4">
-              Liên hệ
+            <h3 className="font-sans text-sm font-semibold text-white mb-4">
+              Thông tin liên hệ
             </h3>
-            <div className="space-y-3 text-sm text-slate-300">
+            <div className="space-y-3 text-sm text-[#B8C7D0]">
               <div className="flex items-start gap-2.5">
-                <Building2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                <Building2 className="w-4 h-4 text-[#5EEAD4] mt-0.5 shrink-0" />
                 <span>{officeLocation}</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                <MapPin className="w-4 h-4 text-[#5EEAD4] mt-0.5 shrink-0" />
                 <span>{address}</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-blue-400 shrink-0" />
-                <a href={`mailto:${email}`} className="hover:text-white transition-colors duration-200">
+                <Mail className="w-4 h-4 text-[#5EEAD4] shrink-0" />
+                <a
+                  href={`mailto:${email}`}
+                  className="hover:text-white transition-colors duration-200"
+                >
                   {email}
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-blue-400 shrink-0" />
-                <a href={`tel:${phone}`} className="hover:text-white transition-colors duration-200">
+                <Phone className="w-4 h-4 text-[#5EEAD4] shrink-0" />
+                <a
+                  href={`tel:${phone}`}
+                  className="hover:text-white transition-colors duration-200 tabular-nums"
+                >
                   {phone}
                 </a>
               </div>
               <div className="pt-2">
                 <Link
                   href="/admin"
-                  className="inline-flex items-center text-xs font-medium text-slate-200 hover:text-white bg-white/10 hover:bg-white/15 px-3.5 py-2 rounded-lg border border-white/15 transition-colors duration-200"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-[#B9E6D8] border-b border-white/25 hover:border-[#5EEAD4] pb-0.5 transition-colors duration-200"
                 >
-                  <ShieldCheck className="w-3.5 h-3.5 mr-1.5 text-blue-300" />
-                  Đăng nhập Quản trị Giảng viên
+                  <ShieldCheck className="w-4 h-4 text-[#5EEAD4]" />
+                  <span>Cổng quản trị giảng viên</span>
                 </Link>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-4">
-          <p>&copy; {new Date().getFullYear()} TRINH MINH PHU. Bảo lưu mọi quyền học thuật.</p>
-          <p>
-            Cổng học thuật giảng dạy đại học &bull; Bảo mật thông tin &amp; bài nộp sinh viên.
+        <div className="pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center text-sm text-[#8FA4B0] gap-3">
+          <p className="tabular-nums">
+            &copy; {new Date().getFullYear()} Trịnh Minh Phú. Bảo lưu mọi quyền học thuật.
           </p>
+          <p>Khoa Toán - Tin, Trường Đại học Khoa học, Đại học Thái Nguyên.</p>
         </div>
       </div>
     </footer>

@@ -274,14 +274,14 @@ export default function AdminSubmissionsPage() {
       {/* Page Title & Bulk Actions Bar */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-slate-200">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#0F6E56]">
             Thu bài &amp; Chấm điểm
           </p>
-          <h1 className="font-serif text-3xl font-bold text-[#0F2942] mt-1">
+          <h1 className="font-serif text-3xl font-bold text-[#0B1F2E] mt-1">
             Quản lý Bài nộp của Sinh viên
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Tổng cộng: <strong className="text-[#0F2942]">{totalCount} bài nộp</strong> ({lateCount} bài nộp muộn)
+            Tổng cộng: <strong className="text-[#0B1F2E]">{totalCount} bài nộp</strong> ({lateCount} bài nộp muộn)
           </p>
         </div>
 
@@ -290,7 +290,7 @@ export default function AdminSubmissionsPage() {
             type="button"
             onClick={handleBatchDownload}
             disabled={batchDownloading}
-            className="px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#0F2942] text-white hover:bg-[#163A5F] disabled:bg-slate-400 transition-colors duration-200 flex items-center"
+            className="px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#0B1F2E] text-white hover:bg-[#143147] disabled:bg-slate-400 transition-colors duration-200 flex items-center"
           >
             <Archive className="w-3.5 h-3.5 mr-1.5" />
             <span>
@@ -323,7 +323,7 @@ export default function AdminSubmissionsPage() {
               placeholder="Tìm theo MSSV, Họ tên, Lớp, Mã biên nhận..."
               value={search}
               onChange={(e) => handleFilterChange(setSearch, e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] bg-white"
+              className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#0F6E56] bg-white"
             />
           </div>
 
@@ -331,7 +331,7 @@ export default function AdminSubmissionsPage() {
             <select
               value={courseFilter}
               onChange={(e) => handleFilterChange(setCourseFilter, e.target.value)}
-              className="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-700 bg-white focus:border-[#2563EB]"
+              className="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-700 bg-white focus:border-[#0F6E56]"
             >
               <option value="all">Tất cả môn học</option>
               {courses.map((c) => (
@@ -346,7 +346,7 @@ export default function AdminSubmissionsPage() {
             <select
               value={assignmentFilter}
               onChange={(e) => handleFilterChange(setAssignmentFilter, e.target.value)}
-              className="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-700 bg-white focus:border-[#2563EB]"
+              className="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-700 bg-white focus:border-[#0F6E56]"
             >
               <option value="all">Tất cả bài tập</option>
               {assignments.map((a) => (
@@ -361,7 +361,7 @@ export default function AdminSubmissionsPage() {
             <select
               value={timingFilter}
               onChange={(e) => handleFilterChange(setTimingFilter, e.target.value)}
-              className="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-700 bg-white focus:border-[#2563EB]"
+              className="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-700 bg-white focus:border-[#0F6E56]"
             >
               <option value="all">Tất cả thời gian</option>
               <option value="on_time">Đúng hạn</option>
@@ -373,12 +373,12 @@ export default function AdminSubmissionsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600 pt-3 border-t border-slate-100">
           <div className="flex items-center gap-4">
             <span>
-              Đang chọn: <strong className="text-[#0F2942]">{selectedIds.length}</strong> bài nộp
+              Đang chọn: <strong className="text-[#0B1F2E]">{selectedIds.length}</strong> bài nộp
             </span>
             <button
               type="button"
               onClick={() => fetchSubmissions(page)}
-              className="text-[#2563EB] hover:text-[#0F2942] inline-flex items-center font-semibold transition-colors"
+              className="text-[#0F6E56] hover:text-[#0B1F2E] inline-flex items-center font-semibold transition-colors"
             >
               <RefreshCw className="w-3.5 h-3.5 mr-1" />
               Làm mới danh sách
@@ -392,7 +392,7 @@ export default function AdminSubmissionsPage() {
               onClick={() => handleFilterChange(setStatusFilter, "all")}
               className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
                 statusFilter === "all"
-                  ? "bg-[#0F2942] text-white font-semibold"
+                  ? "bg-[#0B1F2E] text-white font-semibold"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >
@@ -439,13 +439,13 @@ export default function AdminSubmissionsPage() {
       <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-editorial">
         {loading ? (
           <div className="text-center py-20">
-            <div className="w-8 h-8 border-2 border-[#2563EB] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+            <div className="w-8 h-8 border-2 border-[#0F6E56] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
             <p className="text-xs text-slate-500">Đang nạp danh sách bài nộp...</p>
           </div>
         ) : submissions.length === 0 ? (
           <div className="text-center py-16">
             <FileText className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-            <p className="font-serif text-lg font-bold text-[#0F2942]">Không tìm thấy bài nộp nào</p>
+            <p className="font-serif text-lg font-bold text-[#0B1F2E]">Không tìm thấy bài nộp nào</p>
             <p className="text-xs text-slate-500 mt-0.5">
               Thử thay đổi từ khóa tìm kiếm hoặc điều chỉnh lại bộ lọc.
             </p>
@@ -453,7 +453,7 @@ export default function AdminSubmissionsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F8FAFC] text-slate-600 font-semibold border-b border-slate-200">
+              <thead className="bg-[#F9FAF8] text-slate-600 font-semibold border-b border-slate-200">
                 <tr>
                   <th className="py-3.5 px-4 w-10">
                     <input
@@ -463,7 +463,7 @@ export default function AdminSubmissionsPage() {
                         submissions.length > 0 && selectedIds.length === submissions.length
                       }
                       onChange={handleSelectAll}
-                      className="rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB]"
+                      className="rounded border-slate-300 text-[#0F6E56] focus:ring-[#0F6E56]"
                     />
                   </th>
                   <th className="py-3.5 px-3">Mã Biên Nhận</th>
@@ -493,12 +493,12 @@ export default function AdminSubmissionsPage() {
                           aria-label={`Chọn bài nộp ${sub.receiptCode}`}
                           checked={isSelected}
                           onChange={() => handleSelectOne(sub.id)}
-                          className="rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB]"
+                          className="rounded border-slate-300 text-[#0F6E56] focus:ring-[#0F6E56]"
                         />
                       </td>
 
                       <td className="py-3.5 px-3 whitespace-nowrap">
-                        <span className="font-mono font-bold text-[#0F2942] block">
+                        <span className="tabular-nums font-bold text-[#0B1F2E] block">
                           {sub.receiptCode}
                         </span>
                         <span className="text-[11px] text-slate-500">
@@ -507,24 +507,24 @@ export default function AdminSubmissionsPage() {
                       </td>
 
                       <td className="py-3.5 px-3">
-                        <p className="font-semibold text-[#0F2942]">{sub.studentName}</p>
-                        <p className="text-[11px] text-slate-500 font-mono">
+                        <p className="font-semibold text-[#0B1F2E]">{sub.studentName}</p>
+                        <p className="text-[11px] text-slate-500 tabular-nums">
                           MSSV: {sub.studentId}
                         </p>
                       </td>
 
                       <td className="py-3.5 px-3">
                         <p className="font-medium text-slate-700">{sub.studentClass}</p>
-                        <p className="text-[11px] text-slate-500 font-mono truncate max-w-[140px]">
+                        <p className="text-[11px] text-slate-500 tabular-nums truncate max-w-[140px]">
                           {sub.studentEmail}
                         </p>
                       </td>
 
                       <td className="py-3.5 px-3 max-w-[200px]">
-                        <p className="font-semibold text-[#0F2942] truncate">
+                        <p className="font-semibold text-[#0B1F2E] truncate">
                           {sub.assignment.title}
                         </p>
-                        <p className="text-[11px] font-mono text-slate-500">
+                        <p className="text-[11px] tabular-nums text-slate-500">
                           {sub.assignment.course.code}
                         </p>
                       </td>
@@ -532,7 +532,7 @@ export default function AdminSubmissionsPage() {
                       <td className="py-3.5 px-3">
                         <a
                           href={`/api/submissions/${sub.id}/download`}
-                          className="font-medium text-[#2563EB] hover:text-[#0F2942] hover:underline flex items-center truncate max-w-[160px]"
+                          className="font-medium text-[#0F6E56] hover:text-[#0B1F2E] hover:underline flex items-center truncate max-w-[160px]"
                           title="Tải tệp này"
                         >
                           <Download className="w-3 h-3 mr-1 shrink-0" />
@@ -576,7 +576,7 @@ export default function AdminSubmissionsPage() {
 
                       <td className="py-3.5 px-3 text-center">
                         {sub.score !== null ? (
-                          <span className="font-serif font-bold text-base text-[#0F2942] bg-blue-50 px-2.5 py-0.5 rounded-md">
+                          <span className="font-serif font-bold text-base text-[#0B1F2E] bg-blue-50 px-2.5 py-0.5 rounded-md">
                             {sub.score}
                           </span>
                         ) : (
@@ -588,7 +588,7 @@ export default function AdminSubmissionsPage() {
                         <button
                           type="button"
                           onClick={() => openGradingModal(sub)}
-                          className="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-colors"
+                          className="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#0F6E56] text-white hover:bg-[#0B5643] transition-colors"
                           title="Chấm điểm và nhận xét"
                         >
                           <Edit className="w-3 h-3 mr-1" />
@@ -596,7 +596,7 @@ export default function AdminSubmissionsPage() {
                         </button>
                         <a
                           href={`/api/submissions/${sub.id}/download`}
-                          className="inline-flex items-center p-1.5 text-slate-600 hover:text-[#0F2942] bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
+                          className="inline-flex items-center p-1.5 text-slate-600 hover:text-[#0B1F2E] bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
                           title="Tải tệp bài nộp"
                           aria-label={`Tải bài nộp ${sub.receiptCode}`}
                         >
@@ -622,9 +622,9 @@ export default function AdminSubmissionsPage() {
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="px-4 py-3.5 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600 bg-[#F8FAFC]">
+          <div className="px-4 py-3.5 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600 bg-[#F9FAF8]">
             <span>
-              Trang <strong className="text-[#0F2942]">{page}</strong> / {totalPages} (Tổng {totalCount} bài)
+              Trang <strong className="text-[#0B1F2E]">{page}</strong> / {totalPages} (Tổng {totalCount} bài)
             </span>
             <div className="flex items-center gap-2">
               <button
@@ -660,7 +660,7 @@ export default function AdminSubmissionsPage() {
             <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
               <h3
                 id="grading-modal-title"
-                className="font-serif text-2xl font-bold text-[#0F2942]"
+                className="font-serif text-2xl font-bold text-[#0B1F2E]"
               >
                 Chấm Điểm &amp; Đánh Giá Bài Nộp
               </h3>
@@ -674,10 +674,10 @@ export default function AdminSubmissionsPage() {
               </button>
             </div>
 
-            <div className="bg-[#F8FAFC] p-4 rounded-xl border border-slate-200 text-xs space-y-1.5 text-slate-700">
+            <div className="bg-[#F9FAF8] p-4 rounded-xl border border-slate-200 text-xs space-y-1.5 text-slate-700">
               <div className="flex justify-between gap-2">
                 <span className="text-slate-500">Sinh viên:</span>
-                <strong className="text-[#0F2942]">
+                <strong className="text-[#0B1F2E]">
                   {activeGradingSub.studentName} ({activeGradingSub.studentId})
                 </strong>
               </div>
@@ -689,13 +689,13 @@ export default function AdminSubmissionsPage() {
               </div>
               <div className="flex justify-between gap-2">
                 <span className="text-slate-500">Bài tập:</span>
-                <span className="font-semibold text-[#0F2942]">{activeGradingSub.assignment.title}</span>
+                <span className="font-semibold text-[#0B1F2E]">{activeGradingSub.assignment.title}</span>
               </div>
               <div className="flex justify-between gap-2">
                 <span className="text-slate-500">Tệp bài làm:</span>
                 <a
                   href={`/api/submissions/${activeGradingSub.id}/download`}
-                  className="text-[#2563EB] hover:underline font-semibold flex items-center"
+                  className="text-[#0F6E56] hover:underline font-semibold flex items-center"
                 >
                   <Download className="w-3 h-3 mr-1" />
                   {activeGradingSub.fileOriginalName}
@@ -724,7 +724,7 @@ export default function AdminSubmissionsPage() {
                 <div>
                   <label
                     htmlFor="grade-score"
-                    className="block text-xs font-semibold text-[#0F2942] mb-1.5"
+                    className="block text-xs font-semibold text-[#0B1F2E] mb-1.5"
                   >
                     Điểm số (Thang điểm 10)
                   </label>
@@ -737,14 +737,14 @@ export default function AdminSubmissionsPage() {
                     placeholder="VD: 8.5"
                     value={scoreInput}
                     onChange={(e) => setScoreInput(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm font-bold text-[#0F2942] focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm font-bold text-[#0B1F2E] focus:border-[#0F6E56]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="grade-status"
-                    className="block text-xs font-semibold text-[#0F2942] mb-1.5"
+                    className="block text-xs font-semibold text-[#0B1F2E] mb-1.5"
                   >
                     Trạng thái chấm
                   </label>
@@ -752,7 +752,7 @@ export default function AdminSubmissionsPage() {
                     id="grade-status"
                     value={gradingStatusInput}
                     onChange={(e) => setGradingStatusInput(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 bg-white focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 bg-white focus:border-[#0F6E56]"
                   >
                     <option value="GRADED">Đã chấm điểm</option>
                     <option value="PENDING">Chờ chấm / Chưa hoàn tất</option>
@@ -764,7 +764,7 @@ export default function AdminSubmissionsPage() {
               <div>
                 <label
                   htmlFor="grade-feedback"
-                  className="block text-xs font-semibold text-[#0F2942] mb-1.5"
+                  className="block text-xs font-semibold text-[#0B1F2E] mb-1.5"
                 >
                   Nhận xét &amp; Góp ý của Giảng viên
                 </label>
@@ -774,7 +774,7 @@ export default function AdminSubmissionsPage() {
                   placeholder="Ghi nhận ưu điểm và các lỗi kỹ thuật sinh viên cần cải thiện..."
                   value={feedbackInput}
                   onChange={(e) => setFeedbackInput(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#0F6E56]"
                 />
               </div>
 
@@ -789,7 +789,7 @@ export default function AdminSubmissionsPage() {
                 <button
                   type="submit"
                   disabled={gradingSaving}
-                  className="w-1/2 py-2.5 px-4 rounded-lg bg-[#2563EB] text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:bg-slate-400 transition-colors"
+                  className="w-1/2 py-2.5 px-4 rounded-lg bg-[#0F6E56] text-xs font-semibold text-white hover:bg-[#0B5643] disabled:bg-slate-400 transition-colors"
                 >
                   {gradingSaving ? "Đang lưu..." : "Lưu Điểm & Phản Hồi"}
                 </button>

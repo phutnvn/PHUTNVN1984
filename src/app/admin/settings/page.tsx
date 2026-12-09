@@ -76,10 +76,10 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-8">
       <div className="pb-5 border-b border-slate-200">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#0F6E56]">
           Hệ thống &amp; An toàn
         </p>
-        <h1 className="font-serif text-3xl font-bold text-[#0F2942] mt-1">
+        <h1 className="font-serif text-3xl font-bold text-[#0B1F2E] mt-1">
           Cài đặt Bảo mật, Sao lưu &amp; Nhật ký Hoạt động
         </h1>
         <p className="text-sm text-slate-600 mt-1">
@@ -92,11 +92,11 @@ export default function AdminSettingsPage() {
         <div className="lg:col-span-5 space-y-6">
           <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-editorial space-y-4">
             <div className="flex items-center gap-3 border-b border-slate-100 pb-3.5">
-              <div className="w-9 h-9 rounded-lg bg-[#0F2942]/5 text-[#2563EB] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-lg bg-[#0B1F2E]/5 text-[#0F6E56] flex items-center justify-center">
                 <KeyRound className="w-4 h-4" />
               </div>
               <div>
-                <h2 className="font-serif text-xl font-bold text-[#0F2942]">
+                <h2 className="font-serif text-xl font-bold text-[#0B1F2E]">
                   Đổi mật khẩu quản trị
                 </h2>
                 <p className="text-xs text-slate-500">Bảo vệ tài khoản giảng viên định kỳ</p>
@@ -107,7 +107,7 @@ export default function AdminSettingsPage() {
               <div>
                 <label
                   htmlFor="current-pass"
-                  className="block text-xs font-semibold text-[#0F2942] mb-1.5"
+                  className="block text-xs font-semibold text-[#0B1F2E] mb-1.5"
                 >
                   Mật khẩu hiện tại <span className="text-rose-600">*</span>
                 </label>
@@ -116,7 +116,7 @@ export default function AdminSettingsPage() {
                   type="password"
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#0F6E56]"
                   required
                 />
               </div>
@@ -124,7 +124,7 @@ export default function AdminSettingsPage() {
               <div>
                 <label
                   htmlFor="new-pass"
-                  className="block text-xs font-semibold text-[#0F2942] mb-1.5"
+                  className="block text-xs font-semibold text-[#0B1F2E] mb-1.5"
                 >
                   Mật khẩu mới (tối thiểu 8 ký tự) <span className="text-rose-600">*</span>
                 </label>
@@ -133,7 +133,7 @@ export default function AdminSettingsPage() {
                   type="password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#0F6E56]"
                   required
                 />
               </div>
@@ -141,7 +141,7 @@ export default function AdminSettingsPage() {
               <div>
                 <label
                   htmlFor="confirm-pass"
-                  className="block text-xs font-semibold text-[#0F2942] mb-1.5"
+                  className="block text-xs font-semibold text-[#0B1F2E] mb-1.5"
                 >
                   Xác nhận mật khẩu mới <span className="text-rose-600">*</span>
                 </label>
@@ -150,7 +150,7 @@ export default function AdminSettingsPage() {
                   type="password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#0F6E56]"
                   required
                 />
               </div>
@@ -158,20 +158,20 @@ export default function AdminSettingsPage() {
               <button
                 type="submit"
                 disabled={changingPass}
-                className="w-full py-2.5 px-4 rounded-lg bg-[#0F2942] text-white text-xs font-semibold hover:bg-[#163A5F] disabled:bg-slate-400 transition-colors"
+                className="w-full py-2.5 px-4 rounded-lg bg-[#0B1F2E] text-white text-xs font-semibold hover:bg-[#143147] disabled:bg-slate-400 transition-colors"
               >
                 {changingPass ? "Đang cập nhật..." : "Cập nhật mật khẩu mới"}
               </button>
             </form>
           </div>
 
-          <div className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 space-y-4">
+          <div className="bg-[#F9FAF8] border border-slate-200 rounded-2xl p-6 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-[#0F2942] text-white flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-lg bg-[#0B1F2E] text-white flex items-center justify-center shrink-0">
                 <DatabaseBackup className="w-4 h-4 text-blue-300" />
               </div>
               <div>
-                <h2 className="font-serif text-xl font-bold text-[#0F2942]">
+                <h2 className="font-serif text-xl font-bold text-[#0B1F2E]">
                   Sao lưu dữ liệu hệ thống
                 </h2>
                 <p className="text-xs text-slate-600">
@@ -194,8 +194,8 @@ export default function AdminSettingsPage() {
         <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 shadow-editorial space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
             <div className="flex items-center gap-2">
-              <Activity className="w-4 h-4 text-[#2563EB]" />
-              <h2 className="font-serif text-xl font-bold text-[#0F2942]">
+              <Activity className="w-4 h-4 text-[#0F6E56]" />
+              <h2 className="font-serif text-xl font-bold text-[#0B1F2E]">
                 Nhật ký hoạt động gần đây
               </h2>
             </div>
@@ -204,7 +204,7 @@ export default function AdminSettingsPage() {
               <select
                 value={entityFilter}
                 onChange={(e) => setEntityFilter(e.target.value)}
-                className="px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-700 bg-white focus:border-[#2563EB]"
+                className="px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-700 bg-white focus:border-[#0F6E56]"
               >
                 <option value="all">Tất cả đối tượng</option>
                 <option value="AUTH">Xác thực &amp; Mật khẩu</option>
@@ -219,7 +219,7 @@ export default function AdminSettingsPage() {
               <button
                 type="button"
                 onClick={fetchLogs}
-                className="p-2 rounded-lg border border-slate-300 text-slate-600 hover:text-[#2563EB] hover:bg-slate-50 transition-colors"
+                className="p-2 rounded-lg border border-slate-300 text-slate-600 hover:text-[#0F6E56] hover:bg-slate-50 transition-colors"
                 title="Làm mới nhật ký"
                 aria-label="Làm mới nhật ký"
               >
@@ -230,7 +230,7 @@ export default function AdminSettingsPage() {
 
           {loadingLogs ? (
             <div className="text-center py-12">
-              <div className="w-7 h-7 border-2 border-[#2563EB] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+              <div className="w-7 h-7 border-2 border-[#0F6E56] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
               <p className="text-xs text-slate-500">Đang tải nhật ký...</p>
             </div>
           ) : logs.length === 0 ? (
@@ -244,10 +244,10 @@ export default function AdminSettingsPage() {
                 <div key={log.id} className="py-3.5 flex items-start justify-between gap-3 text-xs">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded-md bg-[#0F2942]/5 border border-[#0F2942]/10 text-[#0F2942] font-mono text-[11px] font-semibold">
+                      <span className="px-2 py-0.5 rounded-md bg-[#0B1F2E]/5 border border-[#0B1F2E]/10 text-[#0B1F2E] tabular-nums text-[11px] font-semibold">
                         {log.action}
                       </span>
-                      <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono text-[11px]">
+                      <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums text-[11px]">
                         {log.entityType}
                       </span>
                       <span className="text-xs text-slate-500">{log.userEmail}</span>

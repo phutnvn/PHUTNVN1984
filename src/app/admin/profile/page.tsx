@@ -127,7 +127,7 @@ export default function AdminProfilePage() {
   if (loading) {
     return (
       <div className="py-20 text-center">
-        <div className="w-8 h-8 border-2 border-[#2563EB] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+        <div className="w-8 h-8 border-2 border-[#0F6E56] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
         <p className="text-xs text-slate-500">Đang nạp dữ liệu hồ sơ...</p>
       </div>
     );
@@ -136,10 +136,10 @@ export default function AdminProfilePage() {
   return (
     <div className="space-y-6 max-w-5xl">
       <div className="pb-5 border-b border-slate-200">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#0F6E56]">
           Lý lịch học thuật
         </p>
-        <h1 className="font-serif text-3xl font-bold text-[#0F2942] mt-1">
+        <h1 className="font-serif text-3xl font-bold text-[#0B1F2E] mt-1">
           Quản lý Hồ sơ Giảng viên
         </h1>
         <p className="text-sm text-slate-600 mt-1">
@@ -160,124 +160,124 @@ export default function AdminProfilePage() {
       <form onSubmit={handleSave} className="space-y-6">
         {/* 1. Basic Info */}
         <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-editorial space-y-5">
-          <h2 className="font-serif text-xl font-bold text-[#0F2942] border-b border-slate-100 pb-3">
+          <h2 className="font-serif text-xl font-bold text-[#0B1F2E] border-b border-slate-100 pb-3">
             1. Thông tin cơ bản &amp; Liên hệ
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+              <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                 Họ và tên hiển thị <span className="text-rose-600">*</span>
               </label>
               <input
                 type="text"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#0F6E56]"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+              <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                 Chức danh / Vị trí <span className="text-rose-600">*</span>
               </label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#0F6E56]"
                 required
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+            <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
               Dòng khẩu hiệu học thuật (Tagline)
             </label>
             <input
               type="text"
               value={tagline}
               onChange={(e) => setTagline(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#0F6E56]"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+              <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                 Email công tác <span className="text-rose-600">*</span>
               </label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm font-mono text-slate-900 focus:border-[#2563EB]"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm tabular-nums text-slate-900 focus:border-[#0F6E56]"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+              <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                 Số điện thoại
               </label>
               <input
                 type="text"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#0F6E56]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             <div>
-              <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+              <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                 Đơn vị công tác (Khoa / Trường)
               </label>
               <input
                 type="text"
                 value={workplace}
                 onChange={(e) => setWorkplace(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#0F6E56]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+              <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                 Văn phòng làm việc
               </label>
               <input
                 type="text"
                 value={officeLocation}
                 onChange={(e) => setOfficeLocation(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#0F6E56]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+              <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                 Địa chỉ cơ quan
               </label>
               <input
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#0F6E56]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+            <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
               Tiểu sử &amp; Định hướng giáo dục (Bio)
             </label>
             <textarea
               rows={4}
               value={bio}
               onChange={(e) => setBio(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB] leading-relaxed"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#0F6E56] leading-relaxed"
             />
           </div>
         </div>
@@ -285,7 +285,7 @@ export default function AdminProfilePage() {
         {/* 2. Education */}
         <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-editorial space-y-4">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 className="font-serif text-xl font-bold text-[#0F2942]">2. Học vấn &amp; Bằng cấp</h2>
+            <h2 className="font-serif text-xl font-bold text-[#0B1F2E]">2. Học vấn &amp; Bằng cấp</h2>
             <button
               type="button"
               onClick={() =>
@@ -294,14 +294,14 @@ export default function AdminProfilePage() {
                   { degree: "", institution: "", period: "", description: "" },
                 ])
               }
-              className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#2563EB] text-xs font-semibold hover:bg-blue-100 transition-colors"
+              className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#0F6E56] text-xs font-semibold hover:bg-blue-100 transition-colors"
             >
               <Plus className="w-3.5 h-3.5 mr-1" /> Thêm mục
             </button>
           </div>
 
           {education.map((edu, idx) => (
-            <div key={idx} className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-3">
+            <div key={idx} className="p-4 rounded-xl bg-[#F9FAF8] border border-slate-200 space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <input
                   type="text"
@@ -366,7 +366,7 @@ export default function AdminProfilePage() {
         {/* 3. Teaching Experience */}
         <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-editorial space-y-4">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 className="font-serif text-xl font-bold text-[#0F2942]">
+            <h2 className="font-serif text-xl font-bold text-[#0B1F2E]">
               3. Quá trình công tác &amp; Giảng dạy
             </h2>
             <button
@@ -377,14 +377,14 @@ export default function AdminProfilePage() {
                   { role: "", organization: "", period: "", description: "" },
                 ])
               }
-              className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#2563EB] text-xs font-semibold hover:bg-blue-100 transition-colors"
+              className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#0F6E56] text-xs font-semibold hover:bg-blue-100 transition-colors"
             >
               <Plus className="w-3.5 h-3.5 mr-1" /> Thêm mục
             </button>
           </div>
 
           {teachingExp.map((exp, idx) => (
-            <div key={idx} className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-3">
+            <div key={idx} className="p-4 rounded-xl bg-[#F9FAF8] border border-slate-200 space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <input
                   type="text"
@@ -450,19 +450,19 @@ export default function AdminProfilePage() {
         <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-editorial space-y-6">
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h2 className="font-serif text-xl font-bold text-[#0F2942]">
+              <h2 className="font-serif text-xl font-bold text-[#0B1F2E]">
                 4. Chuyên môn &amp; Lĩnh vực nghiên cứu
               </h2>
               <button
                 type="button"
                 onClick={() => setResearch([...research, { topic: "", description: "" }])}
-                className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#2563EB] text-xs font-semibold hover:bg-blue-100 transition-colors"
+                className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#0F6E56] text-xs font-semibold hover:bg-blue-100 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5 mr-1" /> Thêm lĩnh vực
               </button>
             </div>
             {research.map((r, idx) => (
-              <div key={idx} className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-2">
+              <div key={idx} className="p-4 rounded-xl bg-[#F9FAF8] border border-slate-200 space-y-2">
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -501,7 +501,7 @@ export default function AdminProfilePage() {
 
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h2 className="font-serif text-xl font-bold text-[#0F2942]">
+              <h2 className="font-serif text-xl font-bold text-[#0B1F2E]">
                 5. Thành tích, Chứng chỉ &amp; Hoạt động chuyên môn
               </h2>
               <button
@@ -509,13 +509,13 @@ export default function AdminProfilePage() {
                 onClick={() =>
                   setActivities([...activities, { title: "", year: "", description: "" }])
                 }
-                className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#2563EB] text-xs font-semibold hover:bg-blue-100 transition-colors"
+                className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#0F6E56] text-xs font-semibold hover:bg-blue-100 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5 mr-1" /> Thêm hoạt động
               </button>
             </div>
             {activities.map((a, idx) => (
-              <div key={idx} className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-2">
+              <div key={idx} className="p-4 rounded-xl bg-[#F9FAF8] border border-slate-200 space-y-2">
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -565,13 +565,13 @@ export default function AdminProfilePage() {
 
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h2 className="font-serif text-xl font-bold text-[#0F2942]">
+              <h2 className="font-serif text-xl font-bold text-[#0B1F2E]">
                 6. Liên kết nền tảng học thuật
               </h2>
               <button
                 type="button"
                 onClick={() => setSocialLinks([...socialLinks, { platform: "", url: "" }])}
-                className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#2563EB] text-xs font-semibold hover:bg-blue-100 transition-colors"
+                className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#0F6E56] text-xs font-semibold hover:bg-blue-100 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5 mr-1" /> Thêm liên kết
               </button>
@@ -587,7 +587,7 @@ export default function AdminProfilePage() {
                     next[idx].platform = e.target.value;
                     setSocialLinks(next);
                   }}
-                  className="sm:w-1/3 px-3 py-2 rounded-lg border border-slate-300 bg-[#F8FAFC] text-xs text-slate-900"
+                  className="sm:w-1/3 px-3 py-2 rounded-lg border border-slate-300 bg-[#F9FAF8] text-xs text-slate-900"
                 />
                 <input
                   type="url"
@@ -598,7 +598,7 @@ export default function AdminProfilePage() {
                     next[idx].url = e.target.value;
                     setSocialLinks(next);
                   }}
-                  className="flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-[#F8FAFC] text-xs font-mono text-slate-900"
+                  className="flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-[#F9FAF8] text-xs tabular-nums text-slate-900"
                 />
                 <button
                   type="button"
@@ -617,7 +617,7 @@ export default function AdminProfilePage() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center px-7 py-3 rounded-lg text-sm font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] disabled:bg-slate-400 transition-colors"
+            className="inline-flex items-center px-7 py-3 rounded-lg text-sm font-semibold bg-[#0F6E56] text-white hover:bg-[#0B5643] disabled:bg-slate-400 transition-colors"
           >
             <Save className="w-4 h-4 mr-2" />
             <span>{saving ? "Đang lưu..." : "Lưu Toàn Bộ Hồ Sơ"}</span>

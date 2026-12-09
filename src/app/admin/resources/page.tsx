@@ -140,10 +140,10 @@ export default function AdminResourcesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#0F6E56]">
             Kho học liệu số
           </p>
-          <h1 className="font-serif text-3xl font-bold text-[#0F2942] mt-1">
+          <h1 className="font-serif text-3xl font-bold text-[#0B1F2E] mt-1">
             Quản lý Tài liệu &amp; Học liệu số
           </h1>
           <p className="text-sm text-slate-600 mt-1">
@@ -154,7 +154,7 @@ export default function AdminResourcesPage() {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-colors duration-200 shrink-0"
+          className="inline-flex items-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#0F6E56] text-white hover:bg-[#0B5643] transition-colors duration-200 shrink-0"
         >
           <Plus className="w-4 h-4 mr-1.5" />
           Thêm tài liệu mới
@@ -164,18 +164,18 @@ export default function AdminResourcesPage() {
       <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-editorial">
         {loading ? (
           <div className="text-center py-16">
-            <div className="w-8 h-8 border-2 border-[#2563EB] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+            <div className="w-8 h-8 border-2 border-[#0F6E56] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
             <p className="text-xs text-slate-500">Đang tải danh mục tài liệu...</p>
           </div>
         ) : resources.length === 0 ? (
           <div className="text-center py-16">
             <FileText className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-            <p className="font-serif text-lg font-bold text-[#0F2942]">Chưa có tài liệu nào</p>
+            <p className="font-serif text-lg font-bold text-[#0B1F2E]">Chưa có tài liệu nào</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F8FAFC] text-slate-600 font-semibold border-b border-slate-200">
+              <thead className="bg-[#F9FAF8] text-slate-600 font-semibold border-b border-slate-200">
                 <tr>
                   <th className="py-3.5 px-4">Tên Tài Liệu</th>
                   <th className="py-3.5 px-3">Loại / Phiên bản</th>
@@ -190,18 +190,18 @@ export default function AdminResourcesPage() {
                 {resources.map((r) => (
                   <tr key={r.id} className="hover:bg-slate-50 transition-colors">
                     <td className="py-3.5 px-4 max-w-xs">
-                      <p className="font-semibold text-[#0F2942] line-clamp-1">{r.title}</p>
+                      <p className="font-semibold text-[#0B1F2E] line-clamp-1">{r.title}</p>
                       <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
                         {r.description || "—"}
                       </p>
                     </td>
 
                     <td className="py-3.5 px-3 whitespace-nowrap">
-                      <span className="font-mono font-bold bg-[#0F2942]/5 border border-[#0F2942]/10 text-[#0F2942] px-2 py-0.5 rounded-md text-[11px]">
+                      <span className="tabular-nums font-bold bg-[#0B1F2E]/5 border border-[#0B1F2E]/10 text-[#0B1F2E] px-2 py-0.5 rounded-md text-[11px]">
                         {r.fileType}
                       </span>
                       {r.version && (
-                        <span className="ml-1.5 text-[11px] font-mono text-slate-500">
+                        <span className="ml-1.5 text-[11px] tabular-nums text-slate-500">
                           {r.version}
                         </span>
                       )}
@@ -209,7 +209,7 @@ export default function AdminResourcesPage() {
 
                     <td className="py-3.5 px-3">
                       {r.course ? (
-                        <span className="font-mono font-semibold text-[#0F2942] block">
+                        <span className="tabular-nums font-semibold text-[#0B1F2E] block">
                           {r.course.code}
                         </span>
                       ) : (
@@ -234,7 +234,7 @@ export default function AdminResourcesPage() {
                       )}
                     </td>
 
-                    <td className="py-3.5 px-3 text-center font-serif text-base font-bold text-[#0F2942]">
+                    <td className="py-3.5 px-3 text-center font-serif text-base font-bold text-[#0B1F2E]">
                       {r.downloadCount ?? 0}
                     </td>
 
@@ -247,7 +247,7 @@ export default function AdminResourcesPage() {
                         href={r.fileUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center p-2 text-slate-600 hover:text-[#2563EB] hover:bg-blue-50 rounded-lg transition-colors"
+                        className="inline-flex items-center p-2 text-slate-600 hover:text-[#0F6E56] hover:bg-blue-50 rounded-lg transition-colors"
                         title="Mở liên kết"
                         aria-label={`Mở ${r.title}`}
                       >
@@ -256,7 +256,7 @@ export default function AdminResourcesPage() {
                       <button
                         type="button"
                         onClick={() => openEditModal(r)}
-                        className="p-2 text-slate-600 hover:text-[#2563EB] hover:bg-blue-50 rounded-lg transition-colors"
+                        className="p-2 text-slate-600 hover:text-[#0F6E56] hover:bg-blue-50 rounded-lg transition-colors"
                         title="Chỉnh sửa"
                         aria-label={`Chỉnh sửa ${r.title}`}
                       >
@@ -292,7 +292,7 @@ export default function AdminResourcesPage() {
             <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
               <h3
                 id="resource-edit-modal-title"
-                className="font-serif text-2xl font-bold text-[#0F2942]"
+                className="font-serif text-2xl font-bold text-[#0B1F2E]"
               >
                 {editingId ? "Chỉnh Sửa Tài Liệu" : "Thêm Tài Liệu Học Tập Mới"}
               </h3>
@@ -308,7 +308,7 @@ export default function AdminResourcesPage() {
 
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                   Tên tài liệu / Bài giảng <span className="text-rose-600">*</span>
                 </label>
                 <input
@@ -316,31 +316,31 @@ export default function AdminResourcesPage() {
                   placeholder="VD: Giáo trình & Slide Chương 3 - Next.js App Router"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#0F6E56]"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">Mô tả ngắn</label>
+                <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">Mô tả ngắn</label>
                 <textarea
                   rows={2}
                   placeholder="Mô tả tóm tắt nội dung tài liệu..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#0F6E56]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                     Thuộc học phần
                   </label>
                   <select
                     value={courseId}
                     onChange={(e) => setCourseId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-900 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-900 focus:border-[#0F6E56]"
                   >
                     <option value="none">-- Tài liệu chung --</option>
                     {courses.map((c) => (
@@ -352,13 +352,13 @@ export default function AdminResourcesPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                     Loại định dạng
                   </label>
                   <select
                     value={fileType}
                     onChange={(e) => setFileType(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-900 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-900 focus:border-[#0F6E56]"
                   >
                     <option value="PDF">PDF</option>
                     <option value="DOCX">DOCX (Word)</option>
@@ -372,7 +372,7 @@ export default function AdminResourcesPage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                     Chương / Chủ đề / Tuần học
                   </label>
                   <input
@@ -380,24 +380,24 @@ export default function AdminResourcesPage() {
                     placeholder="VD: Chương 1 / Tuần 1"
                     value={chapter}
                     onChange={(e) => setChapter(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#0F6E56]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">Phiên bản</label>
+                  <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">Phiên bản</label>
                   <input
                     type="text"
                     placeholder="VD: v1.0"
                     value={version}
                     onChange={(e) => setVersion(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs font-mono text-slate-900 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs tabular-nums text-slate-900 focus:border-[#0F6E56]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                   Đường dẫn tệp (URL hoặc /materials/...) <span className="text-rose-600">*</span>
                 </label>
                 <input
@@ -405,7 +405,7 @@ export default function AdminResourcesPage() {
                   placeholder="https://drive.google.com/... hoặc /materials/ten-file.pdf"
                   value={fileUrl}
                   onChange={(e) => setFileUrl(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 font-mono focus:border-[#2563EB]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 tabular-nums focus:border-[#0F6E56]"
                   required
                 />
               </div>
@@ -416,9 +416,9 @@ export default function AdminResourcesPage() {
                   id="restricted-check"
                   checked={isRestricted}
                   onChange={(e) => setIsRestricted(e.target.checked)}
-                  className="rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB]"
+                  className="rounded border-slate-300 text-[#0F6E56] focus:ring-[#0F6E56]"
                 />
-                <label htmlFor="restricted-check" className="text-xs font-semibold text-[#0F2942]">
+                <label htmlFor="restricted-check" className="text-xs font-semibold text-[#0B1F2E]">
                   Chỉ dành cho sinh viên nội bộ của học phần (Có gắn nhãn Nội bộ)
                 </label>
               </div>
@@ -434,7 +434,7 @@ export default function AdminResourcesPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="w-1/2 py-2.5 px-4 rounded-lg bg-[#2563EB] text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:bg-slate-400 transition-colors"
+                  className="w-1/2 py-2.5 px-4 rounded-lg bg-[#0F6E56] text-xs font-semibold text-white hover:bg-[#0B5643] disabled:bg-slate-400 transition-colors"
                 >
                   {saving ? "Đang lưu..." : "Lưu Tài Liệu"}
                 </button>

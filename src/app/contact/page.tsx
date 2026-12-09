@@ -41,140 +41,110 @@ export default async function ContactPage() {
   );
 
   return (
-    <div className="bg-white min-h-screen pb-20">
-      {/* Editorial Page Header */}
-      <section className="bg-[#F8FAFC] bg-editorial-grid border-b border-slate-200 py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-[#0F2942] mb-3">
-            <Mail className="w-3.5 h-3.5 text-[#2563EB]" />
-            <span>Kết nối &amp; Trao đổi thông tin</span>
-          </div>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0F2942]">
-            Thông tin Liên hệ
+    <div className="bg-[#F9FAF8] min-h-screen pb-24">
+      {/* Direct Editorial Page Header */}
+      <section className="bg-white border-b border-[#D6DFE3] py-14 sm:py-16">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <h1 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium text-[#0B1F2E] leading-[1.08] tracking-[-0.03em]">
+            Thông tin liên hệ
           </h1>
-          <p className="text-base text-slate-600 mt-3 max-w-3xl leading-relaxed">
-            Kênh liên lạc chính thức dành cho sinh viên, đồng nghiệp và đối tác nghiên cứu khoa học trao đổi học thuật với ThS. Trịnh Minh Phú.
+          <p className="type-body text-[#4A5D6A] mt-4 max-w-[62ch]">
+            Kênh liên lạc chính thức dành cho sinh viên, đồng nghiệp và đối tác nghiên cứu trao đổi học thuật với ThS. Trịnh Minh Phú.
           </p>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Contact Details */}
-          <div className="lg:col-span-5">
-            <div className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-7 sm:p-8 space-y-6">
-              <h2 className="font-serif text-2xl font-bold text-[#0F2942] pb-3 border-b border-slate-200">
-                Thông tin Giảng viên
+          <div className="lg:col-span-5 space-y-8">
+            <div className="space-y-2 pb-5 border-b border-[#D6DFE3]">
+              <h2 className="type-heading font-medium text-[#0B1F2E]">
+                Văn phòng và lịch tiếp sinh viên
               </h2>
+            </div>
 
-              <div className="space-y-5 text-sm">
-                <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-white text-[#2563EB] border border-slate-200 flex items-center justify-center shrink-0">
-                    <Building2 className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-semibold text-slate-500 block uppercase tracking-wider">
-                      Đơn vị công tác
-                    </span>
-                    <p className="font-semibold text-[#0F2942] mt-0.5">{workplace}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-white text-[#2563EB] border border-slate-200 flex items-center justify-center shrink-0">
-                    <MapPin className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-semibold text-slate-500 block uppercase tracking-wider">
-                      Địa chỉ liên hệ
-                    </span>
-                    <p className="font-semibold text-[#0F2942] mt-0.5">{address}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-white text-[#2563EB] border border-slate-200 flex items-center justify-center shrink-0">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-semibold text-slate-500 block uppercase tracking-wider">
-                      Email công vụ
-                    </span>
-                    <a
-                      href={`mailto:${email}`}
-                      className="font-mono font-semibold text-[#2563EB] hover:text-[#0F2942] hover:underline mt-0.5 block transition-colors"
-                    >
-                      {email}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-white text-[#2563EB] border border-slate-200 flex items-center justify-center shrink-0">
-                    <Phone className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-semibold text-slate-500 block uppercase tracking-wider">
-                      Điện thoại liên hệ
-                    </span>
-                    <a
-                      href={`tel:${phone}`}
-                      className="font-semibold text-[#0F2942] hover:text-[#2563EB] mt-0.5 block transition-colors"
-                    >
-                      {phone}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-white text-[#2563EB] border border-slate-200 flex items-center justify-center shrink-0">
-                    <Building2 className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-semibold text-slate-500 block uppercase tracking-wider">
-                      Văn phòng làm việc
-                    </span>
-                    <p className="font-semibold text-[#0F2942] mt-0.5">{officeLocation}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-white text-[#2563EB] border border-slate-200 flex items-center justify-center shrink-0">
-                    <Clock className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-semibold text-slate-500 block uppercase tracking-wider">
-                      Lịch tiếp sinh viên
-                    </span>
-                    <p className="font-semibold text-[#0F2942] mt-0.5">
-                      Chiều Thứ 3 &amp; Thứ 5 (14:00 &mdash; 16:30)
-                    </p>
-                  </div>
+            <dl className="space-y-6 type-body">
+              <div className="flex items-start gap-3.5">
+                <Building2 className="w-5 h-5 text-[#0F6E56] mt-0.5 shrink-0" />
+                <div>
+                  <dt className="type-sm text-[#4A5D6A]">Đơn vị công tác</dt>
+                  <dd className="font-semibold text-[#0B1F2E] mt-0.5">{workplace}</dd>
                 </div>
               </div>
 
-              {socialLinks.length > 0 && (
-                <div className="pt-6 border-t border-slate-200">
-                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-widest block mb-3">
-                    Hồ sơ học thuật &amp; Mạng lưới
-                  </span>
-                  <div className="grid grid-cols-2 gap-2.5 text-xs">
-                    {socialLinks.map((link, i) => (
-                      <a
-                        key={i}
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-3 py-2.5 rounded-lg bg-white border border-slate-200 text-[#0F2942] font-medium hover:border-[#2563EB] hover:text-[#2563EB] transition-colors duration-200 flex items-center justify-between"
-                      >
-                        <span className="truncate">{link.platform}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 shrink-0 ml-1" />
-                      </a>
-                    ))}
-                  </div>
+              <div className="flex items-start gap-3.5">
+                <MapPin className="w-5 h-5 text-[#0F6E56] mt-0.5 shrink-0" />
+                <div>
+                  <dt className="type-sm text-[#4A5D6A]">Địa chỉ và văn phòng</dt>
+                  <dd className="font-semibold text-[#0B1F2E] mt-0.5">
+                    {officeLocation}, {address}
+                  </dd>
                 </div>
-              )}
-            </div>
+              </div>
+
+              <div className="flex items-start gap-3.5">
+                <Mail className="w-5 h-5 text-[#0F6E56] mt-0.5 shrink-0" />
+                <div>
+                  <dt className="type-sm text-[#4A5D6A]">Email công vụ</dt>
+                  <dd className="mt-0.5">
+                    <a
+                      href={`mailto:${email}`}
+                      className="font-semibold text-[#0F6E56] hover:text-[#0B1F2E] transition-colors duration-200"
+                    >
+                      {email}
+                    </a>
+                  </dd>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5">
+                <Phone className="w-5 h-5 text-[#0F6E56] mt-0.5 shrink-0" />
+                <div>
+                  <dt className="type-sm text-[#4A5D6A]">Điện thoại liên hệ</dt>
+                  <dd className="mt-0.5">
+                    <a
+                      href={`tel:${phone}`}
+                      className="font-semibold text-[#0B1F2E] hover:text-[#0F6E56] transition-colors duration-200 tabular-nums"
+                    >
+                      {phone}
+                    </a>
+                  </dd>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5">
+                <Clock className="w-5 h-5 text-[#0F6E56] mt-0.5 shrink-0" />
+                <div>
+                  <dt className="type-sm text-[#4A5D6A]">Lịch tiếp sinh viên</dt>
+                  <dd className="font-semibold text-[#0B1F2E] mt-0.5 tabular-nums">
+                    Chiều Thứ 3 và Thứ 5 (14:00 đến 16:30)
+                  </dd>
+                </div>
+              </div>
+            </dl>
+
+            {socialLinks.length > 0 && (
+              <div className="pt-6 border-t border-[#D6DFE3]">
+                <h3 className="type-sm font-semibold text-[#0B1F2E] mb-3">
+                  Hồ sơ học thuật và mạng lưới
+                </h3>
+                <div className="flex flex-wrap gap-x-6 gap-y-2.5">
+                  {socialLinks.map((link, i) => (
+                    <a
+                      key={i}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 type-sm font-semibold text-[#0B1F2E] hover:text-[#0F6E56] transition-colors duration-200"
+                    >
+                      <span>{link.platform}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#0F6E56]" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Right Column: Contact Form */}

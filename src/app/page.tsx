@@ -2,22 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { formatDateVN, safeJsonParse } from "@/lib/utils";
+import Reveal from "@/components/Reveal";
 import {
   ArrowRight,
-  BookOpen,
-  Calendar,
-  CheckCircle2,
+  ArrowUpRight,
   Clock,
-  Code2,
-  Database,
   Download,
-  FileText,
-  Layers,
-  UploadCloud,
-  FileCheck2,
-  Building2,
-  MapPin,
   Pin,
+  UploadCloud,
 } from "lucide-react";
 
 export const revalidate = 0;
@@ -76,510 +68,426 @@ export default async function HomePage() {
       ? researchAreas.slice(0, 3)
       : [
           {
-            topic: "Lập trình Web Nâng cao & Full-stack",
+            topic: "Lập trình Web Nâng cao và Kiến trúc Hệ thống",
             description:
-              "Trang bị tư duy kiến trúc hiện đại, thiết kế hệ thống bảo mật và triển khai ứng dụng đám mây.",
+              "Trang bị tư duy kiến trúc hiện đại, thiết kế hệ thống bảo mật và triển khai ứng dụng web hiệu năng cao.",
           },
           {
             topic: "Hệ Quản trị Cơ sở Dữ liệu",
             description:
-              "Chuẩn hóa dữ liệu quan hệ, tối ưu truy vấn SQL, chỉ mục chuyên sâu và lưu trữ dữ liệu.",
+              "Chuẩn hóa dữ liệu quan hệ, tối ưu truy vấn SQL, đánh chỉ mục chuyên sâu và đảm bảo toàn vẹn dữ liệu.",
           },
           {
-            topic: "Cấu trúc Dữ liệu & Giải thuật Ứng dụng",
+            topic: "Cấu trúc Dữ liệu và Giải thuật Ứng dụng",
             description:
-              "Rèn luyện năng lực giải quyết vấn đề, phân tích độ phức tạp thuật toán và tư duy lập trình.",
+              "Rèn luyện năng lực phân tích độ phức tạp thuật toán, thiết kế cấu trúc dữ liệu tối ưu và tư duy giải quyết vấn đề.",
           },
         ];
 
   return (
-    <div className="space-y-20 pb-24">
-      {/* 1. EDITORIAL HERO SECTION */}
-      <section className="relative bg-[#F8FAFC] bg-editorial-grid border-b border-slate-200 pt-12 pb-16 lg:pt-16 lg:pb-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-            {/* Left Editorial Content */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs text-xs font-semibold text-[#0F2942]">
-                <span className="w-2 h-2 rounded-full bg-[#2563EB]" aria-hidden="true" />
-                <span>Cổng thông tin học thuật chính thức</span>
-              </div>
+    <div className="bg-[#F9FAF8]">
+      {/* 1. FULL-BLEED ARCHITECTURAL HERO (bleeds to y = 0 behind borderless header) */}
+      <section className="relative min-h-[92dvh] flex flex-col justify-between bg-[#0B1F2E] text-white overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-16">
+        {/* Background Art-Directed Stage */}
+        <div className="absolute inset-0 pointer-events-none select-none">
+          <Image
+            src="/images/hero-academic-stage.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-55"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0B1F2E]/80 via-[#0B1F2E]/60 to-[#0B1F2E]" />
+        </div>
 
-              <div className="space-y-3">
-                <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-[#0F2942] leading-[1.12]">
-                  {profile?.fullName || "TRỊNH MINH PHÚ"}
-                </h1>
-                <p className="text-lg sm:text-xl font-medium text-[#2563EB]">
-                  {profile?.tagline || "Giảng viên | Công nghệ thông tin | Giáo dục và sáng tạo"}
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 flex-1 flex flex-col justify-between gap-12">
+          {/* Monumental Full-Width Display Headline */}
+          <div className="max-w-5xl pt-4 sm:pt-8">
+            <h1 className="animate-hero-rise font-serif font-medium text-white tracking-[-0.035em] leading-[0.98] text-[clamp(3rem,6.8vw,5.75rem)]">
+              Giảng dạy Khoa học Máy tính và thu bài trực tuyến
+            </h1>
+
+            <p className="animate-hero-rise-delay-1 mt-6 text-base text-[#D2DFE6] max-w-xl leading-relaxed">
+              Không gian học thuật của ThS. Trịnh Minh Phú tại Khoa Toán - Tin, Trường Đại học Khoa học.
+            </p>
+
+            <div className="animate-hero-rise-delay-2 mt-8">
+              <Link
+                href="/submissions"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg text-sm font-semibold text-white bg-[#0F6E56] hover:bg-[#0B5643] transition-colors duration-200"
+              >
+                <UploadCloud className="w-4 h-4" />
+                <span>Nộp bài tập trực tuyến</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Horizon-Anchored Editorial Portrait & Academic Identity */}
+          <div className="animate-hero-rise-delay-2 pt-8 border-t border-white/15 grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
+            <div className="md:col-span-7 lg:col-span-8 flex flex-col sm:flex-row sm:items-center gap-5">
+              <div className="relative w-20 h-24 sm:w-24 sm:h-28 rounded-xl overflow-hidden shrink-0 border border-white/20 bg-[#143147]">
+                <Image
+                  src="/images/lecturer-portrait.jpg"
+                  alt="ThS. Trịnh Minh Phú"
+                  fill
+                  sizes="96px"
+                  className="object-cover object-top"
+                  priority
+                />
+              </div>
+              <div className="space-y-1">
+                <p className="font-serif text-xl font-medium text-white leading-snug">
+                  {profile?.fullName || "ThS. Trịnh Minh Phú"}
+                </p>
+                <p className="text-sm text-[#B8C7D0]">
+                  {profile?.workplace || "Khoa Toán - Tin, Trường Đại học Khoa học"}
+                </p>
+                <p className="text-sm text-[#9FB3BF]">
+                  {profile?.officeLocation || "Phòng 504, Khu nhà Hiệu bộ"}
                 </p>
               </div>
-
-              <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
-                {profile?.bio ||
-                  "Tận tâm xây dựng nền tảng tư duy khoa học máy tính vững chắc và kỹ năng lập trình thực chiến cho sinh viên. Cùng khám phá kiến thức công nghệ hiện đại, tài liệu học tập và trải nghiệm hệ thống thu bài trực tuyến chuyên nghiệp."}
-              </p>
-
-              {/* Primary & Secondary CTAs */}
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
-                <Link
-                  href="/submissions"
-                  className="inline-flex items-center px-6 py-3.5 rounded-lg text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] shadow-sm transition-colors duration-200"
-                >
-                  <UploadCloud className="w-4 h-4 mr-2" />
-                  Nộp bài tập trực tuyến
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Link>
-
-                <Link
-                  href="/about"
-                  className="inline-flex items-center px-6 py-3.5 rounded-lg text-sm font-semibold text-[#0F2942] bg-white border border-slate-300 hover:bg-slate-50 hover:border-slate-400 transition-colors duration-200"
-                >
-                  Hồ sơ học thuật
-                </Link>
-              </div>
-
-              {/* Academic Credentials Row */}
-              <div className="pt-6 border-t border-slate-200/90 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-600">
-                <div className="flex items-center gap-2">
-                  <Building2 className="w-4 h-4 text-[#0F2942] shrink-0" />
-                  <span>{profile?.workplace || "Khoa Toán - Tin, Trường Đại học Khoa học"}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[#0F2942] shrink-0" />
-                  <span>{profile?.officeLocation || "Phòng 504, Khu nhà Hiệu bộ"}</span>
-                </div>
-                <div className="flex items-center gap-2 sm:col-span-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Hệ thống cấp Mã Biên Nhận tự động và lưu trữ bài nộp bảo mật</span>
-                </div>
-              </div>
             </div>
 
-            {/* Right Framed Academic Portrait */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="w-full max-w-sm bg-white p-3 rounded-2xl border border-slate-200 shadow-editorial">
-                <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-slate-100">
-                  <Image
-                    src="/images/lecturer-portrait.jpg"
-                    alt="Giảng viên Trịnh Minh Phú"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 384px"
-                    className="object-cover object-center"
-                    priority
-                  />
-                </div>
-                <div className="pt-3.5 pb-1.5 px-2 flex items-center justify-between gap-3">
-                  <div>
-                    <p className="font-serif text-lg font-bold text-[#0F2942] leading-tight">
-                      ThS. Trịnh Minh Phú
-                    </p>
-                    <p className="text-xs text-slate-600 mt-0.5">
-                      Giảng viên Công nghệ Thông tin
-                    </p>
-                  </div>
-                  <span className="shrink-0 text-[11px] font-mono font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-[#0F2942] border border-slate-200">
-                    TNUS
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. SWISS-GRID STATS OVERVIEW */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-editorial grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-slate-200 overflow-hidden">
-          <Link
-            href="/teaching"
-            className="p-6 sm:p-7 hover:bg-slate-50 transition-colors duration-200 flex items-start gap-4 group"
-          >
-            <div className="w-10 h-10 rounded-lg bg-[#0F2942]/5 text-[#0F2942] flex items-center justify-center shrink-0 group-hover:bg-[#0F2942] group-hover:text-white transition-colors duration-200">
-              <BookOpen className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="font-serif text-3xl font-bold text-[#0F2942] leading-none">
-                {activeCoursesCount}
-              </p>
-              <p className="text-xs font-medium text-slate-600 mt-1.5">Học phần đang mở</p>
-            </div>
-          </Link>
-
-          <Link
-            href="/submissions"
-            className="p-6 sm:p-7 hover:bg-slate-50 transition-colors duration-200 flex items-start gap-4 group"
-          >
-            <div className="w-10 h-10 rounded-lg bg-[#2563EB]/10 text-[#2563EB] flex items-center justify-center shrink-0 group-hover:bg-[#2563EB] group-hover:text-white transition-colors duration-200">
-              <UploadCloud className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="font-serif text-3xl font-bold text-[#0F2942] leading-none">
-                {openAssignmentsCount}
-              </p>
-              <p className="text-xs font-medium text-slate-600 mt-1.5">Bài tập đang nhận</p>
-            </div>
-          </Link>
-
-          <Link
-            href="/resources"
-            className="p-6 sm:p-7 hover:bg-slate-50 transition-colors duration-200 flex items-start gap-4 group"
-          >
-            <div className="w-10 h-10 rounded-lg bg-[#0F2942]/5 text-[#0F2942] flex items-center justify-center shrink-0 group-hover:bg-[#0F2942] group-hover:text-white transition-colors duration-200">
-              <FileText className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="font-serif text-3xl font-bold text-[#0F2942] leading-none">
-                {totalResourcesCount}
-              </p>
-              <p className="text-xs font-medium text-slate-600 mt-1.5">Tài liệu &amp; Học liệu</p>
-            </div>
-          </Link>
-
-          <Link
-            href="/submissions?tab=lookup"
-            className="p-6 sm:p-7 hover:bg-slate-50 transition-colors duration-200 flex items-start gap-4 group"
-          >
-            <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-200">
-              <FileCheck2 className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="font-serif text-3xl font-bold text-[#0F2942] leading-none">
-                {totalSubmissionsCount}
-              </p>
-              <p className="text-xs font-medium text-slate-600 mt-1.5">Bài nộp đã ghi nhận</p>
-            </div>
-          </Link>
-        </div>
-      </section>
-
-      {/* 3. CHUYÊN MÔN & ĐỊNH HƯỚNG NGHIÊN CỨU */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-5 border-b border-slate-200">
-          <div className="max-w-2xl">
-            <p className="text-xs uppercase tracking-widest font-semibold text-[#2563EB]">
-              Lĩnh Vực Trọng Tâm
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#0F2942] mt-1.5">
-              Chuyên môn &amp; Định hướng Giảng dạy
-            </h2>
-          </div>
-          <p className="text-sm text-slate-600 max-w-md">
-            Kết hợp giữa lý thuyết nền tảng khoa học máy tính và các công nghệ thực tiễn phục vụ học tập và nghiên cứu.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {displayedResearchAreas.map((item, idx) => {
-            const icons = [Code2, Database, Layers];
-            const Icon = icons[idx % icons.length];
-            return (
-              <div
-                key={idx}
-                className="bg-white rounded-2xl p-7 border border-slate-200 shadow-editorial card-hover flex flex-col justify-between group"
+            <div className="md:col-span-5 lg:col-span-4 flex md:justify-end">
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#B9E6D8] hover:text-white transition-colors duration-200"
               >
+                <span>Xem lý lịch học thuật đầy đủ</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. ASYMMETRIC EDITORIAL LEDGER: CHUYÊN MÔN & HOẠT ĐỘNG HỌC KỲ */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
+        <Reveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            {/* Left column: Section title + quiet ledger metrics */}
+            <div className="lg:col-span-5 space-y-6">
+              <h2 className="type-heading font-medium text-[#0B1F2E]">
+                Chuyên môn và định hướng giảng dạy
+              </h2>
+              <p className="type-body text-[#4A5D6A] max-w-[46ch]">
+                Kết hợp nền tảng lý thuyết khoa học máy tính với năng lực thiết kế, triển khai phần mềm thực tế trong từng học phần đại học.
+              </p>
+
+              {/* Integrated Typographic Ledger (replaces floating KPI cards) */}
+              <dl className="pt-6 border-t border-[#D6DFE3] grid grid-cols-2 gap-x-8 gap-y-6">
                 <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-11 h-11 rounded-xl bg-slate-100 text-[#0F2942] flex items-center justify-center group-hover:bg-[#0F2942] group-hover:text-white transition-colors duration-200">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="font-mono text-xs font-semibold text-slate-400">
-                      0{idx + 1}
-                    </span>
-                  </div>
-                  <h3 className="font-serif text-xl font-bold text-[#0F2942] mb-2.5 leading-snug">
+                  <dt className="type-sm text-[#4A5D6A]">Học phần đang mở</dt>
+                  <dd className="font-serif text-[2rem] leading-tight text-[#0B1F2E] tabular-nums mt-1">
+                    {activeCoursesCount}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="type-sm text-[#4A5D6A]">Bài tập đang nhận</dt>
+                  <dd className="font-serif text-[2rem] leading-tight text-[#0F6E56] tabular-nums mt-1">
+                    {openAssignmentsCount}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="type-sm text-[#4A5D6A]">Tài liệu và học liệu</dt>
+                  <dd className="font-serif text-[2rem] leading-tight text-[#0B1F2E] tabular-nums mt-1">
+                    {totalResourcesCount}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="type-sm text-[#4A5D6A]">Bài nộp đã ghi nhận</dt>
+                  <dd className="font-serif text-[2rem] leading-tight text-[#0B1F2E] tabular-nums mt-1">
+                    {totalSubmissionsCount}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            {/* Right column: Hairline-separated editorial rows */}
+            <div className="lg:col-span-7 divide-y divide-[#D6DFE3] border-t border-b border-[#D6DFE3]">
+              {displayedResearchAreas.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="py-7 first:pt-6 last:pb-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-baseline"
+                >
+                  <h3 className="sm:col-span-5 font-serif text-base font-semibold text-[#0B1F2E] leading-snug">
                     {item.topic}
                   </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{item.description}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 4. CALLOUT: CỔNG NỘP BÀI TẬP TRỰC TUYẾN */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#0F2942] rounded-2xl p-8 sm:p-10 lg:p-12 text-white shadow-editorial border border-slate-800">
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-            <div className="space-y-3.5 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-blue-200 text-xs font-semibold">
-                <Clock className="w-3.5 h-3.5" />
-                <span>Cổng thu bài tập trực tuyến học kỳ hiện tại</span>
-              </div>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                Nộp bài tập &amp; đồ án đúng hạn, bảo mật
-              </h2>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Hệ thống tự động kiểm tra định dạng tệp, ghi nhận mốc thời gian máy chủ Việt Nam (GMT+7) và cấp Mã Biên Nhận duy nhất để sinh viên tra cứu kết quả chấm điểm.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
-              <Link
-                href="/submissions?tab=submit"
-                className="px-6 py-3.5 rounded-lg text-center text-sm font-semibold bg-[#2563EB] hover:bg-[#1D4ED8] text-white transition-colors duration-200"
-              >
-                Nộp bài ngay
-              </Link>
-              <Link
-                href="/submissions?tab=lookup"
-                className="px-6 py-3.5 rounded-lg text-center text-sm font-semibold bg-white/10 hover:bg-white/15 text-white border border-white/20 transition-colors duration-200"
-              >
-                Tra cứu biên nhận
-              </Link>
-            </div>
-          </div>
-
-          {recentAssignments.length > 0 && (
-            <div className="mt-9 pt-8 border-t border-white/10">
-              <p className="text-xs font-semibold text-slate-300 uppercase tracking-widest mb-4">
-                Các bài tập đang mở nhận bài gần nhất
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {recentAssignments.map((a) => (
-                  <div
-                    key={a.id}
-                    className="bg-white/5 hover:bg-white/10 rounded-xl p-5 border border-white/10 transition-colors duration-200 flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 text-xs mb-2.5">
-                        <span className="font-mono font-semibold bg-white/10 text-blue-200 px-2.5 py-0.5 rounded">
-                          {a.course.code}
-                        </span>
-                        <span className="text-amber-300 font-medium inline-flex items-center gap-1">
-                          <Clock className="w-3.5 h-3.5" />
-                          {formatDateVN(a.deadline)}
-                        </span>
-                      </div>
-                      <h4 className="font-sans font-semibold text-sm text-white line-clamp-2 leading-snug">
-                        {a.title}
-                      </h4>
-                    </div>
-                    <Link
-                      href={`/submissions?assignmentId=${a.id}&tab=submit`}
-                      className="inline-flex items-center text-xs text-blue-300 hover:text-white mt-4 font-semibold transition-colors duration-200"
-                    >
-                      Đi đến biểu mẫu nộp <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-                    </Link>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* 5. HỌC PHẦN GIẢNG DẠY TIÊU BIỂU */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-5 border-b border-slate-200">
-          <div>
-            <p className="text-xs uppercase tracking-widest font-semibold text-[#2563EB]">
-              Chương trình đào tạo
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#0F2942] mt-1.5">
-              Học phần đang giảng dạy
-            </h2>
-          </div>
-          <Link
-            href="/teaching"
-            className="text-sm font-semibold text-[#2563EB] hover:text-[#0F2942] inline-flex items-center transition-colors duration-200"
-          >
-            Xem toàn bộ học phần <ArrowRight className="w-4 h-4 ml-1.5" />
-          </Link>
-        </div>
-
-        {courses.length === 0 ? (
-          <div className="bg-[#F8FAFC] border border-dashed border-slate-300 rounded-2xl p-10 text-center text-sm text-slate-600">
-            Chưa có học phần nào đang mở trong học kỳ này.
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {courses.map((course) => (
-              <div
-                key={course.id}
-                className="bg-white rounded-2xl p-7 border border-slate-200 shadow-editorial card-hover flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-3.5">
-                    <span className="inline-block px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-[#0F2942]/5 text-[#0F2942] border border-[#0F2942]/10">
-                      {course.code}
-                    </span>
-                    <span className="text-xs text-slate-500 font-medium">
-                      {course.semester} &mdash; {course.academicYear}
-                    </span>
-                  </div>
-                  <Link href={`/teaching/${encodeURIComponent(course.code)}`}>
-                    <h3 className="font-serif text-2xl font-bold text-[#0F2942] hover:text-[#2563EB] transition-colors duration-200 mb-2.5 leading-snug">
-                      {course.name}
-                    </h3>
-                  </Link>
-                  <p className="text-sm text-slate-600 line-clamp-3 mb-5 leading-relaxed">
-                    {course.description}
+                  <p className="sm:col-span-7 type-body text-[#4A5D6A]">
+                    {item.description}
                   </p>
                 </div>
-
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                  <Link
-                    href={`/teaching/${encodeURIComponent(course.code)}`}
-                    className="text-xs font-semibold text-[#0F2942] hover:text-[#2563EB] inline-flex items-center transition-colors duration-200"
-                  >
-                    Xem đề cương chi tiết <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                  </Link>
-                  <Link
-                    href={`/submissions?courseId=${course.id}&tab=submit`}
-                    className="inline-flex items-center text-xs font-semibold px-3.5 py-2 rounded-lg bg-slate-100 text-[#0F2942] hover:bg-[#2563EB] hover:text-white transition-colors duration-200"
-                  >
-                    <UploadCloud className="w-3.5 h-3.5 mr-1.5" />
-                    Nộp bài học phần
-                  </Link>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        )}
+        </Reveal>
       </section>
 
-      {/* 6. THÔNG BÁO GẦN ĐÂY & TÀI LIỆU MỚI */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Thông báo học tập */}
-          <div className="lg:col-span-7 bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-200">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-[#0F2942] text-white flex items-center justify-center">
-                    <Calendar className="w-4 h-4" />
-                  </div>
-                  <h3 className="font-serif text-2xl font-bold text-[#0F2942]">
-                    Thông báo học tập
-                  </h3>
-                </div>
+      {/* 3. FULL-BLEED PORTAL SPOTLIGHT: CỔNG NỘP BÀI TẬP TRỰC TUYẾN */}
+      <section className="bg-[#0B1F2E] text-white py-20 lg:py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <Reveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end pb-12 border-b border-white/15">
+              <div className="lg:col-span-8 space-y-4">
+                <h2 className="type-heading font-medium text-white">
+                  Nộp bài tập và tra cứu kết quả an toàn
+                </h2>
+                <p className="type-body text-[#B8C7D0] max-w-[60ch]">
+                  Hệ thống tự động kiểm định định dạng tệp, ghi nhận mốc thời gian máy chủ Việt Nam (GMT+7) và cấp mã biên nhận riêng biệt để sinh viên theo dõi điểm số bảo mật.
+                </p>
+              </div>
+              <div className="lg:col-span-4 flex lg:justify-end">
                 <Link
-                  href="/announcements"
-                  className="text-xs font-semibold text-[#2563EB] hover:text-[#0F2942] transition-colors"
+                  href="/submissions?tab=submit"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm font-semibold bg-[#0F6E56] hover:bg-[#0B5643] text-white transition-colors duration-200"
                 >
-                  Xem tất cả &rarr;
+                  <span>Mở cổng nộp bài</span>
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
+            </div>
 
-              {recentAnnouncements.length === 0 ? (
-                <p className="text-sm text-slate-500 italic py-8 text-center">
-                  Hiện chưa có thông báo mới nào.
-                </p>
-              ) : (
-                <div className="space-y-4">
-                  {recentAnnouncements.map((ann) => (
-                    <article
-                      key={ann.id}
-                      className="bg-white rounded-xl p-5 border border-slate-200 hover:border-slate-300 transition-colors duration-200"
+            {recentAssignments.length > 0 ? (
+              <div className="divide-y divide-white/12">
+                {recentAssignments.map((a) => (
+                  <Link
+                    key={a.id}
+                    href={`/submissions?assignmentId=${a.id}&tab=submit`}
+                    className="group py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-center hover:bg-white/[0.03] -mx-4 px-4 rounded-xl transition-colors duration-200"
+                  >
+                    <div className="md:col-span-2 type-sm font-semibold text-[#5EEAD4] tabular-nums">
+                      {a.course.code}
+                    </div>
+                    <div className="md:col-span-6">
+                      <h3 className="type-body font-semibold text-white group-hover:text-[#B9E6D8] transition-colors duration-200">
+                        {a.title}
+                      </h3>
+                    </div>
+                    <div className="md:col-span-3 type-sm text-[#B8C7D0] inline-flex items-center gap-1.5 tabular-nums">
+                      <Clock className="w-4 h-4 text-[#FBBF24] shrink-0" />
+                      <span>Hạn nộp: {formatDateVN(a.deadline)}</span>
+                    </div>
+                    <div className="md:col-span-1 flex md:justify-end text-[#5EEAD4]">
+                      <ArrowUpRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <p className="type-body text-[#B8C7D0] pt-8">
+                Hiện chưa có bài tập nào đang mở nhận bài. Sinh viên vẫn có thể tra cứu mã biên nhận các bài đã nộp tại cổng nộp bài.
+              </p>
+            )}
+
+            <div className="pt-8">
+              <Link
+                href="/submissions?tab=lookup"
+                className="inline-flex items-center gap-1.5 type-sm font-medium text-[#B9E6D8] hover:text-white transition-colors duration-200"
+              >
+                <span>Đã nộp bài? Tra cứu biên nhận và kết quả chấm điểm</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 4. HỌC PHẦN ĐANG GIẢNG DẠY + EDITORIAL CAMPUS STAGE */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
+        <Reveal>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#D6DFE3]">
+            <div className="space-y-2">
+              <h2 className="type-heading font-medium text-[#0B1F2E]">
+                Học phần đang giảng dạy
+              </h2>
+              <p className="type-body text-[#4A5D6A] max-w-[54ch]">
+                Đề cương chi tiết, chuẩn đầu ra học phần và lộ trình thực hành cập nhật theo từng học kỳ.
+              </p>
+            </div>
+            <Link
+              href="/teaching"
+              className="type-sm font-semibold text-[#0F6E56] hover:text-[#0B1F2E] inline-flex items-center gap-1.5 transition-colors duration-200 shrink-0"
+            >
+              <span>Xem toàn bộ học phần</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {/* Full-width Architectural Image Stage */}
+          <div className="mt-10 relative aspect-[21/9] w-full rounded-2xl overflow-hidden border border-[#D6DFE3] bg-[#EEF2F0]">
+            <Image
+              src="/images/academic-studio-banner.jpg"
+              alt="Không gian học tập và nghiên cứu Khoa Toán - Tin"
+              fill
+              sizes="(max-width: 1280px) 100vw, 1216px"
+              className="object-cover object-center"
+            />
+          </div>
+
+          {courses.length === 0 ? (
+            <div className="mt-10 py-12 text-center type-body text-[#4A5D6A] border-b border-[#D6DFE3]">
+              Chưa có học phần nào đang mở trong học kỳ này.
+            </div>
+          ) : (
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10">
+              {courses.map((course) => (
+                <article
+                  key={course.id}
+                  className="bg-white rounded-2xl p-7 sm:p-8 border border-[#D6DFE3] surface-lift hover:border-[#0F6E56]/50 hover:shadow-editorial flex flex-col justify-between gap-6"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-4 type-sm text-[#4A5D6A] tabular-nums">
+                      <span className="font-semibold text-[#0F6E56]">{course.code}</span>
+                      <span>
+                        {course.semester}, {course.academicYear}
+                      </span>
+                    </div>
+
+                    <Link href={`/teaching/${encodeURIComponent(course.code)}`}>
+                      <h3 className="font-serif text-[1.45rem] font-semibold text-[#0B1F2E] hover:text-[#0F6E56] transition-colors duration-200 leading-snug">
+                        {course.name}
+                      </h3>
+                    </Link>
+
+                    <p className="type-body text-[#4A5D6A] line-clamp-3">
+                      {course.description}
+                    </p>
+                  </div>
+
+                  <div className="pt-5 border-t border-[#EEF2F0] flex items-center justify-between gap-4">
+                    <Link
+                      href={`/teaching/${encodeURIComponent(course.code)}`}
+                      className="type-sm font-semibold text-[#0B1F2E] hover:text-[#0F6E56] inline-flex items-center gap-1.5 transition-colors duration-200"
                     >
-                      <div className="flex items-center justify-between mb-2 gap-2">
-                        <div className="flex items-center gap-2 min-w-0">
-                          {ann.isPinned && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-semibold shrink-0">
-                              <Pin className="w-3 h-3" />
-                              Ghim
+                      <span>Xem đề cương</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                    <Link
+                      href={`/submissions?courseId=${course.id}&tab=submit`}
+                      className="type-sm font-medium text-[#4A5D6A] hover:text-[#0F6E56] transition-colors duration-200"
+                    >
+                      Nộp bài học phần
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </Reveal>
+      </section>
+
+      {/* 5. THÔNG BÁO HỌC TẬP & TÀI LIỆU MỚI NHẤT (Whitespace + hairline separation, zero nested cards) */}
+      <section className="bg-[#EEF2F0]/65 border-t border-[#D6DFE3] py-20 lg:py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <Reveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
+              {/* Announcements */}
+              <div className="lg:col-span-7">
+                <div className="flex items-baseline justify-between gap-4 pb-5 border-b border-[#D6DFE3]">
+                  <h2 className="type-heading font-medium text-[#0B1F2E]">
+                    Thông báo học tập
+                  </h2>
+                  <Link
+                    href="/announcements"
+                    className="type-sm font-semibold text-[#0F6E56] hover:text-[#0B1F2E] transition-colors duration-200"
+                  >
+                    Tất cả thông báo
+                  </Link>
+                </div>
+
+                {recentAnnouncements.length === 0 ? (
+                  <p className="type-body text-[#4A5D6A] py-8">
+                    Hiện chưa có thông báo mới nào.
+                  </p>
+                ) : (
+                  <div className="divide-y divide-[#D6DFE3]">
+                    {recentAnnouncements.map((ann) => (
+                      <article key={ann.id} className="py-6 space-y-2">
+                        <div className="flex items-center justify-between gap-4 type-sm text-[#4A5D6A]">
+                          <div className="flex items-center gap-2 min-w-0">
+                            {ann.isPinned && (
+                              <Pin
+                                className="w-3.5 h-3.5 text-[#B45309] shrink-0"
+                                aria-label="Thông báo được ghim"
+                              />
+                            )}
+                            <span className="font-semibold text-[#0F6E56] truncate">
+                              {ann.course
+                                ? `${ann.course.code}: ${ann.course.name}`
+                                : "Thông báo chung"}
                             </span>
-                          )}
-                          <span className="text-xs font-semibold text-[#2563EB] truncate">
-                            {ann.course ? `${ann.course.code} — ${ann.course.name}` : "Thông báo chung"}
+                          </div>
+                          <span className="shrink-0 tabular-nums">
+                            {formatDateVN(ann.createdAt)}
                           </span>
                         </div>
-                        <span className="text-xs text-slate-500 shrink-0">
-                          {formatDateVN(ann.createdAt)}
-                        </span>
-                      </div>
-                      <h4 className="font-sans font-bold text-sm text-[#0F2942] mb-1.5">
-                        {ann.title}
-                      </h4>
-                      <p className="text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed">
-                        {ann.content}
-                      </p>
-                    </article>
-                  ))}
-                </div>
-              )}
-            </div>
 
-            <div className="mt-6 pt-4 border-t border-slate-200">
-              <Link
-                href="/announcements"
-                className="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-lg text-xs font-semibold text-[#0F2942] bg-white border border-slate-200 hover:bg-slate-50 transition-colors duration-200"
-              >
-                Xem toàn bộ thông báo <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-              </Link>
-            </div>
-          </div>
-
-          {/* Tài liệu mới cập nhật */}
-          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-editorial flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-200">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-[#2563EB] text-white flex items-center justify-center">
-                    <FileText className="w-4 h-4" />
+                        <h3 className="type-body font-semibold text-[#0B1F2E]">
+                          {ann.title}
+                        </h3>
+                        <p className="type-body text-[#4A5D6A] line-clamp-2 max-w-[62ch]">
+                          {ann.content}
+                        </p>
+                      </article>
+                    ))}
                   </div>
-                  <h3 className="font-serif text-2xl font-bold text-[#0F2942]">
-                    Tài liệu mới nhất
-                  </h3>
-                </div>
-                <Link
-                  href="/resources"
-                  className="text-xs font-semibold text-[#2563EB] hover:text-[#0F2942] transition-colors"
-                >
-                  Tất cả &rarr;
-                </Link>
+                )}
               </div>
 
-              {recentResources.length === 0 ? (
-                <p className="text-sm text-slate-500 italic py-8 text-center">
-                  Chưa có tài liệu nào được đăng tải.
-                </p>
-              ) : (
-                <div className="space-y-3">
-                  {recentResources.map((res) => (
-                    <div
-                      key={res.id}
-                      className="p-3.5 rounded-xl border border-slate-200/80 hover:border-[#2563EB]/40 hover:bg-slate-50 transition-colors duration-200 flex items-center justify-between gap-3 group"
-                    >
-                      <div className="flex items-start gap-3 min-w-0">
-                        <span className="shrink-0 px-2 py-1 rounded-md text-[10px] font-mono font-bold bg-[#0F2942]/5 text-[#0F2942] border border-[#0F2942]/10">
-                          {res.fileType}
-                        </span>
-                        <div className="min-w-0">
-                          <h4 className="font-sans text-xs sm:text-sm font-semibold text-[#0F2942] group-hover:text-[#2563EB] line-clamp-1 transition-colors">
+              {/* Latest Resources */}
+              <div className="lg:col-span-5">
+                <div className="flex items-baseline justify-between gap-4 pb-5 border-b border-[#D6DFE3]">
+                  <h2 className="type-heading font-medium text-[#0B1F2E]">
+                    Tài liệu mới
+                  </h2>
+                  <Link
+                    href="/resources"
+                    className="type-sm font-semibold text-[#0F6E56] hover:text-[#0B1F2E] transition-colors duration-200"
+                  >
+                    Kho học liệu
+                  </Link>
+                </div>
+
+                {recentResources.length === 0 ? (
+                  <p className="type-body text-[#4A5D6A] py-8">
+                    Chưa có tài liệu nào được đăng tải.
+                  </p>
+                ) : (
+                  <div className="divide-y divide-[#D6DFE3]">
+                    {recentResources.map((res) => (
+                      <div
+                        key={res.id}
+                        className="py-5 flex items-center justify-between gap-4 group"
+                      >
+                        <div className="min-w-0 space-y-1">
+                          <h3 className="type-body font-semibold text-[#0B1F2E] group-hover:text-[#0F6E56] transition-colors duration-200 truncate">
                             {res.title}
-                          </h4>
-                          <p className="text-xs text-slate-500 mt-0.5 truncate">
-                            {res.course ? res.course.code : "Tài liệu chung"}
-                            {res.chapter ? ` • ${res.chapter}` : ""}
+                          </h3>
+                          <p className="type-sm text-[#4A5D6A] truncate tabular-nums">
+                            {res.fileType}
+                            {res.course ? ` · ${res.course.code}` : " · Tài liệu chung"}
+                            {res.chapter ? ` · ${res.chapter}` : ""}
                           </p>
                         </div>
+                        <a
+                          href={res.fileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="shrink-0 p-2.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-[#4A5D6A] hover:text-[#0F6E56] hover:bg-white transition-colors duration-200"
+                          title="Tải xuống tài liệu"
+                          aria-label={`Tải xuống ${res.title}`}
+                        >
+                          <Download className="w-4 h-4" />
+                        </a>
                       </div>
-                      <a
-                        href={res.fileUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="shrink-0 p-2 min-w-[36px] min-h-[36px] flex items-center justify-center text-slate-500 group-hover:text-[#2563EB] hover:bg-white rounded-lg transition-colors"
-                        title="Tải xuống / Xem tài liệu"
-                        aria-label={`Tải xuống ${res.title}`}
-                      >
-                        <Download className="w-4 h-4" />
-                      </a>
-                    </div>
-                  ))}
-                </div>
-              )}
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
-
-            <div className="mt-6 pt-4 border-t border-slate-200">
-              <Link
-                href="/resources"
-                className="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-lg text-xs font-semibold text-[#0F2942] bg-slate-100 hover:bg-slate-200/80 transition-colors duration-200"
-              >
-                Truy cập kho học liệu đầy đủ <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-              </Link>
-            </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>

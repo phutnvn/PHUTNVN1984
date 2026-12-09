@@ -84,62 +84,62 @@ export default async function CourseDetailPage({
   );
 
   return (
-    <div className="bg-white min-h-screen pb-20">
-      {/* Editorial Course Header */}
-      <section className="bg-[#F8FAFC] bg-editorial-grid border-b border-slate-200 py-10 sm:py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div className="bg-[#F9FAF8] min-h-screen pb-24">
+      {/* Direct Editorial Course Header */}
+      <section className="bg-white border-b border-[#D6DFE3] py-12 sm:py-16">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-6">
           {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500">
-            <Link href="/" className="hover:text-[#0F2942] transition-colors">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 type-sm text-[#4A5D6A]">
+            <Link href="/" className="hover:text-[#0B1F2E] transition-colors duration-200">
               Trang chủ
             </Link>
             <span>/</span>
-            <Link href="/teaching" className="hover:text-[#0F2942] transition-colors">
+            <Link href="/teaching" className="hover:text-[#0B1F2E] transition-colors duration-200">
               Giảng dạy
             </Link>
             <span>/</span>
-            <span className="font-semibold text-[#0F2942]">{course.code}</span>
+            <span className="font-semibold text-[#0B1F2E] tabular-nums">{course.code}</span>
           </nav>
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="space-y-3.5 max-w-3xl">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-[#0F2942] text-white">
-                  {course.code}
-                </span>
-                <span className="px-2.5 py-1 rounded-md text-xs font-medium bg-white border border-slate-200 text-slate-700">
-                  {course.semester} &mdash; {course.academicYear}
+            <div className="space-y-3 max-w-3xl">
+              <p className="type-sm text-[#4A5D6A] tabular-nums">
+                <span className="font-semibold text-[#0F6E56]">{course.code}</span>
+                <span>
+                  {" · "}
+                  {course.semester}, {course.academicYear}
                 </span>
                 {course.credits && (
-                  <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-50 text-[#0F2942] border border-blue-200/70">
+                  <span>
+                    {" · "}
                     {course.credits} tín chỉ
-                    {course.lessonHours ? ` • ${course.lessonHours} tiết` : ""}
+                    {course.lessonHours ? ` (${course.lessonHours} tiết)` : ""}
                   </span>
                 )}
-              </div>
+              </p>
 
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0F2942] leading-tight">
+              <h1 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium text-[#0B1F2E] leading-[1.08] tracking-[-0.03em]">
                 {course.name}
               </h1>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p className="type-body text-[#4A5D6A] max-w-[62ch]">
                 {course.description}
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-4 shrink-0">
               <Link
                 href="/teaching"
-                className="inline-flex items-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-[#0F2942] hover:bg-slate-50 transition-colors duration-200"
+                className="inline-flex items-center gap-1.5 type-sm font-medium text-[#4A5D6A] hover:text-[#0B1F2E] transition-colors duration-200"
               >
-                <ArrowLeft className="w-3.5 h-3.5 mr-1.5" />
-                Tất cả học phần
+                <ArrowLeft className="w-4 h-4" />
+                <span>Tất cả học phần</span>
               </Link>
               <Link
                 href={`/submissions?courseId=${course.id}&tab=submit`}
-                className="inline-flex items-center px-5 py-2.5 rounded-lg text-xs font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-colors duration-200 shadow-sm"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg type-sm font-semibold bg-[#0F6E56] text-white hover:bg-[#0B5643] transition-colors duration-200"
               >
-                <UploadCloud className="w-4 h-4 mr-1.5" />
-                Nộp bài tập học phần
+                <UploadCloud className="w-4 h-4" />
+                <span>Nộp bài tập học phần</span>
               </Link>
             </div>
           </div>
@@ -147,14 +147,14 @@ export default async function CourseDetailPage({
       </section>
 
       {/* Main Content Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Left: Syllabus, Objectives, Target, Resources */}
           <div className="lg:col-span-7 space-y-6">
             {course.targetStudents && (
               <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-editorial">
-                <h2 className="font-serif text-xl font-bold text-[#0F2942] flex items-center mb-2.5">
-                  <Users className="w-4 h-4 mr-2.5 text-[#2563EB]" />
+                <h2 className="font-serif text-xl font-bold text-[#0B1F2E] flex items-center mb-2.5">
+                  <Users className="w-4 h-4 mr-2.5 text-[#0F6E56]" />
                   Đối tượng sinh viên
                 </h2>
                 <p className="text-sm text-slate-600 leading-relaxed">{course.targetStudents}</p>
@@ -163,7 +163,7 @@ export default async function CourseDetailPage({
 
             {course.objectives && (
               <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-editorial">
-                <h2 className="font-serif text-xl font-bold text-[#0F2942] flex items-center mb-3.5">
+                <h2 className="font-serif text-xl font-bold text-[#0B1F2E] flex items-center mb-3.5">
                   <Target className="w-4 h-4 mr-2.5 text-emerald-600" />
                   Mục tiêu &amp; Chuẩn đầu ra học phần
                 </h2>
@@ -183,11 +183,11 @@ export default async function CourseDetailPage({
 
             {course.syllabus && (
               <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-editorial">
-                <h2 className="font-serif text-xl font-bold text-[#0F2942] flex items-center mb-3.5">
-                  <ListCheck className="w-4 h-4 mr-2.5 text-[#2563EB]" />
+                <h2 className="font-serif text-xl font-bold text-[#0B1F2E] flex items-center mb-3.5">
+                  <ListCheck className="w-4 h-4 mr-2.5 text-[#0F6E56]" />
                   Đề cương chi tiết &amp; Nội dung giảng dạy
                 </h2>
-                <div className="text-sm text-slate-700 leading-relaxed whitespace-pre-line bg-[#F8FAFC] p-5 rounded-xl border border-slate-200/80">
+                <div className="text-sm text-slate-700 leading-relaxed whitespace-pre-line bg-[#F9FAF8] p-5 rounded-xl border border-slate-200/80">
                   {course.syllabus}
                 </div>
               </section>
@@ -196,13 +196,13 @@ export default async function CourseDetailPage({
             {/* Resources grouped by Chapter */}
             <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-editorial space-y-5">
               <div className="flex items-center justify-between border-b border-slate-200 pb-3.5">
-                <h2 className="font-serif text-xl font-bold text-[#0F2942] flex items-center">
-                  <BookOpen className="w-4 h-4 mr-2.5 text-[#2563EB]" />
+                <h2 className="font-serif text-xl font-bold text-[#0B1F2E] flex items-center">
+                  <BookOpen className="w-4 h-4 mr-2.5 text-[#0F6E56]" />
                   Tài liệu &amp; Bài giảng ({course.resources.length})
                 </h2>
                 <Link
                   href={`/resources?courseId=${course.id}`}
-                  className="text-xs font-semibold text-[#2563EB] hover:text-[#0F2942] transition-colors"
+                  className="text-xs font-semibold text-[#0F6E56] hover:text-[#0B1F2E] transition-colors"
                 >
                   Mở trong Kho tài liệu &rarr;
                 </Link>
@@ -216,22 +216,22 @@ export default async function CourseDetailPage({
                 <div className="space-y-5">
                   {Object.entries(groupedResources).map(([chapter, items]) => (
                     <div key={chapter} className="space-y-2.5">
-                      <h3 className="font-sans text-xs font-bold uppercase tracking-widest text-[#2563EB]">
+                      <h3 className="font-sans text-xs font-bold uppercase tracking-widest text-[#0F6E56]">
                         {chapter}
                       </h3>
                       <div className="space-y-2.5">
                         {items.map((res) => (
                           <div
                             key={res.id}
-                            className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80 hover:border-[#2563EB]/40 transition-colors duration-200"
+                            className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F9FAF8] border border-slate-200/80 hover:border-[#0F6E56]/40 transition-colors duration-200"
                           >
                             <div className="min-w-0">
                               <div className="flex items-center gap-2 mb-1">
-                                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-white border border-slate-200 text-[#0F2942]">
+                                <span className="px-2 py-0.5 rounded text-[10px] tabular-nums font-bold bg-white border border-slate-200 text-[#0B1F2E]">
                                   {res.fileType}
                                 </span>
                                 {res.version && (
-                                  <span className="text-[11px] font-mono text-slate-500">
+                                  <span className="text-[11px] tabular-nums text-slate-500">
                                     {res.version}
                                   </span>
                                 )}
@@ -241,7 +241,7 @@ export default async function CourseDetailPage({
                                   </span>
                                 )}
                               </div>
-                              <p className="text-sm font-semibold text-[#0F2942] truncate">
+                              <p className="text-sm font-semibold text-[#0B1F2E] truncate">
                                 {res.title}
                               </p>
                             </div>
@@ -250,7 +250,7 @@ export default async function CourseDetailPage({
                               href={res.fileUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#0F2942] text-white hover:bg-[#2563EB] shrink-0 transition-colors duration-200"
+                              className="inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#0B1F2E] text-white hover:bg-[#0F6E56] shrink-0 transition-colors duration-200"
                             >
                               <Download className="w-3.5 h-3.5 mr-1.5" />
                               Tải
@@ -269,8 +269,8 @@ export default async function CourseDetailPage({
           <div className="lg:col-span-5 space-y-6">
             {/* Assignments */}
             <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-editorial space-y-4">
-              <h2 className="font-serif text-xl font-bold text-[#0F2942] flex items-center border-b border-slate-200 pb-3.5">
-                <UploadCloud className="w-4 h-4 mr-2.5 text-[#2563EB]" />
+              <h2 className="font-serif text-xl font-bold text-[#0B1F2E] flex items-center border-b border-slate-200 pb-3.5">
+                <UploadCloud className="w-4 h-4 mr-2.5 text-[#0F6E56]" />
                 Bài tập &amp; Đồ án ({course.assignments.length})
               </h2>
 
@@ -285,7 +285,7 @@ export default async function CourseDetailPage({
                     return (
                       <div
                         key={assign.id}
-                        className="p-4 rounded-xl border border-slate-200 bg-[#F8FAFC] space-y-2"
+                        className="p-4 rounded-xl border border-slate-200 bg-[#F9FAF8] space-y-2"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span
@@ -309,7 +309,7 @@ export default async function CourseDetailPage({
                           </span>
                         </div>
 
-                        <h3 className="font-sans text-sm font-bold text-[#0F2942]">
+                        <h3 className="font-sans text-sm font-bold text-[#0B1F2E]">
                           {assign.assignmentCode ? `[${assign.assignmentCode}] ` : ""}
                           {assign.title}
                         </h3>
@@ -317,14 +317,14 @@ export default async function CourseDetailPage({
                           {assign.description}
                         </p>
                         <p className="text-xs text-slate-500">
-                          Định dạng: <span className="font-mono">{assign.acceptedFormats}</span> &bull; Tối đa{" "}
+                          Định dạng: <span className="tabular-nums">{assign.acceptedFormats}</span> &bull; Tối đa{" "}
                           {assign.maxFileSizeMb}MB
                         </p>
 
                         {!isClosed && (
                           <Link
                             href={`/submissions?assignmentId=${assign.id}&tab=submit`}
-                            className="inline-flex items-center text-xs font-semibold text-[#2563EB] hover:text-[#0F2942] pt-1 transition-colors"
+                            className="inline-flex items-center text-xs font-semibold text-[#0F6E56] hover:text-[#0B1F2E] pt-1 transition-colors"
                           >
                             Nộp bài tập này &rarr;
                           </Link>
@@ -337,9 +337,9 @@ export default async function CourseDetailPage({
             </section>
 
             {/* Course Announcements */}
-            <section className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 space-y-4">
-              <h2 className="font-serif text-xl font-bold text-[#0F2942] flex items-center border-b border-slate-200 pb-3.5">
-                <Bell className="w-4 h-4 mr-2.5 text-[#2563EB]" />
+            <section className="bg-[#F9FAF8] border border-slate-200 rounded-2xl p-6 space-y-4">
+              <h2 className="font-serif text-xl font-bold text-[#0B1F2E] flex items-center border-b border-slate-200 pb-3.5">
+                <Bell className="w-4 h-4 mr-2.5 text-[#0F6E56]" />
                 Thông báo học phần ({course.announcements.length})
               </h2>
 
@@ -355,12 +355,12 @@ export default async function CourseDetailPage({
                       className="bg-white rounded-xl p-4 border border-slate-200"
                     >
                       <div className="flex items-center justify-between text-xs text-slate-500 mb-1.5">
-                        <span className="font-semibold text-[#2563EB]">
+                        <span className="font-semibold text-[#0F6E56]">
                           {ann.category || "Thông báo"}
                         </span>
                         <span>{formatDateVN(ann.createdAt)}</span>
                       </div>
-                      <h3 className="font-sans text-sm font-bold text-[#0F2942] mb-1">
+                      <h3 className="font-sans text-sm font-bold text-[#0B1F2E] mb-1">
                         {ann.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-600 whitespace-pre-line leading-relaxed">

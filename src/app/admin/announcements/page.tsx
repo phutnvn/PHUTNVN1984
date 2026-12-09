@@ -156,10 +156,10 @@ export default function AdminAnnouncementsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#0F6E56]">
             Truyền thông học tập
           </p>
-          <h1 className="font-serif text-3xl font-bold text-[#0F2942] mt-1">
+          <h1 className="font-serif text-3xl font-bold text-[#0B1F2E] mt-1">
             Quản lý Thông báo Học tập
           </h1>
           <p className="text-sm text-slate-600 mt-1">
@@ -170,7 +170,7 @@ export default function AdminAnnouncementsPage() {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-colors duration-200 shrink-0"
+          className="inline-flex items-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#0F6E56] text-white hover:bg-[#0B5643] transition-colors duration-200 shrink-0"
         >
           <Plus className="w-4 h-4 mr-1.5" />
           Tạo thông báo mới
@@ -180,13 +180,13 @@ export default function AdminAnnouncementsPage() {
       <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-editorial">
         {loading ? (
           <div className="text-center py-16">
-            <div className="w-8 h-8 border-2 border-[#2563EB] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+            <div className="w-8 h-8 border-2 border-[#0F6E56] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
             <p className="text-xs text-slate-500">Đang tải thông báo...</p>
           </div>
         ) : announcements.length === 0 ? (
           <div className="text-center py-16">
             <Bell className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-            <p className="font-serif text-lg font-bold text-[#0F2942]">Chưa có thông báo nào</p>
+            <p className="font-serif text-lg font-bold text-[#0B1F2E]">Chưa có thông báo nào</p>
           </div>
         ) : (
           <div className="divide-y divide-slate-100">
@@ -206,7 +206,7 @@ export default function AdminAnnouncementsPage() {
                         </span>
                       )}
                       {ann.category && (
-                        <span className="px-2 py-0.5 rounded-md bg-blue-50 text-[#0F2942] border border-blue-200/70 text-[11px] font-semibold">
+                        <span className="px-2 py-0.5 rounded-md bg-blue-50 text-[#0B1F2E] border border-blue-200/70 text-[11px] font-semibold">
                           {ann.category}
                         </span>
                       )}
@@ -215,7 +215,7 @@ export default function AdminAnnouncementsPage() {
                           Hết hiệu lực
                         </span>
                       )}
-                      <span className="text-xs font-semibold text-[#2563EB]">
+                      <span className="text-xs font-semibold text-[#0F6E56]">
                         {ann.course ? `${ann.course.code} — ${ann.course.name}` : "Thông báo chung"}
                       </span>
                       <span className="text-xs text-slate-500">
@@ -228,7 +228,7 @@ export default function AdminAnnouncementsPage() {
                       )}
                     </div>
 
-                    <h3 className="font-serif text-xl font-bold text-[#0F2942]">{ann.title}</h3>
+                    <h3 className="font-serif text-xl font-bold text-[#0B1F2E]">{ann.title}</h3>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line">
                       {ann.content}
                     </p>
@@ -251,7 +251,7 @@ export default function AdminAnnouncementsPage() {
                     <button
                       type="button"
                       onClick={() => openEditModal(ann)}
-                      className="p-2 text-slate-600 hover:text-[#2563EB] hover:bg-blue-50 rounded-lg transition-colors"
+                      className="p-2 text-slate-600 hover:text-[#0F6E56] hover:bg-blue-50 rounded-lg transition-colors"
                       title="Chỉnh sửa"
                       aria-label="Chỉnh sửa thông báo"
                     >
@@ -286,7 +286,7 @@ export default function AdminAnnouncementsPage() {
             <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
               <h3
                 id="announcement-modal-title"
-                className="font-serif text-2xl font-bold text-[#0F2942]"
+                className="font-serif text-2xl font-bold text-[#0B1F2E]"
               >
                 {editingId ? "Chỉnh Sửa Thông Báo" : "Tạo Thông Báo Mới"}
               </h3>
@@ -303,13 +303,13 @@ export default function AdminAnnouncementsPage() {
             <form onSubmit={handleSave} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                     Thuộc học phần
                   </label>
                   <select
                     value={courseId}
                     onChange={(e) => setCourseId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-900 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-900 focus:border-[#0F6E56]"
                   >
                     <option value="none">-- Thông báo chung --</option>
                     {courses.map((c) => (
@@ -321,13 +321,13 @@ export default function AdminAnnouncementsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                     Phân loại
                   </label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-900 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-900 focus:border-[#0F6E56]"
                   >
                     <option value="Chung">Thông báo chung</option>
                     <option value="Bài tập">Bài tập &amp; Đồ án</option>
@@ -338,7 +338,7 @@ export default function AdminAnnouncementsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                   Tiêu đề thông báo <span className="text-rose-600">*</span>
                 </label>
                 <input
@@ -346,13 +346,13 @@ export default function AdminAnnouncementsPage() {
                   placeholder="VD: Hướng dẫn nộp bài tập lớn và thời gian vấn đáp..."
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#2563EB]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-[#0F6E56]"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                   Nội dung thông báo <span className="text-rose-600">*</span>
                 </label>
                 <textarea
@@ -360,20 +360,20 @@ export default function AdminAnnouncementsPage() {
                   placeholder="Nhập nội dung thông báo chi tiết..."
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#0F6E56]"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#0F2942] mb-1.5">
+                <label className="block text-xs font-semibold text-[#0B1F2E] mb-1.5">
                   Tự động ẩn sau thời gian (tùy chọn)
                 </label>
                 <input
                   type="datetime-local"
                   value={expiresAt}
                   onChange={(e) => setExpiresAt(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#2563EB]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:border-[#0F6E56]"
                 />
               </div>
 
@@ -383,9 +383,9 @@ export default function AdminAnnouncementsPage() {
                   id="pin-check"
                   checked={isPinned}
                   onChange={(e) => setIsPinned(e.target.checked)}
-                  className="rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB]"
+                  className="rounded border-slate-300 text-[#0F6E56] focus:ring-[#0F6E56]"
                 />
-                <label htmlFor="pin-check" className="text-xs font-semibold text-[#0F2942]">
+                <label htmlFor="pin-check" className="text-xs font-semibold text-[#0B1F2E]">
                   Ghim thông báo này lên đầu danh sách
                 </label>
               </div>
@@ -401,7 +401,7 @@ export default function AdminAnnouncementsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="w-1/2 py-2.5 px-4 rounded-lg bg-[#2563EB] text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:bg-slate-400 transition-colors"
+                  className="w-1/2 py-2.5 px-4 rounded-lg bg-[#0F6E56] text-xs font-semibold text-white hover:bg-[#0B5643] disabled:bg-slate-400 transition-colors"
                 >
                   {saving ? "Đang lưu..." : editingId ? "Lưu Cập Nhật" : "Đăng Thông Báo"}
                 </button>

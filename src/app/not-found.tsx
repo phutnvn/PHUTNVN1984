@@ -1,31 +1,24 @@
 import Link from "next/link";
-import { ArrowLeft, FileQuestion } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[70vh] flex items-center justify-center px-4 py-16 bg-[#F8FAFC] bg-editorial-grid">
-      <div className="text-center max-w-md bg-white p-8 sm:p-10 rounded-2xl border border-slate-200 shadow-editorial space-y-5">
-        <div className="w-14 h-14 rounded-xl bg-slate-100 text-[#0F2942] flex items-center justify-center mx-auto border border-slate-200">
-          <FileQuestion className="w-7 h-7 text-[#2563EB]" />
-        </div>
-        <div className="space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
-            Lỗi 404
-          </p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#0F2942]">
-            Không Tìm Thấy Trang
-          </h1>
-        </div>
-        <p className="text-sm text-slate-600 leading-relaxed">
+    <div className="min-h-[70vh] flex items-center justify-center px-5 py-20 bg-[#F9FAF8]">
+      <div className="text-center max-w-md space-y-5">
+        <p className="type-sm font-semibold text-[#0F6E56] tabular-nums">404</p>
+        <h1 className="font-serif text-[clamp(2rem,4vw,3rem)] font-medium text-[#0B1F2E] leading-tight">
+          Không tìm thấy trang
+        </h1>
+        <p className="type-body text-[#4A5D6A]">
           Đường dẫn bạn vừa truy cập không tồn tại hoặc tài liệu đã được chuyển sang vị trí khác.
         </p>
         <div className="pt-2">
           <Link
             href="/"
-            className="inline-flex items-center px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#0F2942] hover:bg-[#163A5F] transition-colors duration-200"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-lg type-sm font-semibold text-white bg-[#0F6E56] hover:bg-[#0B5643] transition-colors duration-200"
           >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Quay về Trang chủ
+            <ArrowLeft className="w-4 h-4" />
+            <span>Quay về trang chủ</span>
           </Link>
         </div>
       </div>

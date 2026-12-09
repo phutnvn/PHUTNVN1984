@@ -3,18 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { safeJsonParse } from "@/lib/utils";
+import Reveal from "@/components/Reveal";
 import {
+  ArrowRight,
   ArrowUpRight,
-  Award,
-  BookOpen,
-  Briefcase,
   Building2,
-  GraduationCap,
   Mail,
   MapPin,
   Phone,
   UploadCloud,
-  UserCheck,
 } from "lucide-react";
 
 export const revalidate = 0;
@@ -22,7 +19,7 @@ export const revalidate = 0;
 export const metadata: Metadata = {
   title: "Giới thiệu Giảng viên",
   description:
-    "Thông tin học vấn, quá trình công tác, lĩnh vực nghiên cứu và hoạt động chuyên môn của ThS. Trịnh Minh Phú — Khoa Toán - Tin, Trường Đại học Khoa học.",
+    "Thông tin học vấn, quá trình công tác, lĩnh vực nghiên cứu và hoạt động chuyên môn của ThS. Trịnh Minh Phú, Khoa Toán - Tin, Trường Đại học Khoa học.",
 };
 
 export default async function AboutPage() {
@@ -37,273 +34,244 @@ export default async function AboutPage() {
   const socialLinks = safeJsonParse<any[]>(profile?.socialLinksJson, []);
 
   return (
-    <div className="bg-white min-h-screen pb-20">
-      {/* Editorial Page Header */}
-      <section className="bg-[#F8FAFC] bg-editorial-grid border-b border-slate-200 py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-[#0F2942] mb-3">
-            <UserCheck className="w-3.5 h-3.5 text-[#2563EB]" />
-            <span>Hồ sơ Giảng viên &amp; Lý lịch Học thuật</span>
-          </div>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0F2942]">
-            Giới thiệu Bản thân
+    <div className="bg-[#F9FAF8] min-h-screen pb-24">
+      {/* Direct Editorial Page Header (zero eyebrow pills) */}
+      <section className="bg-white border-b border-[#D6DFE3] py-14 sm:py-16">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <h1 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium text-[#0B1F2E] leading-[1.08] tracking-[-0.03em]">
+            Hồ sơ học thuật
           </h1>
-          <p className="text-base text-slate-600 mt-3 max-w-3xl leading-relaxed">
-            Thông tin chi tiết về học vấn, quá trình công tác, định hướng nghiên cứu và hoạt động đào tạo của ThS. Trịnh Minh Phú.
+          <p className="type-body text-[#4A5D6A] mt-4 max-w-[62ch]">
+            Lý lịch đào tạo, quá trình giảng dạy, định hướng nghiên cứu khoa học và các hoạt động chuyên môn của ThS. Trịnh Minh Phú.
           </p>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-14">
-        {/* 1. Hero Bio Card */}
-        <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-editorial">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div className="lg:col-span-4 flex justify-center">
-              <div className="w-full max-w-[260px] bg-[#F8FAFC] p-2.5 rounded-2xl border border-slate-200">
-                <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-slate-100">
-                  <Image
-                    src="/images/lecturer-portrait.jpg"
-                    alt="ThS. Trịnh Minh Phú"
-                    fill
-                    sizes="260px"
-                    className="object-cover object-center"
-                    priority
-                  />
-                </div>
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-14 space-y-20">
+        {/* 1. Lecturer Portrait & Biography */}
+        <Reveal>
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start pb-16 border-b border-[#D6DFE3]">
+            <div className="lg:col-span-4">
+              <div className="relative aspect-[4/5] w-full max-w-[320px] rounded-2xl overflow-hidden border border-[#D6DFE3] bg-[#EEF2F0]">
+                <Image
+                  src="/images/lecturer-portrait.jpg"
+                  alt="ThS. Trịnh Minh Phú"
+                  fill
+                  sizes="(max-width: 1024px) 320px, 340px"
+                  className="object-cover object-top"
+                  priority
+                />
               </div>
             </div>
 
-            <div className="lg:col-span-8 space-y-5">
-              <div>
-                <p className="text-xs font-semibold text-[#2563EB] uppercase tracking-widest">
-                  {profile?.title || "Giảng viên | Công nghệ thông tin"}
-                </p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#0F2942] mt-1">
-                  {profile?.fullName || "TRỊNH MINH PHÚ"}
+            <div className="lg:col-span-8 space-y-6">
+              <div className="space-y-1.5">
+                <h2 className="type-heading font-medium text-[#0B1F2E]">
+                  {profile?.fullName || "ThS. Trịnh Minh Phú"}
                 </h2>
-                <p className="text-sm font-medium text-slate-500 mt-1">
+                <p className="type-body font-medium text-[#0F6E56]">
+                  {profile?.title || "Giảng viên Công nghệ Thông tin"}
+                </p>
+                <p className="type-sm text-[#4A5D6A]">
                   {profile?.workplace || "Khoa Toán - Tin, Trường Đại học Khoa học"}
                 </p>
               </div>
 
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p className="type-body text-[#0D1B24] max-w-[64ch]">
                 {profile?.bio ||
-                  "Tôi là giảng viên công tác trong lĩnh vực Công nghệ Thông tin, định hướng gắn kết chặt chẽ giữa lý thuyết nền tảng và kỹ năng thực hành nghề nghiệp."}
+                  "Giảng viên công tác trong lĩnh vực Công nghệ Thông tin, định hướng gắn kết chặt chẽ giữa lý thuyết nền tảng khoa học máy tính và kỹ năng triển khai hệ thống thực tiễn."}
               </p>
 
-              {/* Contact Info chips */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs sm:text-sm text-slate-700">
-                <div className="flex items-center gap-2.5 bg-[#F8FAFC] px-4 py-3 rounded-xl border border-slate-200/80">
-                  <Building2 className="w-4 h-4 text-[#2563EB] shrink-0" />
+              {/* Contact Ledger */}
+              <dl className="pt-6 border-t border-[#D6DFE3] grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 type-sm">
+                <div className="flex items-start gap-2.5 text-[#0D1B24]">
+                  <Building2 className="w-4 h-4 text-[#0F6E56] mt-0.5 shrink-0" />
                   <span>{profile?.officeLocation || "Phòng 504, Khu nhà Hiệu bộ"}</span>
                 </div>
-                <div className="flex items-center gap-2.5 bg-[#F8FAFC] px-4 py-3 rounded-xl border border-slate-200/80">
-                  <MapPin className="w-4 h-4 text-[#2563EB] shrink-0" />
+                <div className="flex items-start gap-2.5 text-[#0D1B24]">
+                  <MapPin className="w-4 h-4 text-[#0F6E56] mt-0.5 shrink-0" />
                   <span>{profile?.address || "Phường Phan Đình Phùng, Thái Nguyên"}</span>
                 </div>
-                <div className="flex items-center gap-2.5 bg-[#F8FAFC] px-4 py-3 rounded-xl border border-slate-200/80">
-                  <Mail className="w-4 h-4 text-[#2563EB] shrink-0" />
+                <div className="flex items-center gap-2.5 text-[#0D1B24]">
+                  <Mail className="w-4 h-4 text-[#0F6E56] shrink-0" />
                   <a
                     href={`mailto:${profile?.email || "phutm@tnus.edu.vn"}`}
-                    className="hover:text-[#2563EB] transition-colors truncate"
+                    className="hover:text-[#0F6E56] transition-colors duration-200 truncate"
                   >
                     {profile?.email || "phutm@tnus.edu.vn"}
                   </a>
                 </div>
-                <div className="flex items-center gap-2.5 bg-[#F8FAFC] px-4 py-3 rounded-xl border border-slate-200/80">
-                  <Phone className="w-4 h-4 text-[#2563EB] shrink-0" />
+                <div className="flex items-center gap-2.5 text-[#0D1B24]">
+                  <Phone className="w-4 h-4 text-[#0F6E56] shrink-0" />
                   <a
                     href={`tel:${profile?.phone || "0975090666"}`}
-                    className="hover:text-[#2563EB] transition-colors"
+                    className="hover:text-[#0F6E56] transition-colors duration-200 tabular-nums"
                   >
                     {profile?.phone || "0975090666"}
                   </a>
                 </div>
-              </div>
+              </dl>
 
-              {/* Social Links */}
+              {/* Academic Profile Links */}
               {socialLinks.length > 0 && (
-                <div className="flex flex-wrap gap-2 pt-2">
+                <div className="pt-2 flex flex-wrap gap-x-6 gap-y-2">
                   {socialLinks.map((link: any, idx: number) => (
                     <a
                       key={idx}
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-[#0F2942] hover:border-[#2563EB] hover:text-[#2563EB] transition-colors duration-200"
+                      className="inline-flex items-center gap-1 type-sm font-semibold text-[#0B1F2E] hover:text-[#0F6E56] transition-colors duration-200"
                     >
                       <span>{link.platform}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#0F6E56]" />
                     </a>
                   ))}
                 </div>
               )}
             </div>
-          </div>
-        </section>
+          </section>
+        </Reveal>
 
-        {/* 2. Education & Professional Timeline */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Học vấn */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-7 sm:p-8 shadow-editorial">
-            <div className="flex items-center gap-3 mb-7 pb-4 border-b border-slate-100">
-              <div className="w-10 h-10 rounded-lg bg-[#0F2942]/5 text-[#0F2942] flex items-center justify-center">
-                <GraduationCap className="w-5 h-5 text-[#2563EB]" />
-              </div>
-              <h3 className="font-serif text-2xl font-bold text-[#0F2942]">
-                Học vấn &amp; Bằng cấp
-              </h3>
-            </div>
-
-            <div className="space-y-6 relative border-l-2 border-slate-200 pl-6 ml-2.5">
-              {education.length === 0 ? (
-                <p className="text-sm text-slate-500 italic">Đang cập nhật thông tin học vấn.</p>
-              ) : (
-                education.map((edu: any, index: number) => (
-                  <div key={index} className="relative">
-                    <div className="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-[#2563EB] ring-4 ring-white" />
-                    <span className="inline-block text-xs font-mono font-semibold text-[#2563EB]">
-                      {edu.period}
-                    </span>
-                    <h4 className="font-sans text-base font-bold text-[#0F2942] mt-1">
-                      {edu.degree}
-                    </h4>
-                    <p className="text-xs font-semibold text-slate-500 mb-1.5">
-                      {edu.institution}
-                    </p>
-                    <p className="text-sm text-slate-600 leading-relaxed">{edu.description}</p>
-                  </div>
-                ))
-              )}
-            </div>
-          </div>
-
-          {/* Quá trình công tác */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-7 sm:p-8 shadow-editorial">
-            <div className="flex items-center gap-3 mb-7 pb-4 border-b border-slate-100">
-              <div className="w-10 h-10 rounded-lg bg-[#0F2942]/5 text-[#0F2942] flex items-center justify-center">
-                <Briefcase className="w-5 h-5 text-[#0F2942]" />
-              </div>
-              <h3 className="font-serif text-2xl font-bold text-[#0F2942]">
-                Quá trình công tác
-              </h3>
-            </div>
-
-            <div className="space-y-6 relative border-l-2 border-slate-200 pl-6 ml-2.5">
-              {teachingExp.length === 0 ? (
-                <p className="text-sm text-slate-500 italic">Đang cập nhật quá trình công tác.</p>
-              ) : (
-                teachingExp.map((exp: any, index: number) => (
-                  <div key={index} className="relative">
-                    <div className="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-[#0F2942] ring-4 ring-white" />
-                    <span className="inline-block text-xs font-mono font-semibold text-[#0F2942]">
-                      {exp.period}
-                    </span>
-                    <h4 className="font-sans text-base font-bold text-[#0F2942] mt-1">
-                      {exp.role}
-                    </h4>
-                    <p className="text-xs font-semibold text-slate-500 mb-1.5">
-                      {exp.organization}
-                    </p>
-                    <p className="text-sm text-slate-600 leading-relaxed">{exp.description}</p>
-                  </div>
-                ))
-              )}
-            </div>
-          </div>
-        </section>
-
-        {/* 3. Lĩnh vực Nghiên cứu & Chuyên môn */}
-        <section className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-7 sm:p-9">
-          <div className="flex items-center gap-3.5 mb-7 pb-4 border-b border-slate-200">
-            <div className="w-10 h-10 rounded-lg bg-[#0F2942] text-white flex items-center justify-center">
-              <BookOpen className="w-5 h-5 text-blue-300" />
-            </div>
+        {/* 2. Education & Career Timeline */}
+        <Reveal>
+          <section className="grid grid-cols-1 lg:grid-cols-2 gap-14 pb-16 border-b border-[#D6DFE3]">
+            {/* Học vấn */}
             <div>
-              <h3 className="font-serif text-2xl font-bold text-[#0F2942]">
-                Chuyên môn &amp; Lĩnh vực nghiên cứu
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600">
-                Các hướng nghiên cứu học thuật và ứng dụng công nghệ trọng điểm
+              <h2 className="type-heading font-medium text-[#0B1F2E] pb-5 border-b border-[#D6DFE3]">
+                Học vấn và bằng cấp
+              </h2>
+              <div className="mt-8 space-y-8 border-l border-[#D6DFE3] pl-6">
+                {education.length === 0 ? (
+                  <p className="type-body text-[#4A5D6A]">Đang cập nhật thông tin học vấn.</p>
+                ) : (
+                  education.map((edu: any, index: number) => (
+                    <div key={index} className="relative space-y-1.5">
+                      <span
+                        className="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#0F6E56]"
+                        aria-hidden="true"
+                      />
+                      <p className="type-sm font-semibold text-[#0F6E56] tabular-nums">
+                        {edu.period}
+                      </p>
+                      <h3 className="type-body font-semibold text-[#0B1F2E]">
+                        {edu.degree}
+                      </h3>
+                      <p className="type-sm font-medium text-[#4A5D6A]">
+                        {edu.institution}
+                      </p>
+                      <p className="type-body text-[#4A5D6A] pt-1">{edu.description}</p>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+
+            {/* Quá trình công tác */}
+            <div>
+              <h2 className="type-heading font-medium text-[#0B1F2E] pb-5 border-b border-[#D6DFE3]">
+                Quá trình công tác
+              </h2>
+              <div className="mt-8 space-y-8 border-l border-[#D6DFE3] pl-6">
+                {teachingExp.length === 0 ? (
+                  <p className="type-body text-[#4A5D6A]">Đang cập nhật quá trình công tác.</p>
+                ) : (
+                  teachingExp.map((exp: any, index: number) => (
+                    <div key={index} className="relative space-y-1.5">
+                      <span
+                        className="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#0B1F2E]"
+                        aria-hidden="true"
+                      />
+                      <p className="type-sm font-semibold text-[#0B1F2E] tabular-nums">
+                        {exp.period}
+                      </p>
+                      <h3 className="type-body font-semibold text-[#0B1F2E]">
+                        {exp.role}
+                      </h3>
+                      <p className="type-sm font-medium text-[#4A5D6A]">
+                        {exp.organization}
+                      </p>
+                      <p className="type-body text-[#4A5D6A] pt-1">{exp.description}</p>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          </section>
+        </Reveal>
+
+        {/* 3. Research & Specialization */}
+        <Reveal>
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16 border-b border-[#D6DFE3]">
+            <div className="lg:col-span-4 space-y-3">
+              <h2 className="type-heading font-medium text-[#0B1F2E]">
+                Chuyên môn và nghiên cứu
+              </h2>
+              <p className="type-body text-[#4A5D6A]">
+                Các hướng nghiên cứu học thuật và ứng dụng công nghệ trọng điểm trong giảng dạy.
               </p>
             </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {research.map((res: any, index: number) => (
-              <div
-                key={index}
-                className="bg-white rounded-xl p-6 border border-slate-200 card-hover"
-              >
-                <span className="inline-block font-mono text-xs font-bold text-[#2563EB] bg-blue-50 px-2.5 py-1 rounded-md mb-4">
-                  0{index + 1}
-                </span>
-                <h4 className="font-serif text-xl font-bold text-[#0F2942] mb-2">
-                  {res.topic}
-                </h4>
-                <p className="text-sm text-slate-600 leading-relaxed">{res.description}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 4. Hoạt động chuyên môn & Chứng chỉ */}
-        <section className="bg-white border border-slate-200 rounded-2xl p-7 sm:p-9 shadow-editorial">
-          <div className="flex items-center gap-3.5 mb-7 pb-4 border-b border-slate-100">
-            <div className="w-10 h-10 rounded-lg bg-[#0F2942]/5 text-[#0F2942] flex items-center justify-center">
-              <Award className="w-5 h-5 text-[#2563EB]" />
+            <div className="lg:col-span-8 divide-y divide-[#D6DFE3] border-t border-b border-[#D6DFE3]">
+              {research.map((res: any, index: number) => (
+                <div key={index} className="py-6 grid grid-cols-1 sm:grid-cols-12 gap-4">
+                  <h3 className="sm:col-span-5 font-serif text-base font-semibold text-[#0B1F2E]">
+                    {res.topic}
+                  </h3>
+                  <p className="sm:col-span-7 type-body text-[#4A5D6A]">{res.description}</p>
+                </div>
+              ))}
             </div>
-            <h3 className="font-serif text-2xl font-bold text-[#0F2942]">
-              Hoạt động chuyên môn, Chứng chỉ &amp; Thành tích
-            </h3>
-          </div>
+          </section>
+        </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {activities.map((act: any, index: number) => (
-              <div
-                key={index}
-                className="p-5 rounded-xl border border-slate-200 bg-[#F8FAFC] hover:bg-white transition-colors duration-200"
-              >
-                <span className="inline-block px-2.5 py-0.5 rounded-md text-xs font-mono font-semibold bg-[#0F2942]/5 text-[#0F2942] border border-[#0F2942]/10 mb-2.5">
-                  {act.year}
-                </span>
-                <h4 className="font-sans font-bold text-sm text-[#0F2942] mb-1.5">
-                  {act.title}
-                </h4>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {act.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* 4. Activities & Achievements */}
+        <Reveal>
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-4 space-y-3">
+              <h2 className="type-heading font-medium text-[#0B1F2E]">
+                Hoạt động chuyên môn và thành tích
+              </h2>
+              <p className="type-body text-[#4A5D6A]">
+                Các chứng chỉ, giải thưởng và hoạt động cố vấn học thuật tiêu biểu.
+              </p>
+            </div>
+            <div className="lg:col-span-8 divide-y divide-[#D6DFE3] border-t border-b border-[#D6DFE3]">
+              {activities.map((act: any, index: number) => (
+                <div key={index} className="py-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-baseline">
+                  <span className="sm:col-span-2 type-sm font-semibold text-[#0F6E56] tabular-nums">
+                    {act.year}
+                  </span>
+                  <div className="sm:col-span-10 space-y-1.5">
+                    <h3 className="type-body font-semibold text-[#0B1F2E]">{act.title}</h3>
+                    <p className="type-body text-[#4A5D6A]">{act.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </Reveal>
 
-        {/* Bottom Banner */}
-        <section className="bg-[#0F2942] text-white rounded-2xl p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border border-slate-800">
-          <div>
-            <h3 className="font-serif text-2xl font-bold text-white">
-              Bạn là sinh viên đang theo học học phần?
-            </h3>
-            <p className="text-sm text-slate-300 mt-1.5 max-w-xl">
-              Xem đề cương các môn học hoặc truy cập cổng nộp bài tập trực tuyến để gửi bài đúng hạn.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <Link
-              href="/teaching"
-              className="px-5 py-2.5 rounded-lg text-sm font-semibold bg-white/10 hover:bg-white/15 text-white border border-white/20 transition-colors duration-200"
-            >
-              Học phần giảng dạy
-            </Link>
+        {/* Bottom Callout (single primary CTA) */}
+        <Reveal>
+          <section className="bg-[#0B1F2E] text-white rounded-2xl p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            <div className="space-y-2 max-w-xl">
+              <h2 className="type-heading font-medium text-white">
+                Truy cập cổng nộp bài tập trực tuyến
+              </h2>
+              <p className="type-body text-[#B8C7D0]">
+                Sinh viên các lớp học phần có thể nộp bài tập, nhận mã biên nhận tự động và tra cứu kết quả chấm điểm trực tiếp.
+              </p>
+            </div>
             <Link
               href="/submissions"
-              className="px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#2563EB] hover:bg-[#1D4ED8] text-white transition-colors duration-200 inline-flex items-center"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg type-sm font-semibold bg-[#0F6E56] hover:bg-[#0B5643] text-white transition-colors duration-200 shrink-0"
             >
-              <UploadCloud className="w-4 h-4 mr-2" />
-              Nộp bài tập
+              <UploadCloud className="w-4 h-4" />
+              <span>Nộp bài tập ngay</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
-        </section>
+          </section>
+        </Reveal>
       </div>
     </div>
   );

@@ -10,34 +10,37 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          dark: "#0F2942",      // Academic Navy chủ đạo
-          primary: "#0F2942",
-          accent: "#2563EB",    // Cobalt Blue điểm nhấn
-          surface: "#F8FAFC",   // Nền sáng trang nhã
-          muted: "#475569",     // Slate-600 đảm bảo tương phản >= 4.5:1
-          border: "#E2E8F0",    // Slate-200 viền sắc nét
+          dark: "#0B1F2E",      // Deep Prussian Ink
+          primary: "#0B1F2E",
+          accent: "#0F6E56",    // Scholarly Viridian
+          "accent-hover": "#0B5643",
+          "accent-soft": "#E6F3EF",
+          surface: "#F9FAF8",   // Archival Alabaster
+          mist: "#EEF2F0",      // Architectural Mist
+          muted: "#4A5D6A",     // Slate Ink (WCAG AA >= 4.5:1)
+          border: "#D6DFE3",    // Crisp Hairline
           card: "#FFFFFF",
         },
         academic: {
-          navy: "#0F2942",
-          navyLight: "#163A5F",
-          cobalt: "#2563EB",
-          cobaltHover: "#1D4ED8",
-          amber: "#D97706",
-          ink: "#0F172A",
-          slate: "#475569",
-          paper: "#F8FAFC",
-          linen: "#F1F5F9",
-          border: "#E2E8F0",
+          navy: "#0B1F2E",
+          navyLight: "#143147",
+          cobalt: "#0F6E56",
+          cobaltHover: "#0B5643",
+          amber: "#B45309",
+          ink: "#0D1B24",
+          slate: "#4A5D6A",
+          paper: "#F9FAF8",
+          linen: "#EEF2F0",
+          border: "#D6DFE3",
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
-        serif: ["var(--font-crimson)", "Crimson Pro", "Georgia", "serif"],
+        sans: ["var(--font-jakarta)", "Plus Jakarta Sans", "system-ui", "sans-serif"],
+        serif: ["var(--font-newsreader)", "Newsreader", "Georgia", "serif"],
       },
       boxShadow: {
-        editorial: "0 1px 2px rgba(15, 41, 66, 0.04), 0 4px 16px rgba(15, 41, 66, 0.05)",
-        "editorial-hover": "0 4px 12px rgba(15, 41, 66, 0.06), 0 12px 28px rgba(15, 41, 66, 0.08)",
+        editorial: "0 1px 2px rgba(11, 31, 46, 0.04), 0 8px 24px rgba(11, 31, 46, 0.05)",
+        "editorial-hover": "0 4px 12px rgba(11, 31, 46, 0.06), 0 18px 36px rgba(11, 31, 46, 0.09)",
       },
     },
   },

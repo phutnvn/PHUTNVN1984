@@ -41,14 +41,14 @@ export default function ConfirmModal({
               className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                 variant === "danger"
                   ? "bg-rose-50 text-rose-600 border border-rose-200"
-                  : "bg-blue-50 text-[#2563EB] border border-blue-200"
+                  : "bg-blue-50 text-[#0F6E56] border border-blue-200"
               }`}
             >
               <AlertTriangle className="w-5 h-5" />
             </div>
             <h3
               id="confirm-modal-title"
-              className="font-serif text-xl font-bold text-[#0F2942]"
+              className="font-serif text-xl font-bold text-[#0B1F2E]"
             >
               {title}
             </h3>
@@ -81,7 +81,7 @@ export default function ConfirmModal({
             className={`w-1/2 py-2.5 px-4 rounded-lg text-xs font-semibold text-white disabled:bg-slate-400 transition-colors ${
               variant === "danger"
                 ? "bg-rose-600 hover:bg-rose-700"
-                : "bg-[#2563EB] hover:bg-[#1D4ED8]"
+                : "bg-[#0F6E56] hover:bg-[#0B5643]"
             }`}
           >
             {loading ? "Đang xử lý..." : confirmLabel}
