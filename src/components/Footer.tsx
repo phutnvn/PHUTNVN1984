@@ -17,7 +17,7 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
   const phone = profile?.phone || "0975090666";
 
   return (
-    <footer className="bg-[#032357] text-[#D7E6F8] pt-16 pb-12 border-t border-white/10">
+    <footer className="bg-[#0B1F2E] text-[#D7E2E8] pt-16 pb-12 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/12">
           {/* Col 1: Brand & Bio */}
@@ -26,9 +26,9 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
               <span className="font-serif text-2xl font-semibold tracking-tight text-white block leading-tight">
                 Trịnh Minh Phú
               </span>
-              <span className="text-sm text-[#A5C4E8] mt-1 block">{workplace}</span>
+              <span className="text-sm text-[#9FB3BF] mt-1 block">{workplace}</span>
             </div>
-            <p className="text-sm text-[#BDD4EE] leading-relaxed max-w-sm">
+            <p className="text-sm text-[#B8C7D0] leading-relaxed max-w-sm">
               Cổng thông tin học thuật, kho học liệu bài giảng và hệ thống thu nhận bài tập trực tuyến dành cho sinh viên các học phần Công nghệ Thông tin.
             </p>
           </div>
@@ -50,7 +50,7 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-[#BDD4EE] hover:text-white transition-colors duration-200"
+                    className="text-[#B8C7D0] hover:text-white transition-colors duration-200"
                   >
                     {link.label}
                   </Link>
@@ -74,10 +74,10 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-[#BDD4EE] hover:text-white transition-colors duration-200 inline-flex items-center gap-1.5 group"
+                    className="text-[#B8C7D0] hover:text-white transition-colors duration-200 inline-flex items-center gap-1.5 group"
                   >
                     <span>{link.label}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#38BDF8] opacity-80 group-hover:opacity-100 transition-opacity duration-200" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#5EEAD4] opacity-75 group-hover:opacity-100 transition-opacity duration-200" />
                   </Link>
                 </li>
               ))}
@@ -89,17 +89,17 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
             <h3 className="font-sans text-sm font-semibold text-white mb-4">
               Thông tin liên hệ
             </h3>
-            <div className="space-y-3 text-sm text-[#BDD4EE]">
+            <div className="space-y-3 text-sm text-[#B8C7D0]">
               <div className="flex items-start gap-2.5">
-                <Building2 className="w-4 h-4 text-[#38BDF8] mt-0.5 shrink-0" />
+                <Building2 className="w-4 h-4 text-[#5EEAD4] mt-0.5 shrink-0" />
                 <span>{officeLocation}</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#38BDF8] mt-0.5 shrink-0" />
+                <MapPin className="w-4 h-4 text-[#5EEAD4] mt-0.5 shrink-0" />
                 <span>{address}</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#38BDF8] shrink-0" />
+                <Mail className="w-4 h-4 text-[#5EEAD4] shrink-0" />
                 <a
                   href={`mailto:${email}`}
                   className="hover:text-white transition-colors duration-200"
@@ -108,7 +108,7 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#38BDF8] shrink-0" />
+                <Phone className="w-4 h-4 text-[#5EEAD4] shrink-0" />
                 <a
                   href={`tel:${phone}`}
                   className="hover:text-white transition-colors duration-200 tabular-nums"
@@ -119,9 +119,9 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
               <div className="pt-2">
                 <Link
                   href="/admin"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-[#BAE6FD] border-b border-white/25 hover:border-[#38BDF8] pb-0.5 transition-colors duration-200"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-[#B9E6D8] border-b border-white/25 hover:border-[#5EEAD4] pb-0.5 transition-colors duration-200"
                 >
-                  <ShieldCheck className="w-4 h-4 text-[#38BDF8]" />
+                  <ShieldCheck className="w-4 h-4 text-[#5EEAD4]" />
                   <span>Cổng quản trị giảng viên</span>
                 </Link>
               </div>
@@ -129,7 +129,7 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center text-sm text-[#8EB0D9] gap-3">
+        <div className="pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center text-sm text-[#8FA4B0] gap-3">
           <p className="tabular-nums">
             &copy; {new Date().getFullYear()} Trịnh Minh Phú. Bảo lưu mọi quyền học thuật.
           </p>
