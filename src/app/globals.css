@@ -83,11 +83,21 @@
 }
 
 /* Architectural hairline grid for subtle surface texture */
-.bg-architectural-grid {
+.bg-architectural-grid,
+.bg-editorial-grid {
   background-image:
-    linear-gradient(to right, rgba(11, 31, 46, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 31, 46, 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(15, 41, 66, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 41, 66, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.card-hover {
+  transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+
+.card-hover:hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 4px 12px rgba(15, 41, 66, 0.06), 0 12px 28px rgba(15, 41, 66, 0.08);
 }
 
 /* Hero entrance animation (visible at rest, smooth kinetic reveal) */

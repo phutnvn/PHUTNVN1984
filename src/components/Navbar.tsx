@@ -2,148 +2,130 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Menu, X, UploadCloud, ShieldCheck } from "lucide-react";
+import { useState } from "react";
+import {
+  Menu,
+  X,
+  GraduationCap,
+  BookOpen,
+  FileText,
+  UploadCloud,
+  Mail,
+  User,
+  ShieldCheck,
+  Bell,
+} from "lucide-react";
 
 const NAV_ITEMS = [
-  { label: "Trang chủ", href: "/" },
-  { label: "Giới thiệu", href: "/about" },
-  { label: "Giảng dạy", href: "/teaching" },
-  { label: "Tài liệu", href: "/resources" },
-  { label: "Thông báo", href: "/announcements" },
-  { label: "Liên hệ", href: "/contact" },
+  { label: "Trang chủ", href: "/", icon: GraduationCap },
+  { label: "Giới thiệu", href: "/about", icon: User },
+  { label: "Giảng dạy", href: "/teaching", icon: BookOpen },
+  { label: "Tài liệu", href: "/resources", icon: FileText },
+  { label: "Thông báo", href: "/announcements", icon: Bell },
+  { label: "Nộp bài tập", href: "/submissions", icon: UploadCloud, highlight: true },
+  { label: "Liên hệ", href: "/contact", icon: Mail },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
-  const isHome = pathname === "/";
-
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Hide public navbar inside authenticated admin dashboard
+  // If in admin dashboard, don't show public navbar
   if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
     return null;
   }
 
-  const transparentHeroHeader = isHome && !scrolled && !isOpen;
-
   return (
-    <header
-      className={`${
-        isHome ? "fixed top-0 left-0 right-0" : "sticky top-0"
-      } z-50 transition-colors duration-200 ${
-        transparentHeroHeader
-          ? "bg-transparent border-b border-transparent"
-          : "bg-[#F9FAF8]/95 backdrop-blur-md border-b border-[#D6DFE3]"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-[72px] gap-4 sm:gap-6">
-          {/* Stronger visual presence for Brand Wordmark */}
-          <Link
-            href="/"
-            className={`font-serif text-xl sm:text-2xl font-semibold tracking-tight shrink-0 transition-colors duration-200 ${
-              transparentHeroHeader
-                ? "text-white hover:text-[#B9E6D8]"
-                : "text-[#0B1F2E] hover:text-[#0F6E56]"
-            }`}
-          >
-            Trịnh Minh Phú
+    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+      {/* Subtle academic top accent bar */}
+      <div className="h-0.5 w-full bg-gradient-to-r from-[#0F2942] via-[#2563EB] to-[#0F2942]" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-18 py-3">
+          {/* Logo / Brand Lockup */}
+          <Link href="/" className="flex items-center gap-3 group shrink-0">
+            <div className="w-10 h-10 rounded-lg bg-[#0F2942] flex items-center justify-center text-white shadow-sm transition-colors duration-200 group-hover:bg-[#163A5F]">
+              <GraduationCap className="w-5 h-5 text-blue-300" />
+            </div>
+            <div className="flex flex-col">
+              <span className="font-serif text-xl font-bold tracking-tight text-[#0F2942] leading-tight group-hover:text-[#2563EB] transition-colors duration-200">
+                TRINH MINH PHU
+              </span>
+              <span className="text-[11px] font-medium text-slate-600 tracking-wide">
+                Khoa Toán - Tin &bull; ĐH Khoa học
+              </span>
+            </div>
           </Link>
 
-          {/* Compact single-line desktop navigation */}
-          <nav
-            aria-label="Điều hướng chính"
-            className="hidden lg:flex items-center gap-6"
-          >
+          {/* Desktop Navigation */}
+          <nav aria-label="Điều hướng chính" className="hidden xl:flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive =
                 item.href === "/"
                   ? pathname === "/"
                   : pathname.startsWith(item.href);
 
+              if (item.highlight) {
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`ml-2 inline-flex items-center px-4 py-2 rounded-lg text-sm font-semibold transition-colors duration-200 shadow-sm ${
+                      isActive
+                        ? "bg-[#0F2942] text-white ring-2 ring-[#2563EB]/30"
+                        : "bg-[#2563EB] hover:bg-[#1D4ED8] text-white"
+                    }`}
+                  >
+                    <UploadCloud className="w-4 h-4 mr-1.5" />
+                    {item.label}
+                  </Link>
+                );
+              }
+
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative py-1 text-sm font-medium transition-colors duration-200 whitespace-nowrap ${
-                    transparentHeroHeader
-                      ? isActive
-                        ? "text-white font-semibold"
-                        : "text-white/80 hover:text-white"
-                      : isActive
-                      ? "text-[#0B1F2E] font-semibold"
-                      : "text-[#4A5D6A] hover:text-[#0B1F2E]"
+                  className={`relative px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
+                    isActive
+                      ? "text-[#0F2942] font-semibold bg-slate-100"
+                      : "text-slate-600 hover:text-[#0F2942] hover:bg-slate-50"
                   }`}
                 >
                   {item.label}
                   {isActive && (
-                    <span
-                      className={`absolute left-0 right-0 -bottom-1 h-[2px] rounded-full ${
-                        transparentHeroHeader ? "bg-[#5EEAD4]" : "bg-[#0F6E56]"
-                      }`}
-                    />
+                    <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#2563EB] rounded-full" />
                   )}
                 </Link>
               );
             })}
 
-            <div
-              className={`h-4 w-px ${
-                transparentHeroHeader ? "bg-white/20" : "bg-[#D6DFE3]"
-              }`}
-              aria-hidden="true"
-            />
+            <div className="h-5 w-px bg-slate-200 mx-2.5" aria-hidden="true" />
 
+            {/* Portal Link */}
             <Link
               href="/admin"
-              className={`text-sm font-medium transition-colors duration-200 whitespace-nowrap inline-flex items-center gap-1.5 ${
-                transparentHeroHeader
-                  ? "text-white/80 hover:text-white"
-                  : "text-[#4A5D6A] hover:text-[#0B1F2E]"
-              }`}
-              title="Khu vực dành cho giảng viên quản lý"
+              className="inline-flex items-center px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#0F2942] hover:bg-slate-100 rounded-lg transition-colors duration-200 border border-slate-200 whitespace-nowrap"
+              title="Khu vực dành cho Giảng viên quản lý"
             >
-              <ShieldCheck className="w-4 h-4" />
-              <span>Quản trị</span>
-            </Link>
-
-            <Link
-              href="/submissions"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#0F6E56] hover:bg-[#0B5643] transition-colors duration-200 whitespace-nowrap"
-            >
-              <UploadCloud className="w-4 h-4" />
-              <span>Nộp bài tập</span>
+              <ShieldCheck className="w-3.5 h-3.5 mr-1.5 text-[#0F2942]" />
+              Cổng Giảng Viên
             </Link>
           </nav>
 
-          {/* Mobile controls */}
-          <div className="flex items-center lg:hidden gap-2 shrink-0">
+          {/* Mobile / Tablet controls */}
+          <div className="flex items-center xl:hidden gap-2">
             <Link
               href="/submissions"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg text-sm font-semibold bg-[#0F6E56] hover:bg-[#0B5643] text-white transition-colors duration-200 whitespace-nowrap"
+              className="inline-flex items-center px-3.5 py-2 min-h-[40px] rounded-lg text-xs font-semibold bg-[#2563EB] hover:bg-[#1D4ED8] text-white transition-colors duration-200"
             >
-              <UploadCloud className="w-4 h-4" />
-              <span>Nộp bài</span>
+              <UploadCloud className="w-3.5 h-3.5 mr-1.5" />
+              Nộp bài
             </Link>
             <button
               onClick={() => setIsOpen(!isOpen)}
               type="button"
-              className={`p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg transition-colors duration-200 ${
-                transparentHeroHeader
-                  ? "text-white hover:bg-white/10"
-                  : "text-[#0B1F2E] hover:bg-[#EEF2F0]"
-              }`}
+              className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-slate-700 hover:text-[#0F2942] hover:bg-slate-100 transition-colors duration-200"
               aria-label={isOpen ? "Đóng menu" : "Mở menu"}
               aria-expanded={isOpen}
             >
@@ -155,9 +137,10 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="lg:hidden border-t border-[#D6DFE3] bg-[#F9FAF8] px-5 pt-3 pb-6 shadow-editorial">
-          <nav aria-label="Điều hướng di động" className="divide-y divide-[#D6DFE3]/70">
+        <div className="xl:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 shadow-lg">
+          <nav aria-label="Điều hướng di động" className="space-y-1">
             {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
               const isActive =
                 item.href === "/"
                   ? pathname === "/"
@@ -168,28 +151,32 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className={`flex items-center justify-between py-3.5 text-base transition-colors duration-200 ${
+                  className={`flex items-center px-3.5 py-3 min-h-[44px] rounded-lg text-sm font-medium transition-colors duration-200 ${
                     isActive
-                      ? "text-[#0F6E56] font-semibold"
-                      : "text-[#0D1B24] hover:text-[#0F6E56]"
+                      ? "bg-[#0F2942] text-white"
+                      : "text-slate-700 hover:bg-slate-100 hover:text-[#0F2942]"
                   }`}
                 >
-                  <span>{item.label}</span>
-                  {isActive && (
-                    <span className="w-2 h-2 rounded-full bg-[#0F6E56]" aria-hidden="true" />
-                  )}
+                  <Icon
+                    className={`w-4 h-4 mr-3 shrink-0 ${
+                      isActive ? "text-blue-300" : "text-[#2563EB]"
+                    }`}
+                  />
+                  {item.label}
                 </Link>
               );
             })}
 
-            <Link
-              href="/admin"
-              onClick={() => setIsOpen(false)}
-              className="flex items-center gap-2 py-3.5 text-base font-medium text-[#4A5D6A] hover:text-[#0B1F2E] transition-colors duration-200"
-            >
-              <ShieldCheck className="w-4 h-4 text-[#0F6E56]" />
-              <span>Cổng quản trị giảng viên</span>
-            </Link>
+            <div className="pt-3 border-t border-slate-200 mt-3">
+              <Link
+                href="/admin"
+                onClick={() => setIsOpen(false)}
+                className="flex items-center px-3.5 py-3 min-h-[44px] rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-[#0F2942] transition-colors duration-200"
+              >
+                <ShieldCheck className="w-4 h-4 mr-3 text-[#0F2942]" />
+                Cổng quản trị Giảng viên
+              </Link>
+            </div>
           </nav>
         </div>
       )}
