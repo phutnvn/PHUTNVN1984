@@ -58,12 +58,12 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="lg:col-span-7 bg-white border border-[#D6DFE3] rounded-2xl p-7 sm:p-10 space-y-6">
-      <div className="pb-5 border-b border-[#EEF2F0]">
-        <h2 className="type-heading font-medium text-[#0B1F2E]">
+    <div className="lg:col-span-7 bg-white border border-[#E4E7EC] rounded-2xl p-7 sm:p-10 space-y-6">
+      <div className="pb-5 border-b border-[#E4E7EC]">
+        <h2 className="text-xl sm:text-2xl tracking-tight font-medium text-[#123B65]">
           Gửi tin nhắn trực tuyến
         </h2>
-        <p className="type-sm text-[#4A5D6A] mt-1.5">
+        <p className="text-sm text-[#344054] mt-1.5">
           Điền thông tin bên dưới để gửi câu hỏi hoặc trao đổi về học phần tới giảng viên.
         </p>
       </div>
@@ -71,9 +71,9 @@ export default function ContactForm() {
       {successMsg && (
         <div
           role="status"
-          className="p-4 rounded-xl bg-[#E6F3EF] border border-[#0F6E56]/25 text-[#0B5643] type-sm flex items-center gap-2.5"
+          className="p-4 rounded-xl bg-[#EFF6FF] border border-[#2F80ED]/25 text-[#206BC9] text-sm flex items-center gap-2.5"
         >
-          <CheckCircle2 className="w-4 h-4 text-[#0F6E56] shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-[#2F80ED] shrink-0" />
           <span>{successMsg}</span>
         </div>
       )}
@@ -81,7 +81,7 @@ export default function ContactForm() {
       {errorMsg && (
         <div
           role="alert"
-          className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 type-sm flex items-center gap-2.5"
+          className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm flex items-center gap-2.5"
         >
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{errorMsg}</span>
@@ -93,7 +93,7 @@ export default function ContactForm() {
           <div>
             <label
               htmlFor="contact-fullname"
-              className="block type-sm font-medium text-[#0B1F2E] mb-1.5"
+              className="block text-sm font-medium text-[#123B65] mb-1.5"
             >
               Họ và tên <span className="text-rose-600">*</span>
             </label>
@@ -103,7 +103,7 @@ export default function ContactForm() {
               placeholder="Nguyễn Văn A"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#D6DFE3] type-sm text-[#0D1B24] placeholder:text-[#6B7E8A] focus:border-[#0F6E56] bg-[#F9FAF8]"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#64748B] focus:border-[#2F80ED] bg-[#F4F7FB]"
               required
             />
           </div>
@@ -111,7 +111,7 @@ export default function ContactForm() {
           <div>
             <label
               htmlFor="contact-email"
-              className="block type-sm font-medium text-[#0B1F2E] mb-1.5"
+              className="block text-sm font-medium text-[#123B65] mb-1.5"
             >
               Địa chỉ email phản hồi <span className="text-rose-600">*</span>
             </label>
@@ -121,7 +121,7 @@ export default function ContactForm() {
               placeholder="email@student.edu.vn"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#D6DFE3] type-sm text-[#0D1B24] placeholder:text-[#6B7E8A] focus:border-[#0F6E56] bg-[#F9FAF8]"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#64748B] focus:border-[#2F80ED] bg-[#F4F7FB]"
               required
             />
           </div>
@@ -130,7 +130,7 @@ export default function ContactForm() {
         <div>
           <label
             htmlFor="contact-subject"
-            className="block type-sm font-medium text-[#0B1F2E] mb-1.5"
+            className="block text-sm font-medium text-[#123B65] mb-1.5"
           >
             Chủ đề trao đổi <span className="text-rose-600">*</span>
           </label>
@@ -140,7 +140,7 @@ export default function ContactForm() {
             placeholder="Ví dụ: Thắc mắc về bài tập lớn môn Lập trình Web..."
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-[#D6DFE3] type-sm text-[#0D1B24] placeholder:text-[#6B7E8A] focus:border-[#0F6E56] bg-[#F9FAF8]"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#64748B] focus:border-[#2F80ED] bg-[#F4F7FB]"
             required
           />
         </div>
@@ -148,7 +148,7 @@ export default function ContactForm() {
         <div>
           <label
             htmlFor="contact-content"
-            className="block type-sm font-medium text-[#0B1F2E] mb-1.5"
+            className="block text-sm font-medium text-[#123B65] mb-1.5"
           >
             Nội dung chi tiết <span className="text-rose-600">*</span>
           </label>
@@ -158,7 +158,7 @@ export default function ContactForm() {
             placeholder="Kính thưa Thầy, em có câu hỏi về nội dung..."
             value={content}
             onChange={(e) => setContent(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-[#D6DFE3] type-sm text-[#0D1B24] placeholder:text-[#6B7E8A] focus:border-[#0F6E56] bg-[#F9FAF8]"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#64748B] focus:border-[#2F80ED] bg-[#F4F7FB]"
             required
           />
         </div>
@@ -166,7 +166,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-lg type-sm font-semibold text-white bg-[#0F6E56] hover:bg-[#0B5643] disabled:bg-slate-400 disabled:cursor-not-allowed transition-colors duration-200"
+          className="inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-lg text-sm font-semibold text-white bg-[#2F80ED] hover:bg-[#206BC9] disabled:bg-slate-400 disabled:cursor-not-allowed transition-colors duration-200"
         >
           <Send className="w-4 h-4" />
           <span>{submitting ? "Đang gửi tin nhắn..." : "Gửi tin nhắn đến giảng viên"}</span>

@@ -295,15 +295,15 @@ function SubmissionsContent() {
   };
 
   return (
-    <div className="bg-[#F9FAF8] min-h-screen pb-24">
+    <div className="bg-[#F4F7FB] min-h-screen pb-24">
       {/* Direct Editorial Page Header */}
-      <section className="bg-white border-b border-[#D6DFE3] py-14 sm:py-16">
+      <section className="bg-white border-b border-[#E4E7EC] py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div>
-            <h1 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium text-[#0B1F2E] leading-[1.08] tracking-[-0.03em]">
+            <h1 className="font-sans text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium text-[#123B65] leading-[1.08] tracking-[-0.03em]">
               Cổng nộp và tra cứu bài tập
             </h1>
-            <p className="type-body text-[#4A5D6A] mt-4 max-w-[60ch]">
+            <p className="text-base leading-relaxed text-[#344054] mt-4 max-w-[60ch]">
               Nộp bài tập trực tuyến an toàn, xác nhận đúng hạn theo thời gian máy chủ Việt Nam (GMT+7) và cấp mã biên nhận đối chiếu.
             </p>
           </div>
@@ -312,20 +312,20 @@ function SubmissionsContent() {
           <div
             role="tablist"
             aria-label="Chức năng cổng nộp bài"
-            className="inline-flex flex-wrap p-1.5 rounded-xl bg-[#EEF2F0] border border-[#D6DFE3] shrink-0 gap-1"
+            className="flex flex-col sm:inline-flex sm:flex-row w-full sm:w-auto p-1.5 rounded-xl bg-[#F4F7FB] border border-[#E4E7EC] shrink-0 gap-1"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeTab === "list"}
               onClick={() => setActiveTab("list")}
-              className={`inline-flex items-center px-4 py-2.5 rounded-lg type-sm font-semibold transition-colors duration-200 ${
+              className={`inline-flex items-center justify-center w-full sm:w-auto px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors duration-200 ${
                 activeTab === "list"
-                  ? "bg-[#0B1F2E] text-white"
-                  : "text-[#4A5D6A] hover:text-[#0B1F2E] hover:bg-white/70"
+                  ? "bg-[#123B65] text-white shadow-sm"
+                  : "text-[#344054] hover:text-[#123B65] hover:bg-white"
               }`}
             >
-              <ListOrdered className="w-4 h-4 mr-1.5" />
+              <ListOrdered className="w-4 h-4 mr-1.5 shrink-0" aria-hidden="true" />
               Danh sách bài tập
             </button>
             <button
@@ -333,13 +333,13 @@ function SubmissionsContent() {
               role="tab"
               aria-selected={activeTab === "submit"}
               onClick={() => setActiveTab("submit")}
-              className={`inline-flex items-center px-4 py-2.5 rounded-lg type-sm font-semibold transition-colors duration-200 ${
+              className={`inline-flex items-center justify-center w-full sm:w-auto px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors duration-200 ${
                 activeTab === "submit"
-                  ? "bg-[#0F6E56] text-white"
-                  : "text-[#4A5D6A] hover:text-[#0B1F2E] hover:bg-white/70"
+                  ? "bg-[#2F80ED] text-white shadow-sm"
+                  : "text-[#344054] hover:text-[#123B65] hover:bg-white"
               }`}
             >
-              <FileUp className="w-4 h-4 mr-1.5" />
+              <FileUp className="w-4 h-4 mr-1.5 shrink-0" aria-hidden="true" />
               Biểu mẫu nộp bài
             </button>
             <button
@@ -347,13 +347,13 @@ function SubmissionsContent() {
               role="tab"
               aria-selected={activeTab === "lookup"}
               onClick={() => setActiveTab("lookup")}
-              className={`inline-flex items-center px-4 py-2.5 rounded-lg type-sm font-semibold transition-colors duration-200 ${
+              className={`inline-flex items-center justify-center w-full sm:w-auto px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors duration-200 ${
                 activeTab === "lookup"
-                  ? "bg-[#0B1F2E] text-white"
-                  : "text-[#4A5D6A] hover:text-[#0B1F2E] hover:bg-white/70"
+                  ? "bg-[#123B65] text-white shadow-sm"
+                  : "text-[#344054] hover:text-[#123B65] hover:bg-white"
               }`}
             >
-              <Search className="w-4 h-4 mr-1.5" />
+              <Search className="w-4 h-4 mr-1.5 shrink-0" aria-hidden="true" />
               Tra cứu biên nhận
             </button>
           </div>
@@ -368,7 +368,7 @@ function SubmissionsContent() {
           <div className="space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
               <div>
-                <h2 className="font-serif text-2xl font-bold text-[#0B1F2E]">
+                <h2 className="font-sans text-2xl font-bold text-[#123B65]">
                   Tất cả bài tập các học phần ({filteredListAssignments.length})
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -384,7 +384,7 @@ function SubmissionsContent() {
                   id="filter-list-course"
                   value={listCourseFilter}
                   onChange={(e) => setListCourseFilter(e.target.value)}
-                  className="px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-700 font-medium focus:border-[#0F6E56]"
+                  className="px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-700 font-medium focus:border-[#2F80ED]"
                 >
                   <option value="all">Tất cả học phần</option>
                   {courses.map((c) => (
@@ -401,7 +401,7 @@ function SubmissionsContent() {
                   id="filter-list-status"
                   value={listStatusFilter}
                   onChange={(e) => setListStatusFilter(e.target.value)}
-                  className="px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-700 font-medium focus:border-[#0F6E56]"
+                  className="px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-700 font-medium focus:border-[#2F80ED]"
                 >
                   <option value="all">Tất cả trạng thái</option>
                   <option value="OPEN">Đang nhận bài</option>
@@ -413,11 +413,11 @@ function SubmissionsContent() {
 
             {loading ? (
               <div className="text-center py-16">
-                <div className="w-8 h-8 border-2 border-[#0F6E56] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+                <div className="w-8 h-8 border-2 border-[#2F80ED] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
                 <p className="text-sm text-slate-500">Đang tải danh sách bài tập...</p>
               </div>
             ) : filteredListAssignments.length === 0 ? (
-              <div className="text-center py-16 bg-[#F9FAF8] rounded-2xl border border-dashed border-slate-300">
+              <div className="text-center py-16 bg-[#F4F7FB] rounded-2xl border border-dashed border-slate-300">
                 <p className="text-sm font-semibold text-slate-600">
                   Không có bài tập nào phù hợp bộ lọc.
                 </p>
@@ -436,7 +436,7 @@ function SubmissionsContent() {
                     >
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-                          <span className="px-2.5 py-1 rounded-md text-xs tabular-nums font-bold bg-[#0B1F2E]/5 text-[#0B1F2E] border border-[#0B1F2E]/10">
+                          <span className="px-2.5 py-1 rounded-md text-xs tabular-nums font-bold bg-[#123B65]/5 text-[#123B65] border border-[#123B65]/10">
                             {assign.course.code}
                             {assign.assignmentCode ? ` • ${assign.assignmentCode}` : ""}
                           </span>
@@ -462,7 +462,7 @@ function SubmissionsContent() {
                           </span>
                         </div>
 
-                        <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0B1F2E] mb-2 leading-snug">
+                        <h3 className="font-sans text-xl sm:text-2xl font-bold text-[#123B65] mb-2 leading-snug">
                           {assign.title}
                         </h3>
 
@@ -470,32 +470,32 @@ function SubmissionsContent() {
                           {assign.description}
                         </p>
 
-                        <div className="space-y-2 text-xs text-slate-600 mb-6 bg-[#F9FAF8] p-3.5 rounded-xl border border-slate-200/80">
+                        <div className="space-y-2 text-xs text-slate-600 mb-6 bg-[#F4F7FB] p-3.5 rounded-xl border border-slate-200/80">
                           {assign.openAt && (
                             <div className="flex items-center gap-2">
                               <Clock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                               <span>
                                 Mở nhận bài:{" "}
-                                <strong className="text-[#0B1F2E]">
+                                <strong className="text-[#123B65]">
                                   {formatDateTimeVN(assign.openAt)}
                                 </strong>
                               </span>
                             </div>
                           )}
                           <div className="flex items-center gap-2">
-                            <Clock className="w-3.5 h-3.5 text-[#0F6E56] shrink-0" />
+                            <Clock className="w-3.5 h-3.5 text-[#2F80ED] shrink-0" />
                             <span>
                               Hạn nộp:{" "}
-                              <strong className="text-[#0B1F2E]">
+                              <strong className="text-[#123B65]">
                                 {formatDateTimeVN(assign.deadline)}
                               </strong>
                             </span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Info className="w-3.5 h-3.5 text-[#0F6E56] shrink-0" />
+                            <Info className="w-3.5 h-3.5 text-[#2F80ED] shrink-0" />
                             <span>
                               Định dạng:{" "}
-                              <strong className="tabular-nums text-[#0B1F2E]">
+                              <strong className="tabular-nums text-[#123B65]">
                                 {assign.acceptedFormats}
                               </strong>{" "}
                               (Tối đa {assign.maxFileSizeMb}MB)
@@ -508,7 +508,7 @@ function SubmissionsContent() {
                         <button
                           type="button"
                           onClick={() => setDetailAssignment(assign)}
-                          className="flex-1 inline-flex items-center justify-center py-2.5 px-3 rounded-lg text-xs font-semibold text-[#0B1F2E] bg-slate-100 hover:bg-slate-200/80 transition-colors duration-200"
+                          className="flex-1 inline-flex items-center justify-center py-2.5 px-3 rounded-lg text-xs font-semibold text-[#123B65] bg-slate-100 hover:bg-slate-200/80 transition-colors duration-200"
                         >
                           <Eye className="w-3.5 h-3.5 mr-1.5" />
                           Xem chi tiết
@@ -526,7 +526,7 @@ function SubmissionsContent() {
                               setSelectedAssignmentId(assign.id);
                               setActiveTab("submit");
                             }}
-                            className="flex-1 inline-flex items-center justify-center py-2.5 px-4 rounded-lg text-xs font-semibold text-white bg-[#0F6E56] hover:bg-[#0B5643] transition-colors duration-200"
+                            className="flex-1 inline-flex items-center justify-center py-2.5 px-4 rounded-lg text-xs font-semibold text-white bg-[#2F80ED] hover:bg-[#206BC9] transition-colors duration-200"
                           >
                             <UploadCloud className="w-4 h-4 mr-1.5" />
                             Nộp bài ngay
@@ -549,7 +549,7 @@ function SubmissionsContent() {
             {/* Form Column */}
             <div className="lg:col-span-8 bg-white border border-slate-200 rounded-2xl p-6 sm:p-9 shadow-editorial">
               <div className="mb-6 pb-4 border-b border-slate-100">
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1F2E]">
+                <h2 className="font-sans text-2xl sm:text-3xl font-bold text-[#123B65]">
                   Biểu mẫu Nộp bài tập Trực tuyến
                 </h2>
                 <p className="text-sm text-slate-600 mt-1">
@@ -573,7 +573,7 @@ function SubmissionsContent() {
                   <div>
                     <label
                       htmlFor="submit-course"
-                      className="block text-xs font-semibold text-[#0B1F2E] mb-1.5"
+                      className="block text-xs font-semibold text-[#123B65] mb-1.5"
                     >
                       1. Học phần đào tạo <span className="text-rose-600">*</span>
                     </label>
@@ -584,7 +584,7 @@ function SubmissionsContent() {
                         setSelectedCourseId(e.target.value);
                         setSelectedAssignmentId("");
                       }}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-900 focus:border-[#0F6E56]"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-900 focus:border-[#2F80ED]"
                       required
                     >
                       <option value="">-- Chọn học phần --</option>
@@ -599,7 +599,7 @@ function SubmissionsContent() {
                   <div>
                     <label
                       htmlFor="submit-assignment"
-                      className="block text-xs font-semibold text-[#0B1F2E] mb-1.5"
+                      className="block text-xs font-semibold text-[#123B65] mb-1.5"
                     >
                       2. Bài tập cần nộp <span className="text-rose-600">*</span>
                     </label>
@@ -608,7 +608,7 @@ function SubmissionsContent() {
                       value={selectedAssignmentId}
                       onChange={(e) => setSelectedAssignmentId(e.target.value)}
                       disabled={!selectedCourseId}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-900 focus:border-[#0F6E56] disabled:bg-slate-100 disabled:text-slate-400"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-900 focus:border-[#2F80ED] disabled:bg-slate-100 disabled:text-slate-400"
                       required
                     >
                       <option value="">-- Chọn bài tập --</option>
@@ -626,7 +626,7 @@ function SubmissionsContent() {
                   <div>
                     <label
                       htmlFor="submit-student-name"
-                      className="block text-xs font-semibold text-[#0B1F2E] mb-1.5"
+                      className="block text-xs font-semibold text-[#123B65] mb-1.5"
                     >
                       Họ và tên sinh viên <span className="text-rose-600">*</span>
                     </label>
@@ -636,7 +636,7 @@ function SubmissionsContent() {
                       placeholder="VD: Nguyễn Văn An"
                       value={studentName}
                       onChange={(e) => setStudentName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-900 placeholder:text-slate-400 focus:border-[#0F6E56]"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-900 placeholder:text-slate-400 focus:border-[#2F80ED]"
                       required
                     />
                   </div>
@@ -644,7 +644,7 @@ function SubmissionsContent() {
                   <div>
                     <label
                       htmlFor="submit-student-id"
-                      className="block text-xs font-semibold text-[#0B1F2E] mb-1.5"
+                      className="block text-xs font-semibold text-[#123B65] mb-1.5"
                     >
                       Mã sinh viên (MSSV) <span className="text-rose-600">*</span>
                     </label>
@@ -654,7 +654,7 @@ function SubmissionsContent() {
                       placeholder="VD: 21020015"
                       value={studentId}
                       onChange={(e) => setStudentId(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-900 tabular-nums placeholder:text-slate-400 focus:border-[#0F6E56]"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-900 tabular-nums placeholder:text-slate-400 focus:border-[#2F80ED]"
                       required
                     />
                   </div>
@@ -662,7 +662,7 @@ function SubmissionsContent() {
                   <div>
                     <label
                       htmlFor="submit-student-class"
-                      className="block text-xs font-semibold text-[#0B1F2E] mb-1.5"
+                      className="block text-xs font-semibold text-[#123B65] mb-1.5"
                     >
                       Lớp sinh hoạt <span className="text-rose-600">*</span>
                     </label>
@@ -672,7 +672,7 @@ function SubmissionsContent() {
                       placeholder="VD: D21CNTT01"
                       value={studentClass}
                       onChange={(e) => setStudentClass(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-900 placeholder:text-slate-400 focus:border-[#0F6E56]"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-900 placeholder:text-slate-400 focus:border-[#2F80ED]"
                       required
                     />
                   </div>
@@ -682,7 +682,7 @@ function SubmissionsContent() {
                 <div>
                   <label
                     htmlFor="submit-student-email"
-                    className="block text-xs font-semibold text-[#0B1F2E] mb-1.5"
+                    className="block text-xs font-semibold text-[#123B65] mb-1.5"
                   >
                     Địa chỉ Email sinh viên <span className="text-rose-600">*</span>
                   </label>
@@ -692,7 +692,7 @@ function SubmissionsContent() {
                     placeholder="VD: an.nv21020015@student.edu.vn"
                     value={studentEmail}
                     onChange={(e) => setStudentEmail(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-900 tabular-nums placeholder:text-slate-400 focus:border-[#0F6E56]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-900 tabular-nums placeholder:text-slate-400 focus:border-[#2F80ED]"
                     required
                   />
                   <span className="text-xs text-slate-500 mt-1.5 block">
@@ -704,12 +704,12 @@ function SubmissionsContent() {
                 <div>
                   <label
                     htmlFor="submission-file"
-                    className="block text-xs font-semibold text-[#0B1F2E] mb-1.5"
+                    className="block text-xs font-semibold text-[#123B65] mb-1.5"
                   >
                     Tệp bài làm đính kèm <span className="text-rose-600">*</span>
                   </label>
 
-                  <div className="border-2 border-dashed border-slate-300 hover:border-[#0F6E56] rounded-xl p-6 bg-[#F9FAF8] text-center transition-colors duration-200">
+                  <div className="border-2 border-dashed border-slate-300 hover:border-[#2F80ED] rounded-xl p-6 bg-[#F4F7FB] text-center transition-colors duration-200">
                     <input
                       type="file"
                       id="submission-file"
@@ -720,11 +720,11 @@ function SubmissionsContent() {
                       htmlFor="submission-file"
                       className="cursor-pointer flex flex-col items-center justify-center space-y-2.5"
                     >
-                      <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 text-[#0F6E56] flex items-center justify-center shadow-xs">
+                      <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 text-[#2F80ED] flex items-center justify-center shadow-xs">
                         <UploadCloud className="w-6 h-6" />
                       </div>
                       <div>
-                        <span className="text-sm font-semibold text-[#0B1F2E] hover:text-[#0F6E56] transition-colors">
+                        <span className="text-sm font-semibold text-[#123B65] hover:text-[#2F80ED] transition-colors">
                           Nhấn để chọn tệp từ thiết bị
                         </span>
                         <p className="text-xs text-slate-500 mt-1">
@@ -739,7 +739,7 @@ function SubmissionsContent() {
                         <div className="flex items-center gap-2.5 truncate">
                           <FileCheck className="w-5 h-5 text-emerald-600 shrink-0" />
                           <div className="truncate">
-                            <p className="text-xs font-semibold text-[#0B1F2E] truncate">
+                            <p className="text-xs font-semibold text-[#123B65] truncate">
                               {file.name}
                             </p>
                             <p className="text-xs text-slate-500">{formatBytes(file.size)}</p>
@@ -761,7 +761,7 @@ function SubmissionsContent() {
                 <div>
                   <label
                     htmlFor="submit-notes"
-                    className="block text-xs font-semibold text-[#0B1F2E] mb-1.5"
+                    className="block text-xs font-semibold text-[#123B65] mb-1.5"
                   >
                     Ghi chú hoặc lời nhắn thêm đến Giảng viên (Không bắt buộc)
                   </label>
@@ -771,7 +771,7 @@ function SubmissionsContent() {
                     placeholder="VD: Em xin gửi link video demo trong README; Nhóm gồm 2 bạn..."
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-900 placeholder:text-slate-400 focus:border-[#0F6E56]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-900 placeholder:text-slate-400 focus:border-[#2F80ED]"
                   />
                 </div>
 
@@ -784,7 +784,7 @@ function SubmissionsContent() {
                     </div>
                     <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
                       <div
-                        className="bg-[#0F6E56] h-2 transition-colors duration-300"
+                        className="bg-[#2F80ED] h-2 transition-colors duration-300"
                         style={{ width: `${uploadProgress}%` }}
                       />
                     </div>
@@ -795,7 +795,7 @@ function SubmissionsContent() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3.5 px-6 rounded-lg text-sm font-semibold text-white bg-[#0F6E56] hover:bg-[#0B5643] disabled:bg-slate-400 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
+                  className="w-full py-3.5 px-6 rounded-lg text-sm font-semibold text-white bg-[#2F80ED] hover:bg-[#206BC9] disabled:bg-slate-400 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
                 >
                   <UploadCloud className="w-4 h-4" />
                   <span>{submitting ? "Đang xử lý nộp bài..." : "Xác nhận & Nộp bài tập"}</span>
@@ -806,36 +806,36 @@ function SubmissionsContent() {
             {/* Right Guide Column */}
             <div className="lg:col-span-4 space-y-6">
               {activeAssignment && (
-                <div className="bg-[#F9FAF8] border border-slate-200 rounded-2xl p-6 space-y-3">
-                  <span className="text-xs font-semibold text-[#0F6E56] uppercase tracking-wider block">
+                <div className="bg-[#F4F7FB] border border-slate-200 rounded-2xl p-6 space-y-3">
+                  <span className="text-xs font-semibold text-[#2F80ED] uppercase tracking-wider block">
                     Bài tập đang chọn
                   </span>
-                  <h3 className="font-serif text-xl font-bold text-[#0B1F2E] leading-snug">
+                  <h3 className="font-sans text-xl font-bold text-[#123B65] leading-snug">
                     {activeAssignment.title}
                   </h3>
                   <div className="space-y-2 text-xs text-slate-600 pt-3 border-t border-slate-200">
                     <p>
-                      <strong className="text-[#0B1F2E]">Hạn nộp:</strong>{" "}
+                      <strong className="text-[#123B65]">Hạn nộp:</strong>{" "}
                       <span className="text-rose-700 font-semibold">
                         {formatDateTimeVN(activeAssignment.deadline)}
                       </span>
                     </p>
                     <p>
-                      <strong className="text-[#0B1F2E]">Định dạng cho phép:</strong>{" "}
+                      <strong className="text-[#123B65]">Định dạng cho phép:</strong>{" "}
                       <span className="tabular-nums">{activeAssignment.acceptedFormats}</span>
                     </p>
                     <p>
-                      <strong className="text-[#0B1F2E]">Dung lượng tối đa:</strong>{" "}
+                      <strong className="text-[#123B65]">Dung lượng tối đa:</strong>{" "}
                       {activeAssignment.maxFileSizeMb} MB
                     </p>
                   </div>
                 </div>
               )}
 
-              <div className="bg-[#0B1F2E] text-white rounded-2xl p-6 sm:p-7 space-y-4 border border-slate-800">
+              <div className="bg-[#123B65] text-white rounded-2xl p-6 sm:p-7 space-y-4 border border-slate-800">
                 <div className="flex items-center gap-2.5 pb-3 border-b border-white/10">
                   <ShieldCheck className="w-5 h-5 text-blue-300 shrink-0" />
-                  <h4 className="font-serif text-lg font-bold text-white">
+                  <h4 className="font-sans text-lg font-bold text-white">
                     Quy chế nộp bài trực tuyến
                   </h4>
                 </div>
@@ -866,11 +866,11 @@ function SubmissionsContent() {
         {/* ============================================================== */}
         {activeTab === "lookup" && (
           <div className="space-y-8">
-            <div className="max-w-2xl mx-auto bg-[#F9FAF8] border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-editorial text-center">
-              <div className="w-12 h-12 rounded-xl bg-[#0B1F2E] text-white flex items-center justify-center mx-auto mb-4">
+            <div className="max-w-2xl mx-auto bg-[#F4F7FB] border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-editorial text-center">
+              <div className="w-12 h-12 rounded-xl bg-[#123B65] text-white flex items-center justify-center mx-auto mb-4">
                 <Search className="w-5 h-5 text-blue-300" />
               </div>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1F2E]">
+              <h2 className="font-sans text-2xl sm:text-3xl font-bold text-[#123B65]">
                 Tra cứu Trạng thái Nộp bài &amp; Biên nhận
               </h2>
               <p className="text-sm text-slate-600 mt-2 mb-6 max-w-md mx-auto">
@@ -891,7 +891,7 @@ function SubmissionsContent() {
                 <div>
                   <label
                     htmlFor="lookup-student-id"
-                    className="block text-xs font-semibold text-[#0B1F2E] mb-1.5"
+                    className="block text-xs font-semibold text-[#123B65] mb-1.5"
                   >
                     Mã sinh viên (MSSV) <span className="text-rose-600">*</span>
                   </label>
@@ -901,7 +901,7 @@ function SubmissionsContent() {
                     placeholder="VD: 21020015"
                     value={lookupStudentId}
                     onChange={(e) => setLookupStudentId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-900 tabular-nums placeholder:text-slate-400 focus:border-[#0F6E56]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-900 tabular-nums placeholder:text-slate-400 focus:border-[#2F80ED]"
                     required
                   />
                 </div>
@@ -909,7 +909,7 @@ function SubmissionsContent() {
                 <div>
                   <label
                     htmlFor="lookup-key"
-                    className="block text-xs font-semibold text-[#0B1F2E] mb-1.5"
+                    className="block text-xs font-semibold text-[#123B65] mb-1.5"
                   >
                     Mã biên nhận (VD: REC-202610-8472) HOẶC Email đã nộp{" "}
                     <span className="text-rose-600">*</span>
@@ -920,7 +920,7 @@ function SubmissionsContent() {
                     placeholder="Nhập Mã biên nhận hoặc Email sinh viên"
                     value={lookupKey}
                     onChange={(e) => setLookupKey(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-900 placeholder:text-slate-400 focus:border-[#0F6E56]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-900 placeholder:text-slate-400 focus:border-[#2F80ED]"
                     required
                   />
                 </div>
@@ -928,7 +928,7 @@ function SubmissionsContent() {
                 <button
                   type="submit"
                   disabled={lookupLoading}
-                  className="w-full py-3.5 px-6 rounded-lg text-sm font-semibold text-white bg-[#0B1F2E] hover:bg-[#143147] disabled:bg-slate-400 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
+                  className="w-full py-3.5 px-6 rounded-lg text-sm font-semibold text-white bg-[#123B65] hover:bg-[#143147] disabled:bg-slate-400 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
                 >
                   <Search className="w-4 h-4" />
                   <span>{lookupLoading ? "Đang tra cứu..." : "Tra cứu thông tin bài nộp"}</span>
@@ -939,7 +939,7 @@ function SubmissionsContent() {
             {/* Lookup Results */}
             {lookupResults && (
               <div className="max-w-4xl mx-auto space-y-4">
-                <h3 className="font-serif text-2xl font-bold text-[#0B1F2E]">
+                <h3 className="font-sans text-2xl font-bold text-[#123B65]">
                   Kết quả bài nộp của bạn ({lookupResults.length})
                 </h3>
 
@@ -950,16 +950,16 @@ function SubmissionsContent() {
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3">
                       <div>
-                        <span className="text-xs font-semibold text-[#0F6E56]">
+                        <span className="text-xs font-semibold text-[#2F80ED]">
                           {sub.courseName}
                         </span>
-                        <h4 className="font-serif text-xl font-bold text-[#0B1F2E]">
+                        <h4 className="font-sans text-xl font-bold text-[#123B65]">
                           {sub.assignmentTitle}
                         </h4>
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 text-[#0B1F2E] border border-slate-200">
+                        <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 text-[#123B65] border border-slate-200">
                           Lần nộp #{sub.attemptNumber || 1}
                         </span>
                         <span
@@ -993,7 +993,7 @@ function SubmissionsContent() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs">
                       <div>
                         <p className="text-slate-500 mb-0.5">Mã Biên Nhận</p>
-                        <p className="tabular-nums font-bold text-[#0B1F2E]">{sub.receiptCode}</p>
+                        <p className="tabular-nums font-bold text-[#123B65]">{sub.receiptCode}</p>
                       </div>
                       <div>
                         <p className="text-slate-500 mb-0.5">Thời gian máy chủ ghi nhận</p>
@@ -1007,7 +1007,7 @@ function SubmissionsContent() {
                           href={`/api/submissions/${sub.id}/download?receiptCode=${encodeURIComponent(
                             sub.receiptCode
                           )}&studentId=${encodeURIComponent(sub.studentId)}`}
-                          className="font-semibold text-[#0F6E56] hover:text-[#0B1F2E] hover:underline flex items-center truncate transition-colors"
+                          className="font-semibold text-[#2F80ED] hover:text-[#123B65] hover:underline flex items-center truncate transition-colors"
                           title="Tải lại tệp bạn đã nộp"
                         >
                           <Download className="w-3.5 h-3.5 mr-1 shrink-0" />
@@ -1018,15 +1018,15 @@ function SubmissionsContent() {
                       </div>
                       <div>
                         <p className="text-slate-500 mb-0.5">Điểm số</p>
-                        <p className="font-serif text-lg font-bold text-[#0B1F2E]">
+                        <p className="font-sans text-lg font-bold text-[#123B65]">
                           {sub.score !== null ? `${sub.score} / 10` : "Chưa có điểm"}
                         </p>
                       </div>
                     </div>
 
                     {sub.feedback && (
-                      <div className="p-4 bg-[#F9FAF8] rounded-xl border border-slate-200 text-xs sm:text-sm">
-                        <p className="font-semibold text-[#0B1F2E] mb-1">
+                      <div className="p-4 bg-[#F4F7FB] rounded-xl border border-slate-200 text-xs sm:text-sm">
+                        <p className="font-semibold text-[#123B65] mb-1">
                           Nhận xét của Giảng viên:
                         </p>
                         <p className="text-slate-600 italic leading-relaxed">{sub.feedback}</p>
@@ -1057,7 +1057,7 @@ function SubmissionsContent() {
               <div className="text-center">
                 <h3
                   id="receipt-modal-title"
-                  className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1F2E]"
+                  className="font-sans text-2xl sm:text-3xl font-bold text-[#123B65]"
                 >
                   Nộp Bài Tập Thành Công
                 </h3>
@@ -1067,17 +1067,17 @@ function SubmissionsContent() {
               </div>
 
               {/* Receipt Box */}
-              <div className="bg-[#F9FAF8] border border-slate-200 rounded-xl p-5 space-y-3 text-xs text-slate-700">
+              <div className="bg-[#F4F7FB] border border-slate-200 rounded-xl p-5 space-y-3 text-xs text-slate-700">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                   <span className="text-slate-500">Mã Biên Nhận (Receipt Code)</span>
                   <div className="flex items-center gap-1.5">
-                    <span className="tabular-nums font-bold text-sm text-[#0B1F2E]">
+                    <span className="tabular-nums font-bold text-sm text-[#123B65]">
                       {receiptModal.receiptCode}
                     </span>
                     <button
                       type="button"
                       onClick={() => copyReceiptToClipboard(receiptModal.receiptCode)}
-                      className="p-1.5 text-slate-500 hover:text-[#0F6E56] hover:bg-white rounded-md transition-colors"
+                      className="p-1.5 text-slate-500 hover:text-[#2F80ED] hover:bg-white rounded-md transition-colors"
                       title="Sao chép mã"
                       aria-label="Sao chép mã biên nhận"
                     >
@@ -1089,15 +1089,15 @@ function SubmissionsContent() {
                 <div className="grid grid-cols-2 gap-3 text-xs">
                   <div>
                     <span className="text-slate-500 block">Sinh viên</span>
-                    <strong className="text-[#0B1F2E]">{receiptModal.studentName}</strong>
+                    <strong className="text-[#123B65]">{receiptModal.studentName}</strong>
                   </div>
                   <div>
                     <span className="text-slate-500 block">Mã số sinh viên</span>
-                    <strong className="text-[#0B1F2E] tabular-nums">{receiptModal.studentId}</strong>
+                    <strong className="text-[#123B65] tabular-nums">{receiptModal.studentId}</strong>
                   </div>
                   <div>
                     <span className="text-slate-500 block">Lớp</span>
-                    <strong className="text-[#0B1F2E]">{receiptModal.studentClass}</strong>
+                    <strong className="text-[#123B65]">{receiptModal.studentClass}</strong>
                   </div>
                   <div>
                     <span className="text-slate-500 block">Trạng thái</span>
@@ -1109,7 +1109,7 @@ function SubmissionsContent() {
 
                 <div className="pt-3 border-t border-slate-200">
                   <span className="text-slate-500 block">Bài tập &amp; Môn học</span>
-                  <span className="font-semibold text-[#0B1F2E] block mt-0.5">
+                  <span className="font-semibold text-[#123B65] block mt-0.5">
                     {receiptModal.assignmentTitle}
                   </span>
                   <span className="text-slate-500 text-[11px]">{receiptModal.courseName}</span>
@@ -1134,7 +1134,7 @@ function SubmissionsContent() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="w-1/2 py-2.5 px-4 rounded-lg border border-slate-300 text-xs font-semibold text-[#0B1F2E] hover:bg-slate-50 flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-1/2 py-2.5 px-4 rounded-lg border border-slate-300 text-xs font-semibold text-[#123B65] hover:bg-slate-50 flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>In biên nhận</span>
@@ -1142,7 +1142,7 @@ function SubmissionsContent() {
                 <button
                   type="button"
                   onClick={() => setReceiptModal(null)}
-                  className="w-1/2 py-2.5 px-4 rounded-lg bg-[#0B1F2E] text-xs font-semibold text-white hover:bg-[#143147] transition-colors"
+                  className="w-1/2 py-2.5 px-4 rounded-lg bg-[#123B65] text-xs font-semibold text-white hover:bg-[#143147] transition-colors"
                 >
                   Hoàn tất
                 </button>
@@ -1164,13 +1164,13 @@ function SubmissionsContent() {
             <div className="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 max-h-[90vh] overflow-y-auto">
               <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
                 <div>
-                  <span className="text-xs font-semibold text-[#0F6E56] block mb-1">
+                  <span className="text-xs font-semibold text-[#2F80ED] block mb-1">
                     {detailAssignment.course.code} — {detailAssignment.course.name}
                     {detailAssignment.assignmentCode ? ` • ${detailAssignment.assignmentCode}` : ""}
                   </span>
                   <h3
                     id="assignment-modal-title"
-                    className="font-serif text-2xl font-bold text-[#0B1F2E]"
+                    className="font-sans text-2xl font-bold text-[#123B65]"
                   >
                     {detailAssignment.title}
                   </h3>
@@ -1185,7 +1185,7 @@ function SubmissionsContent() {
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#F9FAF8] p-4 rounded-xl border border-slate-200 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#F4F7FB] p-4 rounded-xl border border-slate-200 text-xs">
                 <div>
                   <span className="text-slate-500 block mb-0.5">Hạn nộp bài</span>
                   <strong className="text-rose-700">
@@ -1194,13 +1194,13 @@ function SubmissionsContent() {
                 </div>
                 <div>
                   <span className="text-slate-500 block mb-0.5">Định dạng cho phép</span>
-                  <strong className="tabular-nums text-[#0B1F2E]">
+                  <strong className="tabular-nums text-[#123B65]">
                     {detailAssignment.acceptedFormats}
                   </strong>
                 </div>
                 <div>
                   <span className="text-slate-500 block mb-0.5">Dung lượng tối đa</span>
-                  <strong className="text-[#0B1F2E]">{detailAssignment.maxFileSizeMb} MB</strong>
+                  <strong className="text-[#123B65]">{detailAssignment.maxFileSizeMb} MB</strong>
                 </div>
               </div>
 
@@ -1214,8 +1214,8 @@ function SubmissionsContent() {
               </div>
 
               {detailAssignment.requirements && (
-                <div className="bg-[#F9FAF8] rounded-xl p-4 border border-slate-200 space-y-1.5">
-                  <h4 className="font-sans text-xs font-bold text-[#0B1F2E]">
+                <div className="bg-[#F4F7FB] rounded-xl p-4 border border-slate-200 space-y-1.5">
+                  <h4 className="font-sans text-xs font-bold text-[#123B65]">
                     Yêu cầu thực hiện chi tiết
                   </h4>
                   <p className="text-sm text-slate-600 whitespace-pre-line leading-relaxed">
@@ -1241,7 +1241,7 @@ function SubmissionsContent() {
                       setDetailAssignment(null);
                       setActiveTab("submit");
                     }}
-                    className="inline-flex items-center px-5 py-2.5 rounded-lg text-xs font-semibold bg-[#0F6E56] text-white hover:bg-[#0B5643] transition-colors"
+                    className="inline-flex items-center px-5 py-2.5 rounded-lg text-xs font-semibold bg-[#2F80ED] text-white hover:bg-[#206BC9] transition-colors"
                   >
                     <UploadCloud className="w-4 h-4 mr-1.5" />
                     Chuyển sang Biểu mẫu nộp bài
@@ -1261,7 +1261,7 @@ export default function SubmissionsPage() {
     <Suspense
       fallback={
         <div className="min-h-screen py-24 text-center">
-          <div className="w-8 h-8 border-2 border-[#0F6E56] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+          <div className="w-8 h-8 border-2 border-[#2F80ED] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
           <p className="text-xs text-slate-500">Đang tải cổng nộp bài tập...</p>
         </div>
       }

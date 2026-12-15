@@ -90,10 +90,10 @@ export default function AdminLayout({
 
   if (checkingAuth) {
     return (
-      <div className="min-h-screen bg-[#F9FAF8] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F4F7FB] flex items-center justify-center">
         <div className="text-center">
-          <div className="w-8 h-8 border-2 border-[#0F6E56] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-          <p className="type-sm font-medium text-[#0B1F2E]">
+          <div className="w-8 h-8 border-2 border-[#2F80ED] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+          <p className="text-sm font-medium text-[#123B65]">
             Đang xác thực quyền truy cập giảng viên...
           </p>
         </div>
@@ -106,12 +106,12 @@ export default function AdminLayout({
   );
 
   return (
-    <div className="min-h-screen bg-[#F9FAF8] flex">
+    <div className="min-h-screen bg-[#F4F7FB] flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 bg-[#0B1F2E] text-[#D7E2E8] shrink-0 border-r border-white/10">
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 bg-[#123B65] text-[#D7E2E8] shrink-0 border-r border-white/10">
         {/* Brand */}
         <div className="px-5 py-6 border-b border-white/10">
-          <p className="font-serif font-semibold text-xl tracking-tight text-white leading-tight truncate">
+          <p className="font-sans font-semibold text-xl tracking-tight text-white leading-tight truncate">
             Trịnh Minh Phú
           </p>
           <p className="text-[13px] text-[#9FB3BF] mt-0.5">Cổng quản trị giảng viên</p>
@@ -137,7 +137,7 @@ export default function AdminLayout({
                     href={item.href}
                     className={`flex items-center px-3 py-2.5 rounded-lg text-[13px] font-medium transition-colors duration-200 ${
                       isActive
-                        ? "bg-[#0F6E56] text-white font-semibold"
+                        ? "bg-[#2F80ED] text-white font-semibold"
                         : "text-[#B8C7D0] hover:bg-white/10 hover:text-white"
                     }`}
                   >
@@ -175,20 +175,20 @@ export default function AdminLayout({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header */}
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#D6DFE3] h-16 flex items-center justify-between px-5 sm:px-8 shrink-0">
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E4E7EC] h-16 flex items-center justify-between px-5 sm:px-8 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-[#0B1F2E] hover:bg-[#EEF2F0]"
+              className="lg:hidden p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-[#123B65] hover:bg-[#E4E7EC]"
               aria-label="Mở thanh điều hướng"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="hidden sm:flex items-center gap-2 type-sm text-[#4A5D6A] min-w-0">
+            <div className="hidden sm:flex items-center gap-2 text-sm text-[#344054] min-w-0">
               <span className="truncate">Hệ thống quản lý giảng dạy</span>
               <ChevronRight className="w-4 h-4 shrink-0 text-[#9FB3BF]" />
-              <span className="font-semibold text-[#0B1F2E] truncate">
+              <span className="font-semibold text-[#123B65] truncate">
                 {activeNav?.label || "Trang quản trị"}
               </span>
             </div>
@@ -198,13 +198,13 @@ export default function AdminLayout({
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] font-semibold text-[#0B1F2E] bg-[#F9FAF8] border border-[#D6DFE3] hover:border-[#0F6E56] hover:text-[#0F6E56] transition-colors duration-200"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] font-semibold text-[#123B65] bg-[#F4F7FB] border border-[#E4E7EC] hover:border-[#2F80ED] hover:text-[#2F80ED] transition-colors duration-200"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>Xem trang chính</span>
             </Link>
 
-            <span className="text-[13px] font-medium text-[#0B1F2E] hidden md:inline">
+            <span className="text-[13px] font-medium text-[#123B65] hidden md:inline">
               {currentUser?.name || "Giảng viên"}
             </span>
           </div>
@@ -220,12 +220,12 @@ export default function AdminLayout({
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-[#0B1F2E]/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#123B65]/60 backdrop-blur-xs"
             onClick={() => setSidebarOpen(false)}
           />
-          <div className="relative w-72 max-w-[85vw] bg-[#0B1F2E] text-white flex flex-col z-10 p-5 space-y-4">
+          <div className="relative w-72 max-w-[85vw] bg-[#123B65] text-white flex flex-col z-10 p-5 space-y-4">
             <div className="flex items-center justify-between pb-4 border-b border-white/10">
-              <span className="font-serif font-semibold text-xl">Trịnh Minh Phú</span>
+              <span className="font-sans font-semibold text-xl">Trịnh Minh Phú</span>
               <button
                 type="button"
                 onClick={() => setSidebarOpen(false)}
@@ -249,9 +249,9 @@ export default function AdminLayout({
                     key={item.href}
                     href={item.href}
                     onClick={() => setSidebarOpen(false)}
-                    className={`flex items-center px-3 py-2.5 min-h-[44px] rounded-lg type-sm font-medium transition-colors duration-200 ${
+                    className={`flex items-center px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-medium transition-colors duration-200 ${
                       isActive
-                        ? "bg-[#0F6E56] text-white font-semibold"
+                        ? "bg-[#2F80ED] text-white font-semibold"
                         : "text-[#B8C7D0] hover:bg-white/10 hover:text-white"
                     }`}
                   >
@@ -265,7 +265,7 @@ export default function AdminLayout({
             <button
               type="button"
               onClick={handleLogout}
-              className="w-full py-2.5 min-h-[44px] text-center type-sm font-semibold bg-rose-600 hover:bg-rose-700 rounded-lg text-white transition-colors duration-200"
+              className="w-full py-2.5 min-h-[44px] text-center text-sm font-semibold bg-rose-600 hover:bg-rose-700 rounded-lg text-white transition-colors duration-200"
             >
               Đăng xuất
             </button>

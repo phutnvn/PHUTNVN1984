@@ -97,14 +97,22 @@ export default async function RootLayout({
 
   return (
     <html lang="vi" className={inter.variable}>
-      <body className="min-h-screen flex flex-col bg-white text-[#1d2939] antialiased selection:bg-[#2F80ED] selection:text-white">
+      <body className="min-h-screen flex flex-col bg-white font-sans text-[#1d2939] antialiased selection:bg-[#2F80ED] selection:text-white">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#123B65] focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
+        >
+          Chuyển đến nội dung chính
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <ToastProvider>
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
           <Footer profile={profile} />
         </ToastProvider>
       </body>
