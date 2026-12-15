@@ -52,6 +52,10 @@ body {
   border: 1px solid #E4E7EC;
 }
 
+.shadow-editorial {
+  box-shadow: 0 1px 3px 0 rgba(18, 59, 101, 0.06), 0 1px 2px -1px rgba(18, 59, 101, 0.04);
+}
+
 .bg-grid-pattern {
   background-image:
     linear-gradient(to right, rgba(18, 59, 101, 0.08) 1px, transparent 1px),

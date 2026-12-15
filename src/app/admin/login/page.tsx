@@ -3,12 +3,13 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { AlertCircle, ArrowLeft, Lock, Mail } from "lucide-react";
+import { AlertCircle, ArrowLeft, Eye, EyeOff, Lock, Mail } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -41,8 +42,8 @@ export default function AdminLoginPage() {
 
   return (
     <div className="min-h-[82vh] bg-[#F4F7FB] flex flex-col justify-center py-14 px-5 sm:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md space-y-3 text-center">
-        <h1 className="font-sans text-[clamp(2rem,4vw,2.75rem)] font-medium text-[#123B65] leading-tight">
+      <div className="sm:mx-auto sm:w-full sm:max-w-md space-y-2.5 text-center">
+        <h1 className="font-sans text-2xl sm:text-3xl font-bold tracking-tight text-[#123B65] leading-tight">
           Cổng quản trị giảng viên
         </h1>
         <p className="text-sm text-[#344054] text-balance">
@@ -75,6 +76,7 @@ export default function AdminLoginPage() {
                 <input
                   id="admin-email"
                   type="email"
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@tnus.edu.vn"
@@ -92,16 +94,29 @@ export default function AdminLoginPage() {
                 Mật khẩu quản trị
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-[#344054] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Lock className="w-4 h-4 text-[#344054] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
                 <input
                   id="admin-password"
-                  type="password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Nhập mật khẩu..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#64748B] focus:border-[#2F80ED] bg-[#F4F7FB]"
+                  className="w-full pl-10 pr-11 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#64748B] focus:border-[#2F80ED] bg-[#F4F7FB]"
                   required
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-[#344054] hover:text-[#123B65] hover:bg-white/80 transition-colors"
+                  aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+                >
+                  {showPassword ? (
+                    <EyeOff className="w-4 h-4" aria-hidden="true" />
+                  ) : (
+                    <Eye className="w-4 h-4" aria-hidden="true" />
+                  )}
+                </button>
               </div>
             </div>
 

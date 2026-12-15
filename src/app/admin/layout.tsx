@@ -50,6 +50,15 @@ export default function AdminLayout({
   const isLoginPage = pathname === "/admin/login";
 
   useEffect(() => {
+    if (!sidebarOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSidebarOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [sidebarOpen]);
+
+  useEffect(() => {
     if (isLoginPage) {
       setCheckingAuth(false);
       return;
@@ -135,6 +144,7 @@ export default function AdminLayout({
                   <Link
                     key={item.href}
                     href={item.href}
+                    aria-current={isActive ? "page" : undefined}
                     className={`flex items-center px-3 py-2.5 rounded-lg text-[13px] font-medium transition-colors duration-200 ${
                       isActive
                         ? "bg-[#2F80ED] text-white font-semibold"
@@ -220,7 +230,7 @@ export default function AdminLayout({
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-[#123B65]/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#123B65]/60 backdrop-blur-sm"
             onClick={() => setSidebarOpen(false)}
           />
           <div className="relative w-72 max-w-[85vw] bg-[#123B65] text-white flex flex-col z-10 p-5 space-y-4">
@@ -249,6 +259,7 @@ export default function AdminLayout({
                     key={item.href}
                     href={item.href}
                     onClick={() => setSidebarOpen(false)}
+                    aria-current={isActive ? "page" : undefined}
                     className={`flex items-center px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-medium transition-colors duration-200 ${
                       isActive
                         ? "bg-[#2F80ED] text-white font-semibold"
