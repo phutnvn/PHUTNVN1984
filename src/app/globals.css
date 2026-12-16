@@ -3,16 +3,6 @@
 @tailwind utilities;
 
 :root {
-  /* Warm Editorial Studio tokens (public site) */
-  --ground: #E7E3DA;
-  --ground-secondary: #DCD7CB;
-  --ink: #1A1917;
-  --ink-secondary: #4A4741;
-  --muted: #6E6A61;
-  --pigment: #9B3418;
-  --hairline: rgba(26, 25, 23, 0.16);
-
-  /* Admin portal tokens (preserved) */
   --primary-dark: #123B65;
   --accent-blue: #2F80ED;
   --bg-surface: #F4F7FB;
@@ -22,85 +12,21 @@
 }
 
 html {
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 5.5rem;
   scroll-behavior: smooth;
-  background-color: var(--ground);
 }
 
 body {
-  color: var(--ink);
-  background-color: var(--ground);
-  font-family: var(--font-azeret-mono), var(--font-vn-mono), ui-monospace, monospace;
-  font-size: 12.5px;
-  line-height: 1.65;
+  color: var(--text-primary);
+  background-color: #ffffff;
+  font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
 }
 
 /* Accessible keyboard focus indicator (WCAG 2.2 AA) */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--pigment);
+  outline: 2px solid #2F80ED;
   outline-offset: 2px;
-}
-
-/* Display serif voice */
-.editorial-serif {
-  font-family: var(--font-instrument-serif), var(--font-vn-serif), Georgia, serif;
-  letter-spacing: -0.015em;
-  font-weight: 400;
-}
-
-.editorial-serif em,
-.editorial-italic {
-  font-style: italic;
-  color: var(--pigment);
-}
-
-/* Monospaced factual labels */
-.editorial-label {
-  font-family: var(--font-azeret-mono), var(--font-vn-mono), ui-monospace, monospace;
-  font-size: 10.5px;
-  line-height: 1.4;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.editorial-body {
-  font-family: var(--font-azeret-mono), var(--font-vn-mono), ui-monospace, monospace;
-  font-size: 12.5px;
-  line-height: 1.7;
-  letter-spacing: 0.01em;
-}
-
-/* Hairlines */
-.hairline-t {
-  border-top: 1px solid var(--hairline);
-}
-
-.hairline-b {
-  border-bottom: 1px solid var(--hairline);
-}
-
-.hairline-all {
-  border: 1px solid var(--hairline);
-}
-
-/* Cut-out subject shadow — the ONLY drop shadow allowed on the public site */
-.cutout-subject-shadow {
-  filter: drop-shadow(0 28px 34px rgba(26, 25, 23, 0.24));
-}
-
-/* Reveal grammar: scoped ONLY when js-reveal-enabled is present and motion allowed */
-html.js-reveal-enabled .reveal-item {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-html.js-reveal-enabled .reveal-item.is-revealed {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 /* Custom subtle scrollbar */
@@ -110,24 +36,42 @@ html.js-reveal-enabled .reveal-item.is-revealed {
 }
 
 ::-webkit-scrollbar-track {
-  background: #DCD7CB;
+  background: #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(26, 25, 23, 0.28);
+  background: #cbd5e1;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(26, 25, 23, 0.45);
+  background: #94a3b8;
 }
 
-/* Preserved admin portal utilities */
 .subtle-border {
   border: 1px solid #E4E7EC;
 }
 
 .shadow-editorial {
   box-shadow: 0 1px 3px 0 rgba(18, 59, 101, 0.06), 0 1px 2px -1px rgba(18, 59, 101, 0.04);
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(18, 59, 101, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 59, 101, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.card-hover {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(18, 59, 101, 0.08), 0 8px 10px -6px rgba(18, 59, 101, 0.04);
 }
 
 @keyframes fadeIn {
@@ -151,12 +95,6 @@ html.js-reveal-enabled .reveal-item.is-revealed {
     scroll-behavior: auto;
   }
 
-  html.js-reveal-enabled .reveal-item {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
   *,
   *::before,
   *::after {
@@ -164,5 +102,9 @@ html.js-reveal-enabled .reveal-item.is-revealed {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .card-hover:hover {
+    transform: none;
   }
 }

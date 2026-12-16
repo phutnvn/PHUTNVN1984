@@ -41,7 +41,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-[82vh] bg-[#F4F7FB] font-sans text-base flex flex-col justify-center pt-[88px] pb-14 px-5 sm:px-8">
+    <div className="min-h-[82vh] bg-[#F4F7FB] flex flex-col justify-center py-14 px-5 sm:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md space-y-2.5 text-center">
         <h1 className="font-sans text-2xl sm:text-3xl font-bold tracking-tight text-[#123B65] leading-tight">
           Cổng quản trị giảng viên

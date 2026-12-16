@@ -103,7 +103,7 @@ function ResourcesContent() {
         return "bg-rose-50 text-rose-700 border-rose-200";
       case "DOCX":
       case "DOC":
-        return "bg-[#DCD7CB]/60 text-blue-700 border-blue-200";
+        return "bg-blue-50 text-blue-700 border-blue-200";
       case "PPTX":
       case "PPT":
         return "bg-amber-50 text-amber-800 border-amber-200";
@@ -115,7 +115,7 @@ function ResourcesContent() {
       case "LINK":
         return "bg-purple-50 text-purple-700 border-purple-200";
       default:
-        return "bg-[#DCD7CB] text-[#4A4741] border-[rgba(26,25,23,0.16)]";
+        return "bg-slate-100 text-slate-700 border-slate-200";
     }
   };
 
@@ -124,14 +124,14 @@ function ResourcesContent() {
     (resItem.fileUrl.startsWith("/") || resItem.fileUrl.endsWith(".pdf"));
 
   return (
-    <div className="bg-[#E7E3DA] min-h-screen pt-[60px] text-[#1A1917] pb-24">
+    <div className="bg-[#F4F7FB] min-h-screen pb-24">
       {/* Direct Editorial Page Header */}
-      <section className="bg-[#E7E3DA] border-b border-[rgba(26,25,23,0.16)] py-14 sm:py-16">
+      <section className="bg-white border-b border-[#E4E7EC] py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <h1 className="editorial-serif text-[clamp(34px,4.8vw,64px)] text-[#1A1917] leading-[1.08] tracking-[-0.03em]">
+          <h1 className="font-sans text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium text-[#123B65] leading-[1.08] tracking-[-0.03em]">
             Tài liệu học tập
           </h1>
-          <p className="text-base leading-relaxed text-[#4A4741] mt-4 max-w-[64ch]">
+          <p className="text-base leading-relaxed text-[#344054] mt-4 max-w-[64ch]">
             Tìm kiếm bài giảng, slide trình chiếu, tập dữ liệu thực hành và học liệu mở được phân loại theo từng học phần chuyên ngành.
           </p>
         </div>
@@ -139,7 +139,7 @@ function ResourcesContent() {
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-10 space-y-8">
         {/* Filter Controls Bar */}
-        <div className="bg-[#E7E3DA] border border-[rgba(26,25,23,0.16)] rounded-none p-5 shadow-none">
+        <div className="bg-[#F4F7FB] border border-slate-200 rounded-2xl p-5 shadow-editorial">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
             <div className="md:col-span-5 relative">
               <label htmlFor="resource-search" className="sr-only">
@@ -152,7 +152,7 @@ function ResourcesContent() {
                 placeholder="Tìm theo tên bài giảng, chương hoặc từ khóa..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-none border border-[rgba(26,25,23,0.24)] text-sm text-[#1A1917] placeholder:text-slate-400 focus:border-[#9B3418] bg-[#E7E3DA]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2F80ED] bg-white"
               />
             </div>
 
@@ -164,7 +164,7 @@ function ResourcesContent() {
                 id="resource-course"
                 value={selectedCourse}
                 onChange={(e) => setSelectedCourse(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-none border border-[rgba(26,25,23,0.24)] text-sm bg-[#E7E3DA] text-[#4A4741] focus:border-[#9B3418]"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-700 focus:border-[#2F80ED]"
               >
                 <option value="all">Tất cả các học phần</option>
                 <option value="general">Tài liệu học thuật chung</option>
@@ -184,7 +184,7 @@ function ResourcesContent() {
                 id="resource-type"
                 value={selectedType}
                 onChange={(e) => setSelectedType(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-none border border-[rgba(26,25,23,0.24)] text-sm bg-[#E7E3DA] text-[#4A4741] focus:border-[#9B3418]"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-700 focus:border-[#2F80ED]"
               >
                 <option value="all">Tất cả loại định dạng</option>
                 <option value="PDF">Tài liệu PDF</option>
@@ -201,17 +201,17 @@ function ResourcesContent() {
         {/* Resources Grid */}
         <div>
           {loading ? (
-            <div className="text-center py-16 text-[#4A4741]">
-              <div className="w-8 h-8 border-2 border-[#9B3418] border-t-transparent rounded-none animate-spin mx-auto mb-3" />
+            <div className="text-center py-16 text-slate-600">
+              <div className="w-8 h-8 border-2 border-[#2F80ED] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
               <p className="text-sm">Đang tải danh mục học liệu...</p>
             </div>
           ) : resources.length === 0 ? (
-            <div className="text-center py-16 bg-[#E7E3DA] rounded-none border border-dashed border-[rgba(26,25,23,0.24)]">
+            <div className="text-center py-16 bg-[#F4F7FB] rounded-2xl border border-dashed border-slate-300">
               <FileCheck className="w-10 h-10 text-slate-400 mx-auto mb-3" />
-              <p className="font-sans text-xl font-bold text-[#1A1917]">
+              <p className="font-sans text-xl font-bold text-[#123B65]">
                 Không tìm thấy tài liệu phù hợp
               </p>
-              <p className="text-sm text-[#4A4741] mt-1">
+              <p className="text-sm text-slate-600 mt-1">
                 Vui lòng thử từ khóa khác hoặc điều chỉnh bộ lọc học phần.
               </p>
             </div>
@@ -220,59 +220,59 @@ function ResourcesContent() {
               {resources.map((res) => (
                 <article
                   key={res.id}
-                  className="bg-[#E7E3DA] border border-[rgba(26,25,23,0.16)] rounded-none p-6 shadow-none  flex flex-col justify-between"
+                  className="bg-white border border-slate-200 rounded-2xl p-6 shadow-editorial card-hover flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3.5">
                       <div className="flex items-center gap-1.5">
                         <span
-                          className={`px-2 py-0.5 rounded-none text-[11px] tabular-nums font-bold border uppercase ${getBadgeForType(
+                          className={`px-2 py-0.5 rounded-md text-[11px] tabular-nums font-bold border uppercase ${getBadgeForType(
                             res.fileType
                           )}`}
                         >
                           {res.fileType}
                         </span>
                         {res.version && (
-                          <span className="px-2 py-0.5 rounded-none text-[11px] tabular-nums bg-[#DCD7CB] text-[#4A4741]">
+                          <span className="px-2 py-0.5 rounded-md text-[11px] tabular-nums bg-slate-100 text-slate-600">
                             {res.version}
                           </span>
                         )}
                       </div>
 
                       {res.isRestricted ? (
-                        <span className="inline-flex items-center text-[11px] font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-none border border-amber-200">
+                        <span className="inline-flex items-center text-[11px] font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
                           <Lock className="w-3 h-3 mr-1" />
                           Nội bộ lớp
                         </span>
                       ) : (
-                        <span className="inline-flex items-center text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-none border border-emerald-200">
+                        <span className="inline-flex items-center text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
                           <Unlock className="w-3 h-3 mr-1" />
                           Công khai
                         </span>
                       )}
                     </div>
 
-                    <p className="text-xs font-semibold text-[#9B3418] tracking-wide mb-1">
+                    <p className="text-xs font-semibold text-[#2F80ED] tracking-wide mb-1">
                       {res.course ? `${res.course.code} — ${res.course.name}` : "Tài liệu học thuật chung"}
                     </p>
 
                     {res.chapter && (
-                      <p className="text-xs font-medium text-[#6E6A61] mb-1.5">{res.chapter}</p>
+                      <p className="text-xs font-medium text-slate-500 mb-1.5">{res.chapter}</p>
                     )}
 
-                    <h3 className="font-sans text-xl font-bold text-[#1A1917] line-clamp-2 mb-2 leading-snug">
+                    <h3 className="font-sans text-xl font-bold text-[#123B65] line-clamp-2 mb-2 leading-snug">
                       {res.title}
                     </h3>
 
                     {res.description && (
-                      <p className="text-xs sm:text-sm text-[#4A4741] line-clamp-3 mb-4 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 mb-4 leading-relaxed">
                         {res.description}
                       </p>
                     )}
                   </div>
 
-                  <div className="pt-4 border-t border-[rgba(26,25,23,0.16)] space-y-3">
-                    <div className="flex items-center justify-between text-xs text-[#6E6A61]">
+                  <div className="pt-4 border-t border-slate-100 space-y-3">
+                    <div className="flex items-center justify-between text-xs text-slate-500">
                       <span>Cập nhật: {formatDateVN(res.updatedAt || res.createdAt)}</span>
                       <span>{res.downloadCount} lượt tải</span>
                     </div>
@@ -281,7 +281,7 @@ function ResourcesContent() {
                       <button
                         type="button"
                         onClick={() => setPreviewResource(res)}
-                        className="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-none text-xs font-semibold border border-[rgba(26,25,23,0.24)] text-[#1A1917] hover:bg-[#DCD7CB]/60 transition-colors duration-200"
+                        className="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 text-[#123B65] hover:bg-slate-50 transition-colors duration-200"
                       >
                         <Eye className="w-3.5 h-3.5 mr-1.5" />
                         Chi tiết
@@ -293,7 +293,7 @@ function ResourcesContent() {
                         rel="noopener noreferrer"
                         download={res.fileType !== "LINK"}
                         onClick={() => trackAndOpenResource(res)}
-                        className="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-none text-xs font-semibold bg-[#1A1917] text-white hover:bg-[#1A1917] transition-colors duration-200"
+                        className="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-lg text-xs font-semibold bg-[#123B65] text-white hover:bg-[#2F80ED] transition-colors duration-200"
                       >
                         {res.fileType === "LINK" ? (
                           <>
@@ -323,17 +323,17 @@ function ResourcesContent() {
             aria-modal="true"
             aria-labelledby="resource-modal-title"
           >
-            <div className="bg-[#E7E3DA] rounded-none max-w-3xl w-full p-6 sm:p-8 shadow-none border border-[rgba(26,25,23,0.16)] space-y-5 max-h-[90vh] overflow-y-auto">
-              <div className="flex items-start justify-between gap-4 pb-4 border-b border-[rgba(26,25,23,0.16)]">
+            <div className="bg-white rounded-2xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 max-h-[90vh] overflow-y-auto">
+              <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
                 <div>
-                  <span className="text-xs font-semibold text-[#9B3418] block mb-1">
+                  <span className="text-xs font-semibold text-[#2F80ED] block mb-1">
                     {previewResource.course
                       ? `${previewResource.course.code} — ${previewResource.course.name}`
                       : "Tài liệu học thuật chung"}
                   </span>
                   <h3
                     id="resource-modal-title"
-                    className="font-sans text-2xl font-bold text-[#1A1917]"
+                    className="font-sans text-2xl font-bold text-[#123B65]"
                   >
                     {previewResource.title}
                   </h3>
@@ -341,42 +341,42 @@ function ResourcesContent() {
                 <button
                   type="button"
                   onClick={() => setPreviewResource(null)}
-                  className="p-2 text-[#6E6A61] hover:text-[#1A1917] hover:bg-[#DCD7CB] rounded-none transition-colors"
+                  className="p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors"
                   aria-label="Đóng cửa sổ"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#E7E3DA] p-4 rounded-none border border-[rgba(26,25,23,0.16)] text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F4F7FB] p-4 rounded-xl border border-slate-200 text-xs">
                 <div>
-                  <span className="text-[#6E6A61] block mb-0.5">Định dạng</span>
-                  <strong className="text-[#1A1917] tabular-nums">{previewResource.fileType}</strong>
+                  <span className="text-slate-500 block mb-0.5">Định dạng</span>
+                  <strong className="text-[#123B65] tabular-nums">{previewResource.fileType}</strong>
                 </div>
                 <div>
-                  <span className="text-[#6E6A61] block mb-0.5">Phiên bản</span>
-                  <strong className="text-[#1A1917] tabular-nums">
+                  <span className="text-slate-500 block mb-0.5">Phiên bản</span>
+                  <strong className="text-[#123B65] tabular-nums">
                     {previewResource.version || "v1.0"}
                   </strong>
                 </div>
                 <div>
-                  <span className="text-[#6E6A61] block mb-0.5">Chủ đề / Chương</span>
-                  <strong className="text-[#1A1917]">{previewResource.chapter || "Chung"}</strong>
+                  <span className="text-slate-500 block mb-0.5">Chủ đề / Chương</span>
+                  <strong className="text-[#123B65]">{previewResource.chapter || "Chung"}</strong>
                 </div>
                 <div>
-                  <span className="text-[#6E6A61] block mb-0.5">Lượt tải</span>
-                  <strong className="text-[#1A1917]">{previewResource.downloadCount}</strong>
+                  <span className="text-slate-500 block mb-0.5">Lượt tải</span>
+                  <strong className="text-[#123B65]">{previewResource.downloadCount}</strong>
                 </div>
               </div>
 
               {previewResource.description && (
-                <div className="text-sm text-[#4A4741] leading-relaxed">
+                <div className="text-sm text-slate-600 leading-relaxed">
                   {previewResource.description}
                 </div>
               )}
 
               {canPreviewPdf(previewResource) && (
-                <div className="border border-[rgba(26,25,23,0.16)] rounded-none overflow-hidden bg-[#DCD7CB]/60">
+                <div className="border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
                   <iframe
                     src={previewResource.fileUrl}
                     title={previewResource.title}
@@ -385,11 +385,11 @@ function ResourcesContent() {
                 </div>
               )}
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-[rgba(26,25,23,0.16)]">
+              <div className="flex justify-end gap-3 pt-4 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setPreviewResource(null)}
-                  className="px-4 py-2.5 rounded-none border border-[rgba(26,25,23,0.24)] text-xs font-semibold text-[#4A4741] hover:bg-[#DCD7CB]/60 transition-colors"
+                  className="px-4 py-2.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
                 >
                   Đóng
                 </button>
@@ -399,7 +399,7 @@ function ResourcesContent() {
                   rel="noopener noreferrer"
                   download={previewResource.fileType !== "LINK"}
                   onClick={() => trackAndOpenResource(previewResource)}
-                  className="inline-flex items-center px-5 py-2.5 rounded-none text-xs font-semibold bg-[#1A1917] text-white hover:bg-[#4A4741] transition-colors"
+                  className="inline-flex items-center px-5 py-2.5 rounded-lg text-xs font-semibold bg-[#2F80ED] text-white hover:bg-[#206BC9] transition-colors"
                 >
                   <Download className="w-4 h-4 mr-1.5" />
                   {previewResource.fileType === "LINK" ? "Mở liên kết gốc" : "Tải tài liệu về máy"}
@@ -418,8 +418,8 @@ export default function ResourcesPage() {
     <Suspense
       fallback={
         <div className="min-h-screen py-24 text-center">
-          <div className="w-8 h-8 border-2 border-[#9B3418] border-t-transparent rounded-none animate-spin mx-auto mb-2" />
-          <p className="text-xs text-[#6E6A61]">Đang tải kho học liệu...</p>
+          <div className="w-8 h-8 border-2 border-[#2F80ED] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+          <p className="text-xs text-slate-500">Đang tải kho học liệu...</p>
         </div>
       }
     >
