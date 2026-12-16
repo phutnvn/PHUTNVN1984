@@ -1,5 +1,7 @@
+"use client";
+
 import Link from "next/link";
-import { GraduationCap, Mail, MapPin, Phone, ShieldCheck, Building2 } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 interface FooterProfileProps {
   workplace?: string | null;
@@ -10,6 +12,12 @@ interface FooterProfileProps {
 }
 
 export default function Footer({ profile }: { profile?: FooterProfileProps | null }) {
+  const pathname = usePathname();
+
+  if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
+    return null;
+  }
+
   const workplace = profile?.workplace || "Khoa Toán - Tin, Trường Đại học Khoa học";
   const address = profile?.address || "Phường Phan Đình Phùng, Thái Nguyên";
   const officeLocation = profile?.officeLocation || "Phòng 504, Khu nhà Hiệu bộ";
@@ -17,160 +25,107 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
   const phone = profile?.phone || "0975090666";
 
   return (
-    <footer className="bg-[#123B65] text-white pt-14 pb-8 border-t border-blue-900/40">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-          {/* Col 1: Bio / Brand */}
-          <div className="space-y-4">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-lg bg-[#2F80ED] flex items-center justify-center text-white shrink-0">
-                <GraduationCap className="w-6 h-6" />
-              </div>
-              <div>
-                <span className="text-lg font-bold tracking-tight text-white block">
-                  TRỊNH MINH PHÚ
-                </span>
-                <span className="text-xs text-blue-200">{workplace}</span>
-              </div>
-            </div>
-            <p className="text-sm text-blue-100/80 leading-relaxed">
-              Trang thông tin học thuật, tài liệu bài giảng và cổng nộp bài tập trực tuyến chính thức phục vụ sinh viên các học phần công nghệ thông tin.
+    <footer className="bg-[#E7E3DA] text-[#1A1917] border-t border-[rgba(26,25,23,0.16)] overflow-hidden">
+      {/* Close Section */}
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 pb-14 border-b border-[rgba(26,25,23,0.16)]">
+          <div className="space-y-4 max-w-2xl">
+            <p className="editorial-label text-[#9B3418]">
+              Cổng học thuật · {workplace}
             </p>
-            <div className="flex items-center space-x-3 text-xs text-blue-200">
-              <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>Cổng nộp bài đang mở cho học kỳ hiện tại</span>
-            </div>
+            <h2 className="editorial-serif text-[clamp(32px,4.5vw,60px)] leading-[1.02] text-[#1A1917]">
+              Trao đổi học thuật và <em className="editorial-italic">nộp bài</em> trực tuyến.
+            </h2>
+            <p className="editorial-body text-[#4A4741]">
+              {officeLocation} · {address} ·{" "}
+              <a
+                href={`mailto:${email}`}
+                className="text-[#1A1917] border-b border-[rgba(26,25,23,0.3)] hover:border-[#9B3418] transition-colors"
+              >
+                {email}
+              </a>{" "}
+              ·{" "}
+              <a
+                href={`tel:${phone}`}
+                className="text-[#1A1917] border-b border-[rgba(26,25,23,0.3)] hover:border-[#9B3418] transition-colors tabular-nums"
+              >
+                {phone}
+              </a>
+            </p>
           </div>
 
-          {/* Col 2: Liên kết nhanh */}
-          <div>
-            <h3 className="text-sm font-semibold tracking-wider uppercase text-blue-200 mb-4">
-              Điều hướng chính
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link href="/" className="text-blue-100 hover:text-white transition-colors">
-                  Trang chủ
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="text-blue-100 hover:text-white transition-colors">
-                  Giới thiệu & Quá trình công tác
-                </Link>
-              </li>
-              <li>
-                <Link href="/teaching" className="text-blue-100 hover:text-white transition-colors">
-                  Học phần & Đề cương
-                </Link>
-              </li>
-              <li>
-                <Link href="/resources" className="text-blue-100 hover:text-white transition-colors">
-                  Tài liệu & Học liệu số
-                </Link>
-              </li>
-              <li>
-                <Link href="/announcements" className="text-blue-100 hover:text-white transition-colors">
-                  Thông báo học tập
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="text-blue-100 hover:text-white transition-colors">
-                  Liên hệ giảng viên
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 3: Dành cho Sinh viên */}
-          <div>
-            <h3 className="text-sm font-semibold tracking-wider uppercase text-blue-200 mb-4">
-              Khu vực Sinh viên
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link
-                  href="/submissions?tab=submit"
-                  className="text-blue-100 hover:text-white transition-colors flex items-center"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2F80ED] mr-2"></span>
-                  Nộp bài tập trực tuyến
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/submissions?tab=lookup"
-                  className="text-blue-100 hover:text-white transition-colors flex items-center"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2F80ED] mr-2"></span>
-                  Tra cứu biên nhận nộp bài
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/resources?fileType=PDF"
-                  className="text-blue-100 hover:text-white transition-colors flex items-center"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2F80ED] mr-2"></span>
-                  Tải Slide bài giảng (PDF)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/teaching"
-                  className="text-blue-100 hover:text-white transition-colors flex items-center"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2F80ED] mr-2"></span>
-                  Đề cương chi tiết môn học
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 4: Thông tin Liên hệ */}
-          <div>
-            <h3 className="text-sm font-semibold tracking-wider uppercase text-blue-200 mb-4">
-              Thông tin liên hệ
-            </h3>
-            <div className="space-y-3 text-sm text-blue-100/90">
-              <div className="flex items-start">
-                <Building2 className="w-4 h-4 text-[#2F80ED] mr-2.5 mt-0.5 shrink-0" />
-                <span>{officeLocation}</span>
-              </div>
-              <div className="flex items-start">
-                <MapPin className="w-4 h-4 text-[#2F80ED] mr-2.5 mt-0.5 shrink-0" />
-                <span>{address}</span>
-              </div>
-              <div className="flex items-center">
-                <Mail className="w-4 h-4 text-[#2F80ED] mr-2.5 shrink-0" />
-                <a href={`mailto:${email}`} className="hover:text-white transition-colors">
-                  {email}
-                </a>
-              </div>
-              <div className="flex items-center">
-                <Phone className="w-4 h-4 text-[#2F80ED] mr-2.5 shrink-0" />
-                <a href={`tel:${phone}`} className="hover:text-white transition-colors">
-                  {phone}
-                </a>
-              </div>
-              <div className="pt-2">
-                <Link
-                  href="/admin"
-                  className="inline-flex items-center text-xs text-blue-200 hover:text-white bg-blue-900/40 px-3 py-1.5 rounded-md border border-blue-800/50 transition-colors"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5 mr-1.5" />
-                  Đăng nhập Quản trị Giảng viên
-                </Link>
-              </div>
-            </div>
+          {/* Two square buttons pushed to opposite edge */}
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              href="/submissions"
+              className="editorial-label px-6 py-3.5 rounded-none bg-[#1A1917] text-[#E7E3DA] hover:bg-[#4A4741] transition-colors whitespace-nowrap"
+            >
+              Nộp bài tập
+            </Link>
+            <Link
+              href="/contact"
+              className="editorial-label px-6 py-3.5 rounded-none border border-[#1A1917] text-[#1A1917] hover:border-[#9B3418] hover:text-[#9B3418] transition-colors whitespace-nowrap"
+            >
+              Liên hệ giảng viên
+            </Link>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-blue-900/50 flex flex-col sm:flex-row justify-between items-center text-xs text-blue-200/70 gap-4">
-          <p>&copy; {new Date().getFullYear()} TRINH MINH PHU. Bảo lưu mọi quyền học thuật.</p>
-          <p>
-            Thiết kế tối giản phục vụ giảng dạy đại học &bull; Bảo mật thông tin &amp; bài nộp sinh viên.
+        {/* Hairline Footer Strip */}
+        <div className="py-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[rgba(26,25,23,0.16)]">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link
+              href="/about"
+              className="editorial-label text-[#4A4741] hover:text-[#1A1917] border-b border-transparent hover:border-[#9B3418] transition-colors"
+            >
+              Giới thiệu
+            </Link>
+            <Link
+              href="/teaching"
+              className="editorial-label text-[#4A4741] hover:text-[#1A1917] border-b border-transparent hover:border-[#9B3418] transition-colors"
+            >
+              Giảng dạy
+            </Link>
+            <Link
+              href="/resources"
+              className="editorial-label text-[#4A4741] hover:text-[#1A1917] border-b border-transparent hover:border-[#9B3418] transition-colors"
+            >
+              Tài liệu
+            </Link>
+            <Link
+              href="/announcements"
+              className="editorial-label text-[#4A4741] hover:text-[#1A1917] border-b border-transparent hover:border-[#9B3418] transition-colors"
+            >
+              Thông báo
+            </Link>
+            <Link
+              href="/submissions?tab=lookup"
+              className="editorial-label text-[#4A4741] hover:text-[#1A1917] border-b border-transparent hover:border-[#9B3418] transition-colors"
+            >
+              Tra cứu biên nhận
+            </Link>
+            <Link
+              href="/admin"
+              className="editorial-label text-[#9B3418] hover:text-[#1A1917] border-b border-transparent hover:border-[#9B3418] transition-colors"
+            >
+              Cổng giảng viên
+            </Link>
+          </div>
+
+          <p className="editorial-label text-[#6E6A61]">
+            &copy; {new Date().getFullYear()} TRINH MINH PHU · BẢO LƯU MỌI QUYỀN HỌC THUẬT
           </p>
         </div>
+      </div>
+
+      {/* Full-Width Cropped Wordmark Bookending the Hero */}
+      <div
+        aria-hidden="true"
+        className="w-full overflow-hidden select-none leading-[0.82] text-center"
+      >
+        <p className="editorial-serif text-[clamp(64px,16.5vw,280px)] tracking-[-0.025em] text-[#1A1917] whitespace-nowrap translate-y-[0.17em]">
+          TRINH MINH PHU<span className="text-[#9B3418]">.</span>
+        </p>
       </div>
     </footer>
   );

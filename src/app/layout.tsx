@@ -1,12 +1,52 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import {
+  Instrument_Serif,
+  Newsreader,
+  Azeret_Mono,
+  JetBrains_Mono,
+  Inter,
+} from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { prisma } from "@/lib/prisma";
 
-const inter = Inter({ subsets: ["latin", "vietnamese"], variable: "--font-inter" });
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+const vnSerif = Newsreader({
+  subsets: ["vietnamese"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-vn-serif",
+  display: "swap",
+});
+
+const azeretMono = Azeret_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-azeret-mono",
+  display: "swap",
+});
+
+const vnMono = JetBrains_Mono({
+  subsets: ["vietnamese"],
+  weight: ["400", "500", "600"],
+  variable: "--font-vn-mono",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const viewport = {
   width: "device-width",
@@ -46,8 +86,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/lecturer-portrait.jpg",
-        width: 1080,
-        height: 810,
+        width: 1024,
+        height: 796,
         alt: "ThS. Trịnh Minh Phú — Giảng viên Khoa Toán - Tin",
       },
     ],
@@ -95,12 +135,20 @@ export default async function RootLayout({
     },
   };
 
+  const fontVars = [
+    instrumentSerif.variable,
+    vnSerif.variable,
+    azeretMono.variable,
+    vnMono.variable,
+    inter.variable,
+  ].join(" ");
+
   return (
-    <html lang="vi" className={inter.variable}>
-      <body className="min-h-screen flex flex-col bg-white font-sans text-[#1d2939] antialiased selection:bg-[#2F80ED] selection:text-white">
+    <html lang="vi" className={fontVars}>
+      <body className="min-h-screen flex flex-col bg-[#E7E3DA] text-[#1A1917] selection:bg-[#1A1917] selection:text-[#E7E3DA]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#123B65] focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#1A1917] focus:text-[#E7E3DA] editorial-label"
         >
           Chuyển đến nội dung chính
         </a>

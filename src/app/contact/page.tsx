@@ -2,14 +2,6 @@ import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { safeJsonParse } from "@/lib/utils";
 import ContactForm from "@/components/ContactForm";
-import {
-  ArrowUpRight,
-  Building2,
-  Clock,
-  Mail,
-  MapPin,
-  Phone,
-} from "lucide-react";
 
 export const revalidate = 0;
 
@@ -44,105 +36,82 @@ export default async function ContactPage() {
   });
 
   return (
-    <div className="bg-[#F4F7FB] min-h-screen pb-24">
-      {/* Direct Editorial Page Header */}
-      <section className="bg-white border-b border-[#E4E7EC] py-14 sm:py-16">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <h1 className="font-sans text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium text-[#123B65] leading-[1.08] tracking-[-0.03em]">
-            Thông tin liên hệ
+    <div className="bg-[#E7E3DA] min-h-screen pt-[60px] pb-24 text-[#1A1917]">
+      {/* Header */}
+      <section className="bg-[#DCD7CB] border-b border-[rgba(26,25,23,0.16)] py-14 sm:py-20">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 space-y-4">
+          <p className="editorial-label text-[#9B3418]">05 · LIÊN HỆ HỌC THUẬT</p>
+          <h1 className="editorial-serif text-[clamp(36px,5vw,68px)] leading-[1.02] text-[#1A1917]">
+            Thông tin <em className="editorial-italic">liên hệ</em>.
           </h1>
-          <p className="text-base leading-relaxed text-[#344054] mt-4 max-w-[62ch]">
+          <p className="editorial-body text-[#4A4741] max-w-[58ch]">
             Kênh liên lạc chính thức dành cho sinh viên, đồng nghiệp và đối tác nghiên cứu trao đổi học thuật với ThS. Trịnh Minh Phú.
           </p>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Column: Contact Details */}
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 pt-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+          {/* Left: Hairline-ruled contact ledger */}
           <div className="lg:col-span-5 space-y-8">
-            <div className="space-y-2 pb-5 border-b border-[#E4E7EC]">
-              <h2 className="text-xl sm:text-2xl tracking-tight font-medium text-[#123B65]">
-                Văn phòng và lịch tiếp sinh viên
-              </h2>
-            </div>
+            <h2 className="editorial-serif text-[clamp(24px,2.5vw,32px)] text-[#1A1917] pb-4 border-b border-[rgba(26,25,23,0.16)]">
+              Văn phòng &amp; lịch tiếp sinh viên
+            </h2>
 
-            <dl className="space-y-6 text-base leading-relaxed">
-              <div className="flex items-start gap-3.5">
-                <Building2 className="w-5 h-5 text-[#2F80ED] mt-0.5 shrink-0" />
-                <div>
-                  <dt className="text-sm text-[#344054]">Đơn vị công tác</dt>
-                  <dd className="font-semibold text-[#123B65] mt-0.5">{workplace}</dd>
-                </div>
+            <dl className="divide-y divide-[rgba(26,25,23,0.16)] border-b border-[rgba(26,25,23,0.16)]">
+              <div className="py-4 space-y-1">
+                <dt className="editorial-label text-[#9B3418]">ĐƠN VỊ CÔNG TÁC</dt>
+                <dd className="editorial-body text-[#1A1917]">{workplace}</dd>
               </div>
-
-              <div className="flex items-start gap-3.5">
-                <MapPin className="w-5 h-5 text-[#2F80ED] mt-0.5 shrink-0" />
-                <div>
-                  <dt className="text-sm text-[#344054]">Địa chỉ và văn phòng</dt>
-                  <dd className="font-semibold text-[#123B65] mt-0.5">
-                    {officeLocation}, {address}
-                  </dd>
-                </div>
+              <div className="py-4 space-y-1">
+                <dt className="editorial-label text-[#9B3418]">VĂN PHÒNG &amp; ĐỊA CHỈ</dt>
+                <dd className="editorial-body text-[#1A1917]">
+                  {officeLocation} · {address}
+                </dd>
               </div>
-
-              <div className="flex items-start gap-3.5">
-                <Mail className="w-5 h-5 text-[#2F80ED] mt-0.5 shrink-0" />
-                <div>
-                  <dt className="text-sm text-[#344054]">Email công vụ</dt>
-                  <dd className="mt-0.5">
-                    <a
-                      href={`mailto:${email}`}
-                      className="font-semibold text-[#2F80ED] hover:text-[#123B65] transition-colors duration-200"
-                    >
-                      {email}
-                    </a>
-                  </dd>
-                </div>
+              <div className="py-4 space-y-1">
+                <dt className="editorial-label text-[#9B3418]">EMAIL CÔNG VỤ</dt>
+                <dd className="editorial-body">
+                  <a
+                    href={`mailto:${email}`}
+                    className="text-[#1A1917] border-b border-[#9B3418] hover:text-[#9B3418] transition-colors"
+                  >
+                    {email}
+                  </a>
+                </dd>
               </div>
-
-              <div className="flex items-start gap-3.5">
-                <Phone className="w-5 h-5 text-[#2F80ED] mt-0.5 shrink-0" />
-                <div>
-                  <dt className="text-sm text-[#344054]">Điện thoại liên hệ</dt>
-                  <dd className="mt-0.5">
-                    <a
-                      href={`tel:${phone}`}
-                      className="font-semibold text-[#123B65] hover:text-[#2F80ED] transition-colors duration-200 tabular-nums"
-                    >
-                      {phone}
-                    </a>
-                  </dd>
-                </div>
+              <div className="py-4 space-y-1">
+                <dt className="editorial-label text-[#9B3418]">ĐIỆN THOẠI</dt>
+                <dd className="editorial-body tabular-nums">
+                  <a
+                    href={`tel:${phone}`}
+                    className="text-[#1A1917] border-b border-transparent hover:border-[#9B3418] transition-colors"
+                  >
+                    {phone}
+                  </a>
+                </dd>
               </div>
-
-              <div className="flex items-start gap-3.5">
-                <Clock className="w-5 h-5 text-[#2F80ED] mt-0.5 shrink-0" />
-                <div>
-                  <dt className="text-sm text-[#344054]">Lịch tiếp sinh viên</dt>
-                  <dd className="font-semibold text-[#123B65] mt-0.5 tabular-nums">
-                    Chiều Thứ 3 và Thứ 5 (14:00 đến 16:30)
-                  </dd>
-                </div>
+              <div className="py-4 space-y-1">
+                <dt className="editorial-label text-[#9B3418]">LỊCH TIẾP SINH VIÊN</dt>
+                <dd className="editorial-body text-[#1A1917] tabular-nums">
+                  Chiều Thứ 3 &amp; Thứ 5 (14:00 – 16:30)
+                </dd>
               </div>
             </dl>
 
             {socialLinks.length > 0 && (
-              <div className="pt-6 border-t border-[#E4E7EC]">
-                <h3 className="text-sm font-semibold text-[#123B65] mb-3">
-                  Hồ sơ học thuật và mạng lưới
-                </h3>
-                <div className="flex flex-wrap gap-x-6 gap-y-2.5">
+              <div className="space-y-3 pt-2">
+                <p className="editorial-label text-[#6E6A61]">HỒ SƠ HỌC THUẬT</p>
+                <div className="flex flex-wrap gap-x-6 gap-y-2">
                   {socialLinks.map((link, i) => (
                     <a
                       key={i}
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm font-semibold text-[#123B65] hover:text-[#2F80ED] transition-colors duration-200"
+                      className="editorial-label text-[#1A1917] border-b border-[#9B3418] hover:text-[#9B3418] transition-colors"
                     >
-                      <span>{link.platform}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#2F80ED]" />
+                      {link.platform} &nearr;
                     </a>
                   ))}
                 </div>
@@ -150,7 +119,7 @@ export default async function ContactPage() {
             )}
           </div>
 
-          {/* Right Column: Contact Form */}
+          {/* Right: Editorial Contact Form */}
           <ContactForm />
         </div>
       </div>

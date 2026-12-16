@@ -9,18 +9,44 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        studio: {
+          ground: "#E7E3DA",
+          secondary: "#DCD7CB",
+          ink: "#1A1917",
+          ink2: "#4A4741",
+          muted: "#6E6A61",
+          pigment: "#9B3418",
+        },
         brand: {
-          dark: "#123B65",      // Xanh dương đậm chủ đạo
+          dark: "#123B65",
           primary: "#123B65",
-          accent: "#2F80ED",    // Xanh dương sáng điểm nhấn
-          surface: "#F4F7FB",   // Xám nhạt nền các khu vực nội dung
-          muted: "#344054",     // Xám đậm màu chữ phụ
+          accent: "#2F80ED",
+          surface: "#F4F7FB",
+          muted: "#344054",
           border: "#E4E7EC",
           card: "#FFFFFF",
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "Inter", "Roboto", "system-ui", "sans-serif"],
+        serif: [
+          "var(--font-instrument-serif)",
+          "var(--font-vn-serif)",
+          "Georgia",
+          "serif",
+        ],
+        mono: [
+          "var(--font-azeret-mono)",
+          "var(--font-vn-mono)",
+          "ui-monospace",
+          "SFMono-Regular",
+          "monospace",
+        ],
+        sans: [
+          "var(--font-inter)",
+          "Inter",
+          "system-ui",
+          "sans-serif",
+        ],
       },
     },
   },
