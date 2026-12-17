@@ -274,7 +274,7 @@ export default function AdminSubmissionsPage() {
       {/* Page Title & Bulk Actions Bar */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-slate-200">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#2F80ED]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#1D63C9]">
             Thu bài &amp; Chấm điểm
           </p>
           <h1 className="font-sans text-3xl font-bold text-[#123B65] mt-1">
@@ -378,7 +378,7 @@ export default function AdminSubmissionsPage() {
             <button
               type="button"
               onClick={() => fetchSubmissions(page)}
-              className="text-[#2F80ED] hover:text-[#123B65] inline-flex items-center font-semibold transition-colors"
+              className="text-[#1D63C9] hover:text-[#123B65] inline-flex items-center font-semibold transition-colors"
             >
               <RefreshCw className="w-3.5 h-3.5 mr-1" />
               Làm mới danh sách
@@ -463,7 +463,7 @@ export default function AdminSubmissionsPage() {
                         submissions.length > 0 && selectedIds.length === submissions.length
                       }
                       onChange={handleSelectAll}
-                      className="rounded border-slate-300 text-[#2F80ED] focus:ring-[#2F80ED]"
+                      className="rounded border-slate-300 text-[#1D63C9] focus:ring-[#2F80ED]"
                     />
                   </th>
                   <th className="py-3.5 px-3">Mã Biên Nhận</th>
@@ -493,7 +493,7 @@ export default function AdminSubmissionsPage() {
                           aria-label={`Chọn bài nộp ${sub.receiptCode}`}
                           checked={isSelected}
                           onChange={() => handleSelectOne(sub.id)}
-                          className="rounded border-slate-300 text-[#2F80ED] focus:ring-[#2F80ED]"
+                          className="rounded border-slate-300 text-[#1D63C9] focus:ring-[#2F80ED]"
                         />
                       </td>
 
@@ -532,7 +532,7 @@ export default function AdminSubmissionsPage() {
                       <td className="py-3.5 px-3">
                         <a
                           href={`/api/submissions/${sub.id}/download`}
-                          className="font-medium text-[#2F80ED] hover:text-[#123B65] hover:underline flex items-center truncate max-w-[160px]"
+                          className="font-medium text-[#1D63C9] hover:text-[#123B65] hover:underline flex items-center truncate max-w-[160px]"
                           title="Tải tệp này"
                         >
                           <Download className="w-3 h-3 mr-1 shrink-0" />
@@ -588,7 +588,7 @@ export default function AdminSubmissionsPage() {
                         <button
                           type="button"
                           onClick={() => openGradingModal(sub)}
-                          className="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#2F80ED] text-white hover:bg-[#206BC9] transition-colors"
+                          className="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#1D63C9] text-white hover:bg-[#174FA3] transition-colors"
                           title="Chấm điểm và nhận xét"
                         >
                           <Edit className="w-3 h-3 mr-1" />
@@ -695,7 +695,7 @@ export default function AdminSubmissionsPage() {
                 <span className="text-slate-500">Tệp bài làm:</span>
                 <a
                   href={`/api/submissions/${activeGradingSub.id}/download`}
-                  className="text-[#2F80ED] hover:underline font-semibold flex items-center"
+                  className="text-[#1D63C9] hover:underline font-semibold flex items-center"
                 >
                   <Download className="w-3 h-3 mr-1" />
                   {activeGradingSub.fileOriginalName}
@@ -789,7 +789,7 @@ export default function AdminSubmissionsPage() {
                 <button
                   type="submit"
                   disabled={gradingSaving}
-                  className="w-1/2 py-2.5 px-4 rounded-lg bg-[#2F80ED] text-xs font-semibold text-white hover:bg-[#206BC9] disabled:bg-slate-400 transition-colors"
+                  className="w-1/2 py-2.5 px-4 rounded-lg bg-[#1D63C9] text-xs font-semibold text-white hover:bg-[#174FA3] disabled:bg-slate-400 transition-colors"
                 >
                   {gradingSaving ? "Đang lưu..." : "Lưu Điểm & Phản Hồi"}
                 </button>

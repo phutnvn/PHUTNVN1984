@@ -80,7 +80,7 @@ export default function AdminLoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@tnus.edu.vn"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#64748B] focus:border-[#2F80ED] bg-[#F4F7FB]"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#526071] focus:border-[#2F80ED] bg-[#F4F7FB]"
                   required
                 />
               </div>
@@ -102,7 +102,7 @@ export default function AdminLoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Nhập mật khẩu..."
-                  className="w-full pl-10 pr-11 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#64748B] focus:border-[#2F80ED] bg-[#F4F7FB]"
+                  className="w-full pl-10 pr-11 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#526071] focus:border-[#2F80ED] bg-[#F4F7FB]"
                   required
                 />
                 <button
@@ -123,7 +123,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 px-4 rounded-lg text-sm font-semibold text-white bg-[#2F80ED] hover:bg-[#206BC9] disabled:bg-slate-400 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
+              className="w-full py-3 px-4 rounded-lg text-sm font-semibold text-white bg-[#1D63C9] hover:bg-[#174FA3] disabled:bg-slate-400 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
             >
               <span>{loading ? "Đang xác thực..." : "Đăng nhập cổng quản trị"}</span>
             </button>

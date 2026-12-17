@@ -140,7 +140,7 @@ export default function AdminResourcesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#2F80ED]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#1D63C9]">
             Kho học liệu số
           </p>
           <h1 className="font-sans text-3xl font-bold text-[#123B65] mt-1">
@@ -154,7 +154,7 @@ export default function AdminResourcesPage() {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#2F80ED] text-white hover:bg-[#206BC9] transition-colors duration-200 shrink-0"
+          className="inline-flex items-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#1D63C9] text-white hover:bg-[#174FA3] transition-colors duration-200 shrink-0"
         >
           <Plus className="w-4 h-4 mr-1.5" />
           Thêm tài liệu mới
@@ -247,7 +247,7 @@ export default function AdminResourcesPage() {
                         href={r.fileUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center p-2 text-slate-600 hover:text-[#2F80ED] hover:bg-blue-50 rounded-lg transition-colors"
+                        className="inline-flex items-center p-2 text-slate-600 hover:text-[#1D63C9] hover:bg-blue-50 rounded-lg transition-colors"
                         title="Mở liên kết"
                         aria-label={`Mở ${r.title}`}
                       >
@@ -256,7 +256,7 @@ export default function AdminResourcesPage() {
                       <button
                         type="button"
                         onClick={() => openEditModal(r)}
-                        className="p-2 text-slate-600 hover:text-[#2F80ED] hover:bg-blue-50 rounded-lg transition-colors"
+                        className="p-2 text-slate-600 hover:text-[#1D63C9] hover:bg-blue-50 rounded-lg transition-colors"
                         title="Chỉnh sửa"
                         aria-label={`Chỉnh sửa ${r.title}`}
                       >
@@ -416,7 +416,7 @@ export default function AdminResourcesPage() {
                   id="restricted-check"
                   checked={isRestricted}
                   onChange={(e) => setIsRestricted(e.target.checked)}
-                  className="rounded border-slate-300 text-[#2F80ED] focus:ring-[#2F80ED]"
+                  className="rounded border-slate-300 text-[#1D63C9] focus:ring-[#2F80ED]"
                 />
                 <label htmlFor="restricted-check" className="text-xs font-semibold text-[#123B65]">
                   Chỉ dành cho sinh viên nội bộ của học phần (Có gắn nhãn Nội bộ)
@@ -434,7 +434,7 @@ export default function AdminResourcesPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="w-1/2 py-2.5 px-4 rounded-lg bg-[#2F80ED] text-xs font-semibold text-white hover:bg-[#206BC9] disabled:bg-slate-400 transition-colors"
+                  className="w-1/2 py-2.5 px-4 rounded-lg bg-[#1D63C9] text-xs font-semibold text-white hover:bg-[#174FA3] disabled:bg-slate-400 transition-colors"
                 >
                   {saving ? "Đang lưu..." : "Lưu Tài Liệu"}
                 </button>

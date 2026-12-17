@@ -136,7 +136,7 @@ export default function AdminProfilePage() {
   return (
     <div className="space-y-6 max-w-5xl">
       <div className="pb-5 border-b border-slate-200">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#2F80ED]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#1D63C9]">
           Lý lịch học thuật
         </p>
         <h1 className="font-sans text-3xl font-bold text-[#123B65] mt-1">
@@ -294,7 +294,7 @@ export default function AdminProfilePage() {
                   { degree: "", institution: "", period: "", description: "" },
                 ])
               }
-              className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#2F80ED] text-xs font-semibold hover:bg-blue-100 transition-colors"
+              className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#1D63C9] text-xs font-semibold hover:bg-blue-100 transition-colors"
             >
               <Plus className="w-3.5 h-3.5 mr-1" /> Thêm mục
             </button>
@@ -377,7 +377,7 @@ export default function AdminProfilePage() {
                   { role: "", organization: "", period: "", description: "" },
                 ])
               }
-              className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#2F80ED] text-xs font-semibold hover:bg-blue-100 transition-colors"
+              className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#1D63C9] text-xs font-semibold hover:bg-blue-100 transition-colors"
             >
               <Plus className="w-3.5 h-3.5 mr-1" /> Thêm mục
             </button>
@@ -456,7 +456,7 @@ export default function AdminProfilePage() {
               <button
                 type="button"
                 onClick={() => setResearch([...research, { topic: "", description: "" }])}
-                className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#2F80ED] text-xs font-semibold hover:bg-blue-100 transition-colors"
+                className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#1D63C9] text-xs font-semibold hover:bg-blue-100 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5 mr-1" /> Thêm lĩnh vực
               </button>
@@ -509,7 +509,7 @@ export default function AdminProfilePage() {
                 onClick={() =>
                   setActivities([...activities, { title: "", year: "", description: "" }])
                 }
-                className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#2F80ED] text-xs font-semibold hover:bg-blue-100 transition-colors"
+                className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#1D63C9] text-xs font-semibold hover:bg-blue-100 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5 mr-1" /> Thêm hoạt động
               </button>
@@ -571,7 +571,7 @@ export default function AdminProfilePage() {
               <button
                 type="button"
                 onClick={() => setSocialLinks([...socialLinks, { platform: "", url: "" }])}
-                className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#2F80ED] text-xs font-semibold hover:bg-blue-100 transition-colors"
+                className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-50 text-[#1D63C9] text-xs font-semibold hover:bg-blue-100 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5 mr-1" /> Thêm liên kết
               </button>
@@ -617,7 +617,7 @@ export default function AdminProfilePage() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center px-7 py-3 rounded-lg text-sm font-semibold bg-[#2F80ED] text-white hover:bg-[#206BC9] disabled:bg-slate-400 transition-colors"
+            className="inline-flex items-center px-7 py-3 rounded-lg text-sm font-semibold bg-[#1D63C9] text-white hover:bg-[#174FA3] disabled:bg-slate-400 transition-colors"
           >
             <Save className="w-4 h-4 mr-2" />
             <span>{saving ? "Đang lưu..." : "Lưu Toàn Bộ Hồ Sơ"}</span>

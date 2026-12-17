@@ -72,7 +72,7 @@ export default async function TeachingPage() {
                   <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#E4E7EC] pb-6">
                     <div className="space-y-2">
                       <p className="text-sm text-[#344054] tabular-nums">
-                        <span className="font-semibold text-[#2F80ED]">{course.code}</span>
+                        <span className="font-semibold text-[#1D63C9]">{course.code}</span>
                         <span>
                           {" · "}
                           {course.semester}, {course.academicYear}
@@ -86,7 +86,7 @@ export default async function TeachingPage() {
                         )}
                       </p>
                       <Link href={`/teaching/${encodeURIComponent(course.code)}`}>
-                        <h2 className="text-xl sm:text-2xl tracking-tight font-medium text-[#123B65] hover:text-[#2F80ED] transition-colors duration-200">
+                        <h2 className="text-xl sm:text-2xl tracking-tight font-medium text-[#123B65] hover:text-[#1D63C9] transition-colors duration-200">
                           {course.name}
                         </h2>
                       </Link>
@@ -95,7 +95,7 @@ export default async function TeachingPage() {
                     <div className="flex flex-wrap items-center gap-5 shrink-0">
                       <Link
                         href={`/teaching/${encodeURIComponent(course.code)}`}
-                        className="text-sm font-semibold text-[#123B65] hover:text-[#2F80ED] inline-flex items-center gap-1.5 transition-colors duration-200"
+                        className="text-sm font-semibold text-[#123B65] hover:text-[#1D63C9] inline-flex items-center gap-1.5 transition-colors duration-200"
                       >
                         <span>Chi tiết đề cương</span>
                         <ArrowRight className="w-4 h-4" />
@@ -108,7 +108,7 @@ export default async function TeachingPage() {
                       </Link>
                       <Link
                         href={`/submissions?courseId=${course.id}&tab=submit`}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#2F80ED] text-white hover:bg-[#206BC9] transition-colors duration-200"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#1D63C9] text-white hover:bg-[#174FA3] transition-colors duration-200"
                       >
                         <UploadCloud className="w-4 h-4" />
                         <span>Nộp bài tập</span>
@@ -150,7 +150,7 @@ export default async function TeachingPage() {
                               .filter(Boolean)
                               .map((obj, i) => (
                                 <li key={i} className="flex items-start gap-2.5">
-                                  <CheckCircle className="w-4 h-4 text-[#2F80ED] shrink-0 mt-1" aria-hidden="true" />
+                                  <CheckCircle className="w-4 h-4 text-[#1D63C9] shrink-0 mt-1" aria-hidden="true" />
                                   <span>{obj}</span>
                                 </li>
                               ))}
@@ -199,7 +199,7 @@ export default async function TeachingPage() {
                                           ? "text-[#344054]"
                                           : assign.status === "CLOSING_SOON"
                                           ? "text-[#B45309]"
-                                          : "text-[#2F80ED]"
+                                          : "text-[#1D63C9]"
                                       }`}
                                     >
                                       {isClosed
@@ -222,7 +222,7 @@ export default async function TeachingPage() {
                                   {!isClosed && (
                                     <Link
                                       href={`/submissions?assignmentId=${assign.id}&tab=submit`}
-                                      className="inline-flex items-center gap-1 text-sm font-semibold text-[#2F80ED] hover:text-[#123B65] transition-colors duration-200"
+                                      className="inline-flex items-center gap-1 text-sm font-semibold text-[#1D63C9] hover:text-[#123B65] transition-colors duration-200"
                                     >
                                       <span>Nộp bài tập này</span>
                                       <ArrowRight className="w-3.5 h-3.5" />
@@ -243,7 +243,7 @@ export default async function TeachingPage() {
                             </h3>
                             <Link
                               href={`/resources?courseId=${course.id}`}
-                              className="text-sm font-semibold text-[#2F80ED] hover:text-[#123B65] transition-colors duration-200"
+                              className="text-sm font-semibold text-[#1D63C9] hover:text-[#123B65] transition-colors duration-200"
                             >
                               Tất cả
                             </Link>
@@ -262,7 +262,7 @@ export default async function TeachingPage() {
                                   href={res.fileUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-[#344054] hover:text-[#2F80ED] p-1.5 rounded-lg transition-colors duration-200 shrink-0"
+                                  className="text-[#344054] hover:text-[#1D63C9] p-1.5 rounded-lg transition-colors duration-200 shrink-0"
                                   title="Tải xuống tài liệu"
                                   aria-label={`Tải xuống ${res.title}`}
                                 >

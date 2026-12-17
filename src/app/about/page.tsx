@@ -80,7 +80,7 @@ export default async function AboutPage() {
                 <h2 className="text-xl sm:text-2xl tracking-tight font-medium text-[#123B65]">
                   {profile?.fullName || "ThS. Trịnh Minh Phú"}
                 </h2>
-                <p className="text-base leading-relaxed font-medium text-[#2F80ED]">
+                <p className="text-base leading-relaxed font-medium text-[#1D63C9]">
                   {profile?.title || "Giảng viên Công nghệ Thông tin"}
                 </p>
                 <p className="text-sm text-[#344054]">
@@ -96,27 +96,27 @@ export default async function AboutPage() {
               {/* Contact Ledger */}
               <dl className="pt-6 border-t border-[#E4E7EC] grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 text-sm">
                 <div className="flex items-start gap-2.5 text-[#1D2939]">
-                  <Building2 className="w-4 h-4 text-[#2F80ED] mt-0.5 shrink-0" />
+                  <Building2 className="w-4 h-4 text-[#1D63C9] mt-0.5 shrink-0" />
                   <span>{profile?.officeLocation || "Phòng 504, Khu nhà Hiệu bộ"}</span>
                 </div>
                 <div className="flex items-start gap-2.5 text-[#1D2939]">
-                  <MapPin className="w-4 h-4 text-[#2F80ED] mt-0.5 shrink-0" />
+                  <MapPin className="w-4 h-4 text-[#1D63C9] mt-0.5 shrink-0" />
                   <span>{profile?.address || "Phường Phan Đình Phùng, Thái Nguyên"}</span>
                 </div>
                 <div className="flex items-center gap-2.5 text-[#1D2939]">
-                  <Mail className="w-4 h-4 text-[#2F80ED] shrink-0" />
+                  <Mail className="w-4 h-4 text-[#1D63C9] shrink-0" />
                   <a
                     href={`mailto:${profile?.email || "phutm@tnus.edu.vn"}`}
-                    className="hover:text-[#2F80ED] transition-colors duration-200 truncate"
+                    className="hover:text-[#1D63C9] transition-colors duration-200 truncate"
                   >
                     {profile?.email || "phutm@tnus.edu.vn"}
                   </a>
                 </div>
                 <div className="flex items-center gap-2.5 text-[#1D2939]">
-                  <Phone className="w-4 h-4 text-[#2F80ED] shrink-0" />
+                  <Phone className="w-4 h-4 text-[#1D63C9] shrink-0" />
                   <a
                     href={`tel:${profile?.phone || "0975090666"}`}
-                    className="hover:text-[#2F80ED] transition-colors duration-200 tabular-nums"
+                    className="hover:text-[#1D63C9] transition-colors duration-200 tabular-nums"
                   >
                     {profile?.phone || "0975090666"}
                   </a>
@@ -132,10 +132,10 @@ export default async function AboutPage() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm font-semibold text-[#123B65] hover:text-[#2F80ED] transition-colors duration-200"
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-[#123B65] hover:text-[#1D63C9] transition-colors duration-200"
                     >
                       <span>{link.platform}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#2F80ED]" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#1D63C9]" />
                     </a>
                   ))}
                 </div>
@@ -159,10 +159,10 @@ export default async function AboutPage() {
                   education.map((edu: any, index: number) => (
                     <div key={index} className="relative space-y-1.5">
                       <span
-                        className="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#2F80ED]"
+                        className="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#1D63C9]"
                         aria-hidden="true"
                       />
-                      <p className="text-sm font-semibold text-[#2F80ED] tabular-nums">
+                      <p className="text-sm font-semibold text-[#1D63C9] tabular-nums">
                         {edu.period}
                       </p>
                       <h3 className="text-base leading-relaxed font-semibold text-[#123B65]">
@@ -249,7 +249,7 @@ export default async function AboutPage() {
             <div className="lg:col-span-8 divide-y divide-[#E4E7EC] border-t border-b border-[#E4E7EC]">
               {activities.map((act: any, index: number) => (
                 <div key={index} className="py-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-baseline">
-                  <span className="sm:col-span-2 text-sm font-semibold text-[#2F80ED] tabular-nums">
+                  <span className="sm:col-span-2 text-sm font-semibold text-[#1D63C9] tabular-nums">
                     {act.year}
                   </span>
                   <div className="sm:col-span-10 space-y-1.5">
@@ -275,7 +275,7 @@ export default async function AboutPage() {
             </div>
             <Link
               href="/submissions"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm font-semibold bg-[#2F80ED] hover:bg-[#206BC9] text-white transition-colors duration-200 shrink-0"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm font-semibold bg-[#1D63C9] hover:bg-[#174FA3] text-white transition-colors duration-200 shrink-0"
             >
               <UploadCloud className="w-4 h-4" />
               <span>Nộp bài tập ngay</span>

@@ -51,13 +51,13 @@ export default function Navbar() {
           {/* Logo / Brand Name */}
           <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
             <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#123B65] flex items-center justify-center text-white shadow-sm transition-transform group-hover:scale-105 shrink-0">
-              <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-[#2F80ED]" aria-hidden="true" />
+              <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-[#1D63C9]" aria-hidden="true" />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="text-base sm:text-xl font-bold tracking-tight text-[#123B65] group-hover:text-[#2F80ED] transition-colors truncate">
+              <span className="text-base sm:text-xl font-bold tracking-tight text-[#123B65] group-hover:text-[#1D63C9] transition-colors truncate">
                 TRINH MINH PHU
               </span>
-              <span className="text-[11px] font-medium text-[#344054] tracking-wide truncate">
+              <span className="text-xs font-medium text-[#344054] tracking-wide truncate">
                 Khoa Toán - Tin • ĐH Khoa học
               </span>
             </div>
@@ -80,7 +80,7 @@ export default function Navbar() {
                     className={`ml-2 inline-flex items-center px-4 py-2 rounded-lg text-sm font-semibold transition-all shadow-sm whitespace-nowrap ${
                       isActive
                         ? "bg-[#123B65] text-white shadow-md ring-2 ring-[#2F80ED]/30"
-                        : "bg-[#2F80ED] hover:bg-[#206bc9] text-white"
+                        : "bg-[#1D63C9] hover:bg-[#174FA3] text-white"
                     }`}
                   >
                     <UploadCloud className="w-4 h-4 mr-1.5" aria-hidden="true" />
@@ -122,7 +122,7 @@ export default function Navbar() {
           <div className="flex items-center xl:hidden gap-2 shrink-0">
             <Link
               href="/submissions"
-              className="inline-flex items-center justify-center px-3 py-2 min-h-[40px] rounded-lg text-xs font-semibold bg-[#2F80ED] hover:bg-[#206bc9] text-white whitespace-nowrap shrink-0 shadow-sm transition-colors"
+              className="inline-flex items-center justify-center px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-semibold bg-[#1D63C9] hover:bg-[#174FA3] active:scale-[0.98] text-white whitespace-nowrap shrink-0 shadow-sm transition-all"
             >
               <UploadCloud className="w-3.5 h-3.5 mr-1.5 shrink-0" aria-hidden="true" />
               Nộp bài
@@ -172,7 +172,7 @@ export default function Navbar() {
                 >
                   <Icon
                     className={`w-5 h-5 mr-3 shrink-0 ${
-                      isActive ? "text-white" : "text-[#2F80ED]"
+                      isActive ? "text-white" : "text-[#1D63C9]"
                     }`}
                     aria-hidden="true"
                   />

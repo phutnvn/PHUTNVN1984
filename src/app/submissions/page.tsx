@@ -335,7 +335,7 @@ function SubmissionsContent() {
               onClick={() => setActiveTab("submit")}
               className={`inline-flex items-center justify-center w-full sm:w-auto px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors duration-200 ${
                 activeTab === "submit"
-                  ? "bg-[#2F80ED] text-white shadow-sm"
+                  ? "bg-[#1D63C9] text-white shadow-sm"
                   : "text-[#344054] hover:text-[#123B65] hover:bg-white"
               }`}
             >
@@ -483,7 +483,7 @@ function SubmissionsContent() {
                             </div>
                           )}
                           <div className="flex items-center gap-2">
-                            <Clock className="w-3.5 h-3.5 text-[#2F80ED] shrink-0" />
+                            <Clock className="w-3.5 h-3.5 text-[#1D63C9] shrink-0" />
                             <span>
                               Hạn nộp:{" "}
                               <strong className="text-[#123B65]">
@@ -492,7 +492,7 @@ function SubmissionsContent() {
                             </span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Info className="w-3.5 h-3.5 text-[#2F80ED] shrink-0" />
+                            <Info className="w-3.5 h-3.5 text-[#1D63C9] shrink-0" />
                             <span>
                               Định dạng:{" "}
                               <strong className="tabular-nums text-[#123B65]">
@@ -526,7 +526,7 @@ function SubmissionsContent() {
                               setSelectedAssignmentId(assign.id);
                               setActiveTab("submit");
                             }}
-                            className="flex-1 inline-flex items-center justify-center py-2.5 px-4 rounded-lg text-xs font-semibold text-white bg-[#2F80ED] hover:bg-[#206BC9] transition-colors duration-200"
+                            className="flex-1 inline-flex items-center justify-center py-2.5 px-4 rounded-lg text-xs font-semibold text-white bg-[#1D63C9] hover:bg-[#174FA3] transition-colors duration-200"
                           >
                             <UploadCloud className="w-4 h-4 mr-1.5" />
                             Nộp bài ngay
@@ -720,11 +720,11 @@ function SubmissionsContent() {
                       htmlFor="submission-file"
                       className="cursor-pointer flex flex-col items-center justify-center space-y-2.5"
                     >
-                      <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 text-[#2F80ED] flex items-center justify-center shadow-xs">
+                      <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 text-[#1D63C9] flex items-center justify-center shadow-xs">
                         <UploadCloud className="w-6 h-6" />
                       </div>
                       <div>
-                        <span className="text-sm font-semibold text-[#123B65] hover:text-[#2F80ED] transition-colors">
+                        <span className="text-sm font-semibold text-[#123B65] hover:text-[#1D63C9] transition-colors">
                           Nhấn để chọn tệp từ thiết bị
                         </span>
                         <p className="text-xs text-slate-500 mt-1">
@@ -784,7 +784,7 @@ function SubmissionsContent() {
                     </div>
                     <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
                       <div
-                        className="bg-[#2F80ED] h-2 transition-colors duration-300"
+                        className="bg-[#1D63C9] h-2 transition-colors duration-300"
                         style={{ width: `${uploadProgress}%` }}
                       />
                     </div>
@@ -795,7 +795,7 @@ function SubmissionsContent() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3.5 px-6 rounded-lg text-sm font-semibold text-white bg-[#2F80ED] hover:bg-[#206BC9] disabled:bg-slate-400 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
+                  className="w-full py-3.5 px-6 rounded-lg text-sm font-semibold text-white bg-[#1D63C9] hover:bg-[#174FA3] disabled:bg-slate-400 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
                 >
                   <UploadCloud className="w-4 h-4" />
                   <span>{submitting ? "Đang xử lý nộp bài..." : "Xác nhận & Nộp bài tập"}</span>
@@ -807,7 +807,7 @@ function SubmissionsContent() {
             <div className="lg:col-span-4 space-y-6">
               {activeAssignment && (
                 <div className="bg-[#F4F7FB] border border-slate-200 rounded-2xl p-6 space-y-3">
-                  <span className="text-xs font-semibold text-[#2F80ED] uppercase tracking-wider block">
+                  <span className="text-xs font-semibold text-[#1D63C9] uppercase tracking-wider block">
                     Bài tập đang chọn
                   </span>
                   <h3 className="font-sans text-xl font-bold text-[#123B65] leading-snug">
@@ -950,7 +950,7 @@ function SubmissionsContent() {
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3">
                       <div>
-                        <span className="text-xs font-semibold text-[#2F80ED]">
+                        <span className="text-xs font-semibold text-[#1D63C9]">
                           {sub.courseName}
                         </span>
                         <h4 className="font-sans text-xl font-bold text-[#123B65]">
@@ -1007,7 +1007,7 @@ function SubmissionsContent() {
                           href={`/api/submissions/${sub.id}/download?receiptCode=${encodeURIComponent(
                             sub.receiptCode
                           )}&studentId=${encodeURIComponent(sub.studentId)}`}
-                          className="font-semibold text-[#2F80ED] hover:text-[#123B65] hover:underline flex items-center truncate transition-colors"
+                          className="font-semibold text-[#1D63C9] hover:text-[#123B65] hover:underline flex items-center truncate transition-colors"
                           title="Tải lại tệp bạn đã nộp"
                         >
                           <Download className="w-3.5 h-3.5 mr-1 shrink-0" />
@@ -1077,7 +1077,7 @@ function SubmissionsContent() {
                     <button
                       type="button"
                       onClick={() => copyReceiptToClipboard(receiptModal.receiptCode)}
-                      className="p-1.5 text-slate-500 hover:text-[#2F80ED] hover:bg-white rounded-md transition-colors"
+                      className="p-1.5 text-slate-500 hover:text-[#1D63C9] hover:bg-white rounded-md transition-colors"
                       title="Sao chép mã"
                       aria-label="Sao chép mã biên nhận"
                     >
@@ -1164,7 +1164,7 @@ function SubmissionsContent() {
             <div className="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 max-h-[90vh] overflow-y-auto">
               <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
                 <div>
-                  <span className="text-xs font-semibold text-[#2F80ED] block mb-1">
+                  <span className="text-xs font-semibold text-[#1D63C9] block mb-1">
                     {detailAssignment.course.code} — {detailAssignment.course.name}
                     {detailAssignment.assignmentCode ? ` • ${detailAssignment.assignmentCode}` : ""}
                   </span>
@@ -1241,7 +1241,7 @@ function SubmissionsContent() {
                       setDetailAssignment(null);
                       setActiveTab("submit");
                     }}
-                    className="inline-flex items-center px-5 py-2.5 rounded-lg text-xs font-semibold bg-[#2F80ED] text-white hover:bg-[#206BC9] transition-colors"
+                    className="inline-flex items-center px-5 py-2.5 rounded-lg text-xs font-semibold bg-[#1D63C9] text-white hover:bg-[#174FA3] transition-colors"
                   >
                     <UploadCloud className="w-4 h-4 mr-1.5" />
                     Chuyển sang Biểu mẫu nộp bài

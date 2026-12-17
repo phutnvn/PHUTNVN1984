@@ -50,7 +50,7 @@ export default function AdminStudentsPage() {
   return (
     <div className="space-y-6">
       <div className="pb-5 border-b border-slate-200">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#2F80ED]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#1D63C9]">
           Theo dõi học tập
         </p>
         <h1 className="font-sans text-3xl font-bold text-[#123B65] mt-1">
@@ -158,7 +158,7 @@ export default function AdminStudentsPage() {
                         {st.lateSubmissions}
                       </span>
                     </td>
-                    <td className="py-3.5 px-3 text-center font-sans text-base font-bold text-[#2F80ED]">
+                    <td className="py-3.5 px-3 text-center font-sans text-base font-bold text-[#1D63C9]">
                       {st.averageScore !== null ? st.averageScore : "—"}
                     </td>
                     <td className="py-3.5 px-4 text-slate-600 whitespace-nowrap">

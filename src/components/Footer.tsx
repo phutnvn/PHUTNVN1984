@@ -23,7 +23,7 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
           {/* Col 1: Bio / Brand */}
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-lg bg-[#2F80ED] flex items-center justify-center text-white shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-[#1D63C9] flex items-center justify-center text-white shrink-0">
                 <GraduationCap className="w-6 h-6" />
               </div>
               <div>
@@ -33,11 +33,11 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
                 <span className="text-xs text-blue-200">{workplace}</span>
               </div>
             </div>
-            <p className="text-sm text-blue-100/80 leading-relaxed">
+            <p className="text-sm text-blue-100 leading-relaxed">
               Trang thông tin học thuật, tài liệu bài giảng và cổng nộp bài tập trực tuyến chính thức phục vụ sinh viên các học phần công nghệ thông tin.
             </p>
-            <div className="flex items-center space-x-3 text-xs text-blue-200">
-              <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <div className="flex items-center space-x-3 text-xs text-blue-100">
+              <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
               <span>Cổng nộp bài đang mở cho học kỳ hiện tại</span>
             </div>
           </div>
@@ -92,7 +92,7 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
                   href="/submissions?tab=submit"
                   className="text-blue-100 hover:text-white transition-colors flex items-center"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2F80ED] mr-2"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1D63C9] mr-2"></span>
                   Nộp bài tập trực tuyến
                 </Link>
               </li>
@@ -101,7 +101,7 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
                   href="/submissions?tab=lookup"
                   className="text-blue-100 hover:text-white transition-colors flex items-center"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2F80ED] mr-2"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1D63C9] mr-2"></span>
                   Tra cứu biên nhận nộp bài
                 </Link>
               </li>
@@ -110,7 +110,7 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
                   href="/resources?fileType=PDF"
                   className="text-blue-100 hover:text-white transition-colors flex items-center"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2F80ED] mr-2"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1D63C9] mr-2"></span>
                   Tải Slide bài giảng (PDF)
                 </Link>
               </li>
@@ -119,7 +119,7 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
                   href="/teaching"
                   className="text-blue-100 hover:text-white transition-colors flex items-center"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2F80ED] mr-2"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1D63C9] mr-2"></span>
                   Đề cương chi tiết môn học
                 </Link>
               </li>
@@ -133,21 +133,21 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
             </h3>
             <div className="space-y-3 text-sm text-blue-100/90">
               <div className="flex items-start">
-                <Building2 className="w-4 h-4 text-[#2F80ED] mr-2.5 mt-0.5 shrink-0" />
+                <Building2 className="w-4 h-4 text-[#1D63C9] mr-2.5 mt-0.5 shrink-0" />
                 <span>{officeLocation}</span>
               </div>
               <div className="flex items-start">
-                <MapPin className="w-4 h-4 text-[#2F80ED] mr-2.5 mt-0.5 shrink-0" />
+                <MapPin className="w-4 h-4 text-[#1D63C9] mr-2.5 mt-0.5 shrink-0" />
                 <span>{address}</span>
               </div>
               <div className="flex items-center">
-                <Mail className="w-4 h-4 text-[#2F80ED] mr-2.5 shrink-0" />
+                <Mail className="w-4 h-4 text-[#1D63C9] mr-2.5 shrink-0" />
                 <a href={`mailto:${email}`} className="hover:text-white transition-colors">
                   {email}
                 </a>
               </div>
               <div className="flex items-center">
-                <Phone className="w-4 h-4 text-[#2F80ED] mr-2.5 shrink-0" />
+                <Phone className="w-4 h-4 text-[#1D63C9] mr-2.5 shrink-0" />
                 <a href={`tel:${phone}`} className="hover:text-white transition-colors">
                   {phone}
                 </a>
@@ -165,7 +165,7 @@ export default function Footer({ profile }: { profile?: FooterProfileProps | nul
           </div>
         </div>
 
-        <div className="pt-8 border-t border-blue-900/50 flex flex-col sm:flex-row justify-between items-center text-xs text-blue-200/70 gap-4">
+        <div className="pt-8 border-t border-blue-900/50 flex flex-col sm:flex-row justify-between items-center text-xs text-blue-100 gap-4">
           <p>&copy; {new Date().getFullYear()} TRINH MINH PHU. Bảo lưu mọi quyền học thuật.</p>
           <p>
             Thiết kế tối giản phục vụ giảng dạy đại học &bull; Bảo mật thông tin &amp; bài nộp sinh viên.

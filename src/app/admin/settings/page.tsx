@@ -76,7 +76,7 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-8">
       <div className="pb-5 border-b border-slate-200">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#2F80ED]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#1D63C9]">
           Hệ thống &amp; An toàn
         </p>
         <h1 className="font-sans text-3xl font-bold text-[#123B65] mt-1">
@@ -92,7 +92,7 @@ export default function AdminSettingsPage() {
         <div className="lg:col-span-5 space-y-6">
           <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-editorial space-y-4">
             <div className="flex items-center gap-3 border-b border-slate-100 pb-3.5">
-              <div className="w-9 h-9 rounded-lg bg-[#123B65]/5 text-[#2F80ED] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-lg bg-[#123B65]/5 text-[#1D63C9] flex items-center justify-center">
                 <KeyRound className="w-4 h-4" />
               </div>
               <div>
@@ -194,7 +194,7 @@ export default function AdminSettingsPage() {
         <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 shadow-editorial space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
             <div className="flex items-center gap-2">
-              <Activity className="w-4 h-4 text-[#2F80ED]" />
+              <Activity className="w-4 h-4 text-[#1D63C9]" />
               <h2 className="font-sans text-xl font-bold text-[#123B65]">
                 Nhật ký hoạt động gần đây
               </h2>
@@ -219,7 +219,7 @@ export default function AdminSettingsPage() {
               <button
                 type="button"
                 onClick={fetchLogs}
-                className="p-2 rounded-lg border border-slate-300 text-slate-600 hover:text-[#2F80ED] hover:bg-slate-50 transition-colors"
+                className="p-2 rounded-lg border border-slate-300 text-slate-600 hover:text-[#1D63C9] hover:bg-slate-50 transition-colors"
                 title="Làm mới nhật ký"
                 aria-label="Làm mới nhật ký"
               >

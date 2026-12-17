@@ -69,7 +69,7 @@ export default async function ContactPage() {
 
             <dl className="space-y-6 text-base leading-relaxed">
               <div className="flex items-start gap-3.5">
-                <Building2 className="w-5 h-5 text-[#2F80ED] mt-0.5 shrink-0" />
+                <Building2 className="w-5 h-5 text-[#1D63C9] mt-0.5 shrink-0" />
                 <div>
                   <dt className="text-sm text-[#344054]">Đơn vị công tác</dt>
                   <dd className="font-semibold text-[#123B65] mt-0.5">{workplace}</dd>
@@ -77,7 +77,7 @@ export default async function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3.5">
-                <MapPin className="w-5 h-5 text-[#2F80ED] mt-0.5 shrink-0" />
+                <MapPin className="w-5 h-5 text-[#1D63C9] mt-0.5 shrink-0" />
                 <div>
                   <dt className="text-sm text-[#344054]">Địa chỉ và văn phòng</dt>
                   <dd className="font-semibold text-[#123B65] mt-0.5">
@@ -87,13 +87,13 @@ export default async function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3.5">
-                <Mail className="w-5 h-5 text-[#2F80ED] mt-0.5 shrink-0" />
+                <Mail className="w-5 h-5 text-[#1D63C9] mt-0.5 shrink-0" />
                 <div>
                   <dt className="text-sm text-[#344054]">Email công vụ</dt>
                   <dd className="mt-0.5">
                     <a
                       href={`mailto:${email}`}
-                      className="font-semibold text-[#2F80ED] hover:text-[#123B65] transition-colors duration-200"
+                      className="font-semibold text-[#1D63C9] hover:text-[#123B65] transition-colors duration-200"
                     >
                       {email}
                     </a>
@@ -102,13 +102,13 @@ export default async function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3.5">
-                <Phone className="w-5 h-5 text-[#2F80ED] mt-0.5 shrink-0" />
+                <Phone className="w-5 h-5 text-[#1D63C9] mt-0.5 shrink-0" />
                 <div>
                   <dt className="text-sm text-[#344054]">Điện thoại liên hệ</dt>
                   <dd className="mt-0.5">
                     <a
                       href={`tel:${phone}`}
-                      className="font-semibold text-[#123B65] hover:text-[#2F80ED] transition-colors duration-200 tabular-nums"
+                      className="font-semibold text-[#123B65] hover:text-[#1D63C9] transition-colors duration-200 tabular-nums"
                     >
                       {phone}
                     </a>
@@ -117,7 +117,7 @@ export default async function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3.5">
-                <Clock className="w-5 h-5 text-[#2F80ED] mt-0.5 shrink-0" />
+                <Clock className="w-5 h-5 text-[#1D63C9] mt-0.5 shrink-0" />
                 <div>
                   <dt className="text-sm text-[#344054]">Lịch tiếp sinh viên</dt>
                   <dd className="font-semibold text-[#123B65] mt-0.5 tabular-nums">
@@ -139,10 +139,10 @@ export default async function ContactPage() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm font-semibold text-[#123B65] hover:text-[#2F80ED] transition-colors duration-200"
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-[#123B65] hover:text-[#1D63C9] transition-colors duration-200"
                     >
                       <span>{link.platform}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#2F80ED]" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#1D63C9]" />
                     </a>
                   ))}
                 </div>

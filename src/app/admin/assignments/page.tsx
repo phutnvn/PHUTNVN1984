@@ -178,7 +178,7 @@ export default function AdminAssignmentsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#2F80ED]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#1D63C9]">
             Quản trị đào tạo
           </p>
           <h1 className="font-sans text-3xl font-bold text-[#123B65] mt-1">
@@ -192,7 +192,7 @@ export default function AdminAssignmentsPage() {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#2F80ED] text-white hover:bg-[#206BC9] transition-colors duration-200 shrink-0"
+          className="inline-flex items-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#1D63C9] text-white hover:bg-[#174FA3] transition-colors duration-200 shrink-0"
         >
           <Plus className="w-4 h-4 mr-1.5" />
           Tạo bài tập mới
@@ -231,7 +231,7 @@ export default function AdminAssignmentsPage() {
                     <td className="py-3.5 px-4 max-w-xs">
                       <p className="font-semibold text-[#123B65] line-clamp-1">
                         {a.assignmentCode ? (
-                          <span className="tabular-nums text-[#2F80ED] mr-1.5">
+                          <span className="tabular-nums text-[#1D63C9] mr-1.5">
                             [{a.assignmentCode}]
                           </span>
                         ) : null}
@@ -285,7 +285,7 @@ export default function AdminAssignmentsPage() {
                       <button
                         type="button"
                         onClick={() => openEditModal(a)}
-                        className="p-2 text-slate-600 hover:text-[#2F80ED] hover:bg-blue-50 rounded-lg transition-colors"
+                        className="p-2 text-slate-600 hover:text-[#1D63C9] hover:bg-blue-50 rounded-lg transition-colors"
                         title="Chỉnh sửa"
                         aria-label={`Chỉnh sửa ${a.title}`}
                       >
@@ -497,7 +497,7 @@ export default function AdminAssignmentsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="w-1/2 py-2.5 px-4 rounded-lg bg-[#2F80ED] text-xs font-semibold text-white hover:bg-[#206BC9] disabled:bg-slate-400 transition-colors"
+                  className="w-1/2 py-2.5 px-4 rounded-lg bg-[#1D63C9] text-xs font-semibold text-white hover:bg-[#174FA3] disabled:bg-slate-400 transition-colors"
                 >
                   {saving ? "Đang lưu..." : "Lưu Bài Tập"}
                 </button>

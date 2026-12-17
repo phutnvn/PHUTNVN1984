@@ -252,7 +252,7 @@ function ResourcesContent() {
                       )}
                     </div>
 
-                    <p className="text-xs font-semibold text-[#2F80ED] tracking-wide mb-1">
+                    <p className="text-xs font-semibold text-[#1D63C9] tracking-wide mb-1">
                       {res.course ? `${res.course.code} — ${res.course.name}` : "Tài liệu học thuật chung"}
                     </p>
 
@@ -293,7 +293,7 @@ function ResourcesContent() {
                         rel="noopener noreferrer"
                         download={res.fileType !== "LINK"}
                         onClick={() => trackAndOpenResource(res)}
-                        className="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-lg text-xs font-semibold bg-[#123B65] text-white hover:bg-[#2F80ED] transition-colors duration-200"
+                        className="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-lg text-xs font-semibold bg-[#123B65] text-white hover:bg-[#1D63C9] transition-colors duration-200"
                       >
                         {res.fileType === "LINK" ? (
                           <>
@@ -326,7 +326,7 @@ function ResourcesContent() {
             <div className="bg-white rounded-2xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 max-h-[90vh] overflow-y-auto">
               <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
                 <div>
-                  <span className="text-xs font-semibold text-[#2F80ED] block mb-1">
+                  <span className="text-xs font-semibold text-[#1D63C9] block mb-1">
                     {previewResource.course
                       ? `${previewResource.course.code} — ${previewResource.course.name}`
                       : "Tài liệu học thuật chung"}
@@ -399,7 +399,7 @@ function ResourcesContent() {
                   rel="noopener noreferrer"
                   download={previewResource.fileType !== "LINK"}
                   onClick={() => trackAndOpenResource(previewResource)}
-                  className="inline-flex items-center px-5 py-2.5 rounded-lg text-xs font-semibold bg-[#2F80ED] text-white hover:bg-[#206BC9] transition-colors"
+                  className="inline-flex items-center px-5 py-2.5 rounded-lg text-xs font-semibold bg-[#1D63C9] text-white hover:bg-[#174FA3] transition-colors"
                 >
                   <Download className="w-4 h-4 mr-1.5" />
                   {previewResource.fileType === "LINK" ? "Mở liên kết gốc" : "Tải tài liệu về máy"}

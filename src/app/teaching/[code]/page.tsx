@@ -104,7 +104,7 @@ export default async function CourseDetailPage({
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
               <p className="text-sm text-[#344054] tabular-nums">
-                <span className="font-semibold text-[#2F80ED]">{course.code}</span>
+                <span className="font-semibold text-[#1D63C9]">{course.code}</span>
                 <span>
                   {" · "}
                   {course.semester}, {course.academicYear}
@@ -136,7 +136,7 @@ export default async function CourseDetailPage({
               </Link>
               <Link
                 href={`/submissions?courseId=${course.id}&tab=submit`}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold bg-[#2F80ED] text-white hover:bg-[#206BC9] transition-colors duration-200"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold bg-[#1D63C9] text-white hover:bg-[#174FA3] transition-colors duration-200"
               >
                 <UploadCloud className="w-4 h-4" />
                 <span>Nộp bài tập học phần</span>
@@ -154,7 +154,7 @@ export default async function CourseDetailPage({
             {course.targetStudents && (
               <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-editorial">
                 <h2 className="font-sans text-xl font-bold text-[#123B65] flex items-center mb-2.5">
-                  <Users className="w-4 h-4 mr-2.5 text-[#2F80ED]" />
+                  <Users className="w-4 h-4 mr-2.5 text-[#1D63C9]" />
                   Đối tượng sinh viên
                 </h2>
                 <p className="text-sm text-slate-600 leading-relaxed">{course.targetStudents}</p>
@@ -184,7 +184,7 @@ export default async function CourseDetailPage({
             {course.syllabus && (
               <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-editorial">
                 <h2 className="font-sans text-xl font-bold text-[#123B65] flex items-center mb-3.5">
-                  <ListCheck className="w-4 h-4 mr-2.5 text-[#2F80ED]" />
+                  <ListCheck className="w-4 h-4 mr-2.5 text-[#1D63C9]" />
                   Đề cương chi tiết &amp; Nội dung giảng dạy
                 </h2>
                 <div className="text-sm text-slate-700 leading-relaxed whitespace-pre-line bg-[#F4F7FB] p-5 rounded-xl border border-slate-200/80">
@@ -197,12 +197,12 @@ export default async function CourseDetailPage({
             <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-editorial space-y-5">
               <div className="flex items-center justify-between border-b border-slate-200 pb-3.5">
                 <h2 className="font-sans text-xl font-bold text-[#123B65] flex items-center">
-                  <BookOpen className="w-4 h-4 mr-2.5 text-[#2F80ED]" />
+                  <BookOpen className="w-4 h-4 mr-2.5 text-[#1D63C9]" />
                   Tài liệu &amp; Bài giảng ({course.resources.length})
                 </h2>
                 <Link
                   href={`/resources?courseId=${course.id}`}
-                  className="text-xs font-semibold text-[#2F80ED] hover:text-[#123B65] transition-colors"
+                  className="text-xs font-semibold text-[#1D63C9] hover:text-[#123B65] transition-colors"
                 >
                   Mở trong Kho tài liệu &rarr;
                 </Link>
@@ -216,7 +216,7 @@ export default async function CourseDetailPage({
                 <div className="space-y-5">
                   {Object.entries(groupedResources).map(([chapter, items]) => (
                     <div key={chapter} className="space-y-2.5">
-                      <h3 className="font-sans text-xs font-bold uppercase tracking-widest text-[#2F80ED]">
+                      <h3 className="font-sans text-xs font-bold uppercase tracking-widest text-[#1D63C9]">
                         {chapter}
                       </h3>
                       <div className="space-y-2.5">
@@ -250,7 +250,7 @@ export default async function CourseDetailPage({
                               href={res.fileUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#123B65] text-white hover:bg-[#2F80ED] shrink-0 transition-colors duration-200"
+                              className="inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#123B65] text-white hover:bg-[#1D63C9] shrink-0 transition-colors duration-200"
                             >
                               <Download className="w-3.5 h-3.5 mr-1.5" />
                               Tải
@@ -270,7 +270,7 @@ export default async function CourseDetailPage({
             {/* Assignments */}
             <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-editorial space-y-4">
               <h2 className="font-sans text-xl font-bold text-[#123B65] flex items-center border-b border-slate-200 pb-3.5">
-                <UploadCloud className="w-4 h-4 mr-2.5 text-[#2F80ED]" />
+                <UploadCloud className="w-4 h-4 mr-2.5 text-[#1D63C9]" />
                 Bài tập &amp; Đồ án ({course.assignments.length})
               </h2>
 
@@ -324,7 +324,7 @@ export default async function CourseDetailPage({
                         {!isClosed && (
                           <Link
                             href={`/submissions?assignmentId=${assign.id}&tab=submit`}
-                            className="inline-flex items-center text-xs font-semibold text-[#2F80ED] hover:text-[#123B65] pt-1 transition-colors"
+                            className="inline-flex items-center text-xs font-semibold text-[#1D63C9] hover:text-[#123B65] pt-1 transition-colors"
                           >
                             Nộp bài tập này &rarr;
                           </Link>
@@ -339,7 +339,7 @@ export default async function CourseDetailPage({
             {/* Course Announcements */}
             <section className="bg-[#F4F7FB] border border-slate-200 rounded-2xl p-6 space-y-4">
               <h2 className="font-sans text-xl font-bold text-[#123B65] flex items-center border-b border-slate-200 pb-3.5">
-                <Bell className="w-4 h-4 mr-2.5 text-[#2F80ED]" />
+                <Bell className="w-4 h-4 mr-2.5 text-[#1D63C9]" />
                 Thông báo học phần ({course.announcements.length})
               </h2>
 
@@ -355,7 +355,7 @@ export default async function CourseDetailPage({
                       className="bg-white rounded-xl p-4 border border-slate-200"
                     >
                       <div className="flex items-center justify-between text-xs text-slate-500 mb-1.5">
-                        <span className="font-semibold text-[#2F80ED]">
+                        <span className="font-semibold text-[#1D63C9]">
                           {ann.category || "Thông báo"}
                         </span>
                         <span>{formatDateVN(ann.createdAt)}</span>

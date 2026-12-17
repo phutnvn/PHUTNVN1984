@@ -70,7 +70,7 @@ export default function AdminMessagesPage() {
   return (
     <div className="space-y-6">
       <div className="pb-5 border-b border-slate-200">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#2F80ED]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#1D63C9]">
           Trao đổi trực tuyến
         </p>
         <h1 className="font-sans text-3xl font-bold text-[#123B65] mt-1">
@@ -108,7 +108,7 @@ export default function AdminMessagesPage() {
                       className={`inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold ${
                         msg.isRead
                           ? "bg-slate-100 text-slate-600"
-                          : "bg-[#2F80ED] text-white"
+                          : "bg-[#1D63C9] text-white"
                       }`}
                     >
                       {msg.isRead ? "Đã đọc" : "Chưa đọc"}
@@ -132,7 +132,7 @@ export default function AdminMessagesPage() {
                   <button
                     type="button"
                     onClick={() => toggleRead(msg.id, msg.isRead)}
-                    className="p-2 text-slate-600 hover:text-[#2F80ED] hover:bg-blue-50 rounded-lg transition-colors"
+                    className="p-2 text-slate-600 hover:text-[#1D63C9] hover:bg-blue-50 rounded-lg transition-colors"
                     title={msg.isRead ? "Đánh dấu chưa đọc" : "Đánh dấu đã đọc"}
                     aria-label={msg.isRead ? "Đánh dấu chưa đọc" : "Đánh dấu đã đọc"}
                   >

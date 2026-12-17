@@ -61,7 +61,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       case "warning":
         return <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />;
       default:
-        return <Info className="w-4 h-4 text-[#2F80ED] shrink-0" />;
+        return <Info className="w-4 h-4 text-[#1D63C9] shrink-0" />;
     }
   };
 

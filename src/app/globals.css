@@ -4,11 +4,18 @@
 
 :root {
   --primary-dark: #123B65;
+  /* Focus ring & decorative icon accent (non-text >= 3:1) */
   --accent-blue: #2F80ED;
+  /* WCAG AA / Apple HIG >= 4.5:1 text & prominent button fill (5.71:1 on white, 5.31:1 on #F4F7FB) */
+  --accent-fill: #1D63C9;
+  --accent-fill-hover: #174FA3;
+  --accent-text: #1D63C9;
   --bg-surface: #F4F7FB;
   --text-primary: #1D2939;
   --text-muted: #344054;
+  --text-placeholder: #526071;
   --border-subtle: #E4E7EC;
+  --apple-ease: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 html {
@@ -21,12 +28,19 @@ body {
   background-color: #ffffff;
   font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Accessible keyboard focus indicator (WCAG 2.2 AA) */
+/* Accessible keyboard focus indicator (Apple HIG focus-and-selection / WCAG 2.2 AA) */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid #2F80ED;
+  outline: 2px solid var(--accent-blue);
   outline-offset: 2px;
+}
+
+/* Tactile press state for interactive buttons (Apple HIG buttons.md › Best practices) */
+button:not(:disabled):active {
+  transform: scale(0.985);
+  transition: transform 0.12s var(--apple-ease);
 }
 
 /* Custom subtle scrollbar */
@@ -49,7 +63,7 @@ body {
 }
 
 .subtle-border {
-  border: 1px solid #E4E7EC;
+  border: 1px solid var(--border-subtle);
 }
 
 .shadow-editorial {
@@ -64,8 +78,8 @@ body {
 }
 
 .card-hover {
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+  transition: transform 0.28s var(--apple-ease),
+    box-shadow 0.28s var(--apple-ease),
     border-color 0.2s ease;
 }
 
@@ -86,10 +100,38 @@ body {
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.18s ease-out forwards;
+  animation: fadeIn 0.22s var(--apple-ease) forwards;
 }
 
-/* Respect user motion preferences */
+/* Apple HIG Accessibility: Reduce Transparency */
+@media (prefers-reduced-transparency: reduce) {
+  .backdrop-blur-md,
+  .backdrop-blur-sm {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  header {
+    background-color: #ffffff !important;
+  }
+}
+
+/* Apple HIG Accessibility: Increase Contrast */
+@media (prefers-contrast: more) {
+  :root {
+    --border-subtle: #94A3B8;
+    --text-muted: #1D2939;
+    --accent-fill: #123B65;
+    --accent-text: #123B65;
+  }
+
+  .subtle-border,
+  [class*="border-[#E4E7EC]"] {
+    border-color: #94A3B8 !important;
+  }
+}
+
+/* Apple HIG Accessibility: Reduce Motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -104,6 +146,7 @@ body {
     scroll-behavior: auto !important;
   }
 
+  button:not(:disabled):active,
   .card-hover:hover {
     transform: none;
   }

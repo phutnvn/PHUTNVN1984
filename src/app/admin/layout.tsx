@@ -147,7 +147,7 @@ export default function AdminLayout({
                     aria-current={isActive ? "page" : undefined}
                     className={`flex items-center px-3 py-2.5 rounded-lg text-[13px] font-medium transition-colors duration-200 ${
                       isActive
-                        ? "bg-[#2F80ED] text-white font-semibold"
+                        ? "bg-[#1D63C9] text-white font-semibold"
                         : "text-[#B8C7D0] hover:bg-white/10 hover:text-white"
                     }`}
                   >
@@ -208,7 +208,7 @@ export default function AdminLayout({
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] font-semibold text-[#123B65] bg-[#F4F7FB] border border-[#E4E7EC] hover:border-[#2F80ED] hover:text-[#2F80ED] transition-colors duration-200"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] font-semibold text-[#123B65] bg-[#F4F7FB] border border-[#E4E7EC] hover:border-[#2F80ED] hover:text-[#1D63C9] transition-colors duration-200"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>Xem trang chính</span>
@@ -262,7 +262,7 @@ export default function AdminLayout({
                     aria-current={isActive ? "page" : undefined}
                     className={`flex items-center px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-medium transition-colors duration-200 ${
                       isActive
-                        ? "bg-[#2F80ED] text-white font-semibold"
+                        ? "bg-[#1D63C9] text-white font-semibold"
                         : "text-[#B8C7D0] hover:bg-white/10 hover:text-white"
                     }`}
                   >

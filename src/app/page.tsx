@@ -79,7 +79,7 @@ export default async function HomePage() {
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6 text-left">
               <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#123B65]/10 text-[#123B65] text-xs font-semibold tracking-wide">
-                <Sparkles className="w-3.5 h-3.5 text-[#2F80ED]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#1D63C9]" />
                 <span>Trang thông tin học thuật chính thức</span>
               </div>
 
@@ -87,7 +87,7 @@ export default async function HomePage() {
                 <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#123B65]">
                   {profile?.fullName || "TRỊNH MINH PHÚ"}
                 </h1>
-                <p className="text-xl sm:text-2xl font-semibold text-[#2F80ED]">
+                <p className="text-xl sm:text-2xl font-semibold text-[#1D63C9]">
                   {profile?.tagline || "Giảng viên | Công nghệ thông tin | Giáo dục và sáng tạo"}
                 </p>
               </div>
@@ -101,7 +101,7 @@ export default async function HomePage() {
               <div className="flex flex-wrap gap-4 pt-2">
                 <Link
                   href="/submissions"
-                  className="inline-flex items-center px-6 py-3.5 rounded-xl text-base font-semibold text-white bg-[#2F80ED] hover:bg-[#206bc9] shadow-md shadow-[#2F80ED]/20 hover:shadow-lg transition-all"
+                  className="inline-flex items-center px-6 py-3.5 rounded-xl text-base font-semibold text-white bg-[#1D63C9] hover:bg-[#174FA3] shadow-md shadow-[#2F80ED]/20 hover:shadow-lg transition-all"
                 >
                   <UploadCloud className="w-5 h-5 mr-2.5" />
                   Nộp bài tập trực tuyến
@@ -178,7 +178,7 @@ export default async function HomePage() {
             href="/submissions"
             className="bg-[#F4F7FB] border border-[#E4E7EC] rounded-2xl p-6 text-center card-hover block"
           >
-            <div className="w-12 h-12 mx-auto rounded-xl bg-[#2F80ED] text-white flex items-center justify-center mb-3">
+            <div className="w-12 h-12 mx-auto rounded-xl bg-[#1D63C9] text-white flex items-center justify-center mb-3">
               <UploadCloud className="w-6 h-6" />
             </div>
             <p className="text-3xl font-extrabold text-[#123B65]">{openAssignmentsCount}</p>
@@ -200,7 +200,7 @@ export default async function HomePage() {
             href="/submissions?tab=lookup"
             className="bg-[#F4F7FB] border border-[#E4E7EC] rounded-2xl p-6 text-center card-hover block"
           >
-            <div className="w-12 h-12 mx-auto rounded-xl bg-[#2F80ED] text-white flex items-center justify-center mb-3">
+            <div className="w-12 h-12 mx-auto rounded-xl bg-[#1D63C9] text-white flex items-center justify-center mb-3">
               <FileCheck2 className="w-6 h-6" />
             </div>
             <p className="text-3xl font-extrabold text-[#123B65]">{totalSubmissionsCount}</p>
@@ -212,7 +212,7 @@ export default async function HomePage() {
       {/* 3. CHUYÊN MÔN & ĐỊNH HƯỚNG NGHIÊN CỨU */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs uppercase tracking-widest font-bold text-[#2F80ED]">
+          <span className="text-xs uppercase tracking-widest font-bold text-[#1D63C9]">
             Lĩnh Vực Trọng Tâm
           </span>
           <h2 className="text-3xl font-bold text-[#123B65] mt-2">
@@ -251,7 +251,7 @@ export default async function HomePage() {
                 key={idx}
                 className="bg-white rounded-2xl p-8 border border-[#E4E7EC] shadow-sm card-hover relative group"
               >
-                <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#2F80ED] flex items-center justify-center mb-6 group-hover:bg-[#123B65] group-hover:text-white transition-colors">
+                <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#1D63C9] flex items-center justify-center mb-6 group-hover:bg-[#123B65] group-hover:text-white transition-colors">
                   <Icon className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-[#123B65] mb-3">{item.topic}</h3>
@@ -281,7 +281,7 @@ export default async function HomePage() {
             <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
               <Link
                 href="/submissions?tab=submit"
-                className="px-6 py-3.5 rounded-xl text-center text-sm font-bold bg-[#2F80ED] text-white hover:bg-[#206bc9] transition-all shadow-md"
+                className="px-6 py-3.5 rounded-xl text-center text-sm font-bold bg-[#1D63C9] text-white hover:bg-[#174FA3] transition-all shadow-md"
               >
                 Nộp bài ngay
               </Link>
@@ -335,7 +335,7 @@ export default async function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
           <div>
-            <span className="text-xs uppercase tracking-widest font-bold text-[#2F80ED]">
+            <span className="text-xs uppercase tracking-widest font-bold text-[#1D63C9]">
               Chương trình đào tạo
             </span>
             <h2 className="text-3xl font-bold text-[#123B65] mt-1">
@@ -344,7 +344,7 @@ export default async function HomePage() {
           </div>
           <Link
             href="/teaching"
-            className="text-sm font-semibold text-[#2F80ED] hover:text-[#123B65] inline-flex items-center mt-3 sm:mt-0 transition-colors"
+            className="text-sm font-semibold text-[#1D63C9] hover:text-[#123B65] inline-flex items-center mt-3 sm:mt-0 transition-colors"
           >
             Xem toàn bộ học phần <ArrowRight className="w-4 h-4 ml-1.5" />
           </Link>
@@ -371,7 +371,7 @@ export default async function HomePage() {
                     </span>
                   </div>
                   <Link href={`/teaching/${encodeURIComponent(course.code)}`}>
-                    <h3 className="text-xl font-bold text-[#123B65] hover:text-[#2F80ED] transition-colors mb-2">
+                    <h3 className="text-xl font-bold text-[#123B65] hover:text-[#1D63C9] transition-colors mb-2">
                       {course.name}
                     </h3>
                   </Link>
@@ -383,13 +383,13 @@ export default async function HomePage() {
                 <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
                   <Link
                     href={`/teaching/${encodeURIComponent(course.code)}`}
-                    className="text-xs font-semibold text-[#123B65] hover:text-[#2F80ED] transition-colors"
+                    className="text-xs font-semibold text-[#123B65] hover:text-[#1D63C9] transition-colors"
                   >
                     Xem đề cương chi tiết &rarr;
                   </Link>
                   <Link
                     href={`/submissions?courseId=${course.id}&tab=submit`}
-                    className="inline-flex items-center text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#F4F7FB] text-[#2F80ED] hover:bg-[#2F80ED] hover:text-white transition-all"
+                    className="inline-flex items-center text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#F4F7FB] text-[#1D63C9] hover:bg-[#1D63C9] hover:text-white transition-all"
                   >
                     <UploadCloud className="w-3.5 h-3.5 mr-1.5" />
                     Nộp bài học phần
@@ -418,7 +418,7 @@ export default async function HomePage() {
                 </div>
                 <Link
                   href="/announcements"
-                  className="text-xs font-semibold text-[#2F80ED] hover:underline"
+                  className="text-xs font-semibold text-[#1D63C9] hover:underline"
                 >
                   Tất cả thông báo
                 </Link>
@@ -442,7 +442,7 @@ export default async function HomePage() {
                               Ghim
                             </span>
                           )}
-                          <span className="text-xs font-semibold text-[#2F80ED]">
+                          <span className="text-xs font-semibold text-[#1D63C9]">
                             {ann.course ? `${ann.course.code} - ${ann.course.name}` : "Thông báo chung"}
                           </span>
                         </div>
@@ -477,7 +477,7 @@ export default async function HomePage() {
             <div>
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center space-x-2">
-                  <div className="w-8 h-8 rounded-lg bg-[#2F80ED] text-white flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg bg-[#1D63C9] text-white flex items-center justify-center">
                     <FileText className="w-4 h-4" />
                   </div>
                   <h3 className="text-lg font-bold text-[#123B65]">
@@ -486,7 +486,7 @@ export default async function HomePage() {
                 </div>
                 <Link
                   href="/resources"
-                  className="text-xs font-semibold text-[#2F80ED] hover:underline"
+                  className="text-xs font-semibold text-[#1D63C9] hover:underline"
                 >
                   Tất cả
                 </Link>
@@ -508,7 +508,7 @@ export default async function HomePage() {
                           {res.fileType}
                         </span>
                         <div className="min-w-0">
-                          <h4 className="text-xs font-semibold text-[#123B65] group-hover:text-[#2F80ED] line-clamp-1 transition-colors">
+                          <h4 className="text-xs font-semibold text-[#123B65] group-hover:text-[#1D63C9] line-clamp-1 transition-colors">
                             {res.title}
                           </h4>
                           <p className="text-[11px] text-gray-500 mt-0.5 truncate">
@@ -521,7 +521,7 @@ export default async function HomePage() {
                         href={res.fileUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="shrink-0 p-2 text-gray-400 group-hover:text-[#2F80ED] hover:bg-white rounded-lg transition-colors"
+                        className="shrink-0 p-2 text-gray-400 group-hover:text-[#1D63C9] hover:bg-white rounded-lg transition-colors"
                         title="Tải xuống / Xem"
                       >
                         <Download className="w-4 h-4" />

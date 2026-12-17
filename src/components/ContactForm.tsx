@@ -73,7 +73,7 @@ export default function ContactForm() {
           role="status"
           className="p-4 rounded-xl bg-[#EFF6FF] border border-[#2F80ED]/25 text-[#206BC9] text-sm flex items-center gap-2.5"
         >
-          <CheckCircle2 className="w-4 h-4 text-[#2F80ED] shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-[#1D63C9] shrink-0" />
           <span>{successMsg}</span>
         </div>
       )}
@@ -103,7 +103,7 @@ export default function ContactForm() {
               placeholder="Nguyễn Văn A"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#64748B] focus:border-[#2F80ED] bg-[#F4F7FB]"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#526071] focus:border-[#2F80ED] bg-[#F4F7FB]"
               required
             />
           </div>
@@ -121,7 +121,7 @@ export default function ContactForm() {
               placeholder="email@student.edu.vn"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#64748B] focus:border-[#2F80ED] bg-[#F4F7FB]"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#526071] focus:border-[#2F80ED] bg-[#F4F7FB]"
               required
             />
           </div>
@@ -140,7 +140,7 @@ export default function ContactForm() {
             placeholder="Ví dụ: Thắc mắc về bài tập lớn môn Lập trình Web..."
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#64748B] focus:border-[#2F80ED] bg-[#F4F7FB]"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#526071] focus:border-[#2F80ED] bg-[#F4F7FB]"
             required
           />
         </div>
@@ -158,7 +158,7 @@ export default function ContactForm() {
             placeholder="Kính thưa Thầy, em có câu hỏi về nội dung..."
             value={content}
             onChange={(e) => setContent(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#64748B] focus:border-[#2F80ED] bg-[#F4F7FB]"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#526071] focus:border-[#2F80ED] bg-[#F4F7FB]"
             required
           />
         </div>
@@ -166,7 +166,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-lg text-sm font-semibold text-white bg-[#2F80ED] hover:bg-[#206BC9] disabled:bg-slate-400 disabled:cursor-not-allowed transition-colors duration-200"
+          className="inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-lg text-sm font-semibold text-white bg-[#1D63C9] hover:bg-[#174FA3] disabled:bg-slate-400 disabled:cursor-not-allowed transition-colors duration-200"
         >
           <Send className="w-4 h-4" />
           <span>{submitting ? "Đang gửi tin nhắn..." : "Gửi tin nhắn đến giảng viên"}</span>

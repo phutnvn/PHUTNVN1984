@@ -73,7 +73,7 @@ export default function AdminDashboardPage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#2F80ED]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#1D63C9]">
             Tổng quan học kỳ
           </p>
           <h1 className="font-sans text-3xl font-bold text-[#123B65] mt-1">
@@ -94,7 +94,7 @@ export default function AdminDashboardPage() {
           </Link>
           <Link
             href="/admin/submissions"
-            className="inline-flex items-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#2F80ED] text-white hover:bg-[#206BC9] transition-colors duration-200"
+            className="inline-flex items-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#1D63C9] text-white hover:bg-[#174FA3] transition-colors duration-200"
           >
             Quản lý bài nộp
           </Link>
@@ -132,7 +132,7 @@ export default function AdminDashboardPage() {
         <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-editorial">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-semibold text-slate-500">Tổng Số Bài Nộp</span>
-            <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#2F80ED] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#1D63C9] flex items-center justify-center">
               <FileCheck className="w-4 h-4" />
             </div>
           </div>
@@ -174,7 +174,7 @@ export default function AdminDashboardPage() {
         <div className="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-6 shadow-editorial space-y-5">
           <div className="border-b border-slate-100 pb-3.5">
             <h2 className="font-sans text-xl font-bold text-[#123B65] flex items-center">
-              <TrendingUp className="w-4 h-4 mr-2 text-[#2F80ED]" />
+              <TrendingUp className="w-4 h-4 mr-2 text-[#1D63C9]" />
               Phân Bổ Bài Nộp Theo Học Phần
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -192,7 +192,7 @@ export default function AdminDashboardPage() {
                   <div key={cs.id} className="space-y-1.5">
                     <div className="flex justify-between text-xs font-semibold text-[#123B65]">
                       <span className="truncate pr-3">
-                        <span className="tabular-nums text-[#2F80ED]">{cs.code}</span> &mdash; {cs.name}
+                        <span className="tabular-nums text-[#1D63C9]">{cs.code}</span> &mdash; {cs.name}
                       </span>
                       <span className="shrink-0 tabular-nums">{cs.submissionsCount} bài</span>
                     </div>
@@ -235,7 +235,7 @@ export default function AdminDashboardPage() {
 
               <div className="p-4 rounded-xl bg-[#F4F7FB] border border-slate-200">
                 <p className="text-xs text-slate-600 font-medium">Tỷ lệ đã chấm điểm</p>
-                <p className="font-sans text-3xl font-bold text-[#2F80ED] mt-1.5 leading-none">
+                <p className="font-sans text-3xl font-bold text-[#1D63C9] mt-1.5 leading-none">
                   {s.totalSubmissions > 0
                     ? `${Math.round(
                         ((s.totalSubmissions - s.unreviewedSubmissions) / s.totalSubmissions) * 100
@@ -259,7 +259,7 @@ export default function AdminDashboardPage() {
           <div className="pt-4 border-t border-slate-100 mt-5">
             <Link
               href="/admin/submissions"
-              className="inline-flex items-center text-xs font-semibold text-[#2F80ED] hover:text-[#123B65] transition-colors"
+              className="inline-flex items-center text-xs font-semibold text-[#1D63C9] hover:text-[#123B65] transition-colors"
             >
               Vào chấm bài tập ngay <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
             </Link>
@@ -280,7 +280,7 @@ export default function AdminDashboardPage() {
           </div>
           <Link
             href="/admin/submissions"
-            className="text-xs font-semibold text-[#2F80ED] hover:text-[#123B65] inline-flex items-center transition-colors"
+            className="text-xs font-semibold text-[#1D63C9] hover:text-[#123B65] inline-flex items-center transition-colors"
           >
             Xem toàn bộ ({s.totalSubmissions}) <ArrowRight className="w-3.5 h-3.5 ml-1" />
           </Link>
@@ -340,7 +340,7 @@ export default function AdminDashboardPage() {
                     <td className="py-3 px-3 text-right">
                       <a
                         href={`/api/submissions/${sub.id}/download`}
-                        className="inline-flex items-center p-2 text-slate-600 hover:text-[#2F80ED] rounded-lg bg-slate-100 hover:bg-blue-50 transition-colors"
+                        className="inline-flex items-center p-2 text-slate-600 hover:text-[#1D63C9] rounded-lg bg-slate-100 hover:bg-blue-50 transition-colors"
                         title="Tải tệp bài nộp"
                         aria-label={`Tải tệp bài nộp ${sub.receiptCode}`}
                       >

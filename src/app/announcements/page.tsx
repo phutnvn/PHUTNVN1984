@@ -82,7 +82,7 @@ export default function AnnouncementsPage() {
                 placeholder="Tìm kiếm thông báo..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#64748B] focus:border-[#2F80ED] bg-[#F4F7FB]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E4E7EC] text-sm text-[#1D2939] placeholder:text-[#526071] focus:border-[#2F80ED] bg-[#F4F7FB]"
               />
             </div>
 
@@ -162,7 +162,7 @@ export default function AnnouncementsPage() {
                     {ann.course ? (
                       <Link
                         href={`/teaching/${encodeURIComponent(ann.course.code)}`}
-                        className="font-semibold text-[#2F80ED] hover:text-[#123B65] transition-colors duration-200"
+                        className="font-semibold text-[#1D63C9] hover:text-[#123B65] transition-colors duration-200"
                       >
                         {ann.course.code}: {ann.course.name}
                       </Link>
